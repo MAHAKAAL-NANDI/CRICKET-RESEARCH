@@ -360,6 +360,36 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertFalse(captured)
         self.assertIn("does not list",message)
 
+    def test_identity_capture_supports_current_cricbuzz_profile_layout(self):
+        import json
+        from unittest.mock import Mock
+
+        ca_body=json.dumps({"players":[{"id":"77","displayName":"Example Player","dob":"2000-01-01"}]})
+        cricbuzz_body=(
+            "<html><body><div><span class='text-xl font-bold text-[#000000DE]'>Example Player</span>"
+            "<span>Example Country</span></div><h3>PERSONAL INFORMATION</h3>"
+            "<div>Born</div><div>January 01, 2000 (26 years)</div>"
+            "<div>Teams</div><div>Example Club, Other Club</div></body></html>"
+        )
+        player={
+            "name":"Example Player",
+            "cricket_australia_player_id":"77",
+            "cricket_australia_identity_profile":{
+                "player_id":"77",
+                "source_url":"https://apiv2.cricket.com.au/web/players?playerIds=77",
+                "response_body":ca_body,
+                "retrieved_at":"2026-12-31T08:00:00Z",
+            },
+            "cricbuzz_profile_url":"https://www.cricbuzz.com/profiles/123/example-player",
+        }
+        captured,message=capture_identity_page_evidence(
+            player,"Example Club",fetcher=Mock(return_value=cricbuzz_body.encode())
+        )
+        self.assertTrue(captured,message)
+        self.assertEqual(player["history_identity_corroboration"]["player_name"],"Example Player")
+        self.assertEqual(player["history_identity_corroboration"]["team"],"Example Club")
+        self.assertEqual(player["history_identity_corroboration"]["country"],"Example Country")
+
 
 if __name__ == "__main__":
     unittest.main()
