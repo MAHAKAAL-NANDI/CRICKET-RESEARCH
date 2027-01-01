@@ -20,6 +20,25 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         self.assertEqual(target_match_gender(self.TARGET), "female")
         self.assertEqual(fenstats.target_gender(self.TARGET), "female")
 
+    def test_existing_h2h_rows_require_fixture_gender_and_completed_result(self):
+        from scripts.fetch_h2h_cricsheet import has_complete_h2h
+        target = {
+            "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+            "date": "2027-01-02", "format": "T20", "gender": "women",
+        }
+        rows = [
+            {
+                "date": f"2026-12-{day:02d}", "teams": "Wellington Women vs Otago Women",
+                "score": "140/5 (20.0) vs 141/4 (19.0)", "result": "Wellington Women won by 6 wickets",
+                "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": f"m{day}",
+                "gender": "female", "format": "T20",
+            }
+            for day in range(1, 6)
+        ]
+        self.assertTrue(has_complete_h2h({"target_match": target, "h2h_last_5": rows}))
+        self.assertFalse(has_complete_h2h({"target_match": target, "h2h_last_5": [dict(row, gender="male") for row in rows]}))
+        self.assertFalse(has_complete_h2h({"target_match": target, "h2h_last_5": [dict(row, result="No result") for row in rows]}))
+
     def test_cricsheet_recent_result_filters_reject_dls_and_no_result(self):
         self.assertTrue(team_form.is_completed_result({"outcome": {"winner": "Wellington"}}))
         self.assertFalse(team_form.is_completed_result({"outcome": {"result": "no result"}}))

@@ -37,10 +37,14 @@ def team_norm(value):
 
 def is_completed_result(info):
     """Reject abandoned/no-result and DLS-decided matches from recent-result panels."""
-    info = info if isinstance(info, dict) else {}
-    outcome = info.get("outcome") if isinstance(info.get("outcome"), dict) else {}
-    result = str(outcome.get("result") or "").casefold()
-    method = str(outcome.get("method") or info.get("method") or "").casefold()
+    if isinstance(info, str):
+        result = info.casefold()
+        method = ""
+    else:
+        info = info if isinstance(info, dict) else {}
+        outcome = info.get("outcome") if isinstance(info.get("outcome"), dict) else {}
+        result = str(outcome.get("result") or "").casefold()
+        method = str(outcome.get("method") or info.get("method") or "").casefold()
     if re.search(r"no result|abandoned|cancelled|canceled", result):
         return False
     if re.search(r"\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\b", method + " " + result):

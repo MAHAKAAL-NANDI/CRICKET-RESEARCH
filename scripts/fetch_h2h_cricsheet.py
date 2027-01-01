@@ -9,6 +9,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fetch_team_last_5_cricsheet import norm, team_norm, parse_match, is_completed_result
+try:
+    from venue_names import target_match_gender
+except ModuleNotFoundError:
+    from scripts.venue_names import target_match_gender
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
@@ -24,6 +28,7 @@ def has_complete_h2h(data):
     if not team_a or not team_b or not target_date:
         return False
     expected = {team_norm(team_a), team_norm(team_b)}
+    target_gender = target_match_gender(match)
     if len(expected) != 2:
         return False
     expected_key = "|".join((team_a, team_b, target_date))
@@ -42,6 +47,8 @@ def has_complete_h2h(data):
         source = str(row.get("source_url") or row.get("source") or "")
         if (
             len(sides) != 2 or set(sides) != expected
+            or str(row.get("gender") or "").casefold() != target_gender
+            or not is_completed_result(str(row.get("result") or ""))
             or not row.get("date") or str(row.get("date")) >= target_date
             or len(scores) != 2 or not all(re.match(r"^\s*\d+", part) for part in scores)
             or not row.get("result") or not source.startswith("https://")
