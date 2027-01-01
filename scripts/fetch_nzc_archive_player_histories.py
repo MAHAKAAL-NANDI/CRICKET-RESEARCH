@@ -42,6 +42,8 @@ PROFILE_IDS = {
     "Abby Fookes": "2613112",
     "Georgie McEwan": "2613113",
     "Gemma Burleigh": "2416144",
+    "Ellyse Perry": "187173",
+    "Melie Kerr": "1753217",
 }
 
 
