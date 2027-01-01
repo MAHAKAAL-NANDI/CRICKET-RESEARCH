@@ -28,6 +28,7 @@ on:
       - scripts/fetch_fenstats_venue.py
       - scripts/fetch_google_discovered_venue.py
       - scripts/fetch_match_squads.py
+      - scripts/fetch_nzc_archive_player_histories.py
       - scripts/build_report.py
       - scripts/render_template_image.py
       - scripts/fixture_time.py
@@ -52,6 +53,8 @@ on:
       - scripts/fetch_espn_player_histories.py
       - tests/test_google_player_histories.py
       - tests/test_independent_section_collectors.py
+      - tests/test_nzc_archive_player_histories.py
+      - tests/test_official_roster_cached_evidence.py
       - tests/test_cricket_australia_player_id_variants.py
       - scripts/fetch_bigballsdata_histories.py
       - tests/test_bigballsdata_histories.py
@@ -69,6 +72,7 @@ on:
       - scripts/fetch_team_last_5_cricsheet.py
       - scripts/match_slot.py
       - scripts/load_fixture_json.py
+      - data/fixture.json
       - scripts/validate_research_ready.py
       - tests/test_player_history_readiness.py
       - tests/test_player_history_coverage.py
