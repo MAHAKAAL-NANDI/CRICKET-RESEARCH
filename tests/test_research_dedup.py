@@ -106,15 +106,15 @@ class ResearchDedupTests(unittest.TestCase):
         stored = [
             {"date": "2025-09-26", "teams": "India vs Sri Lanka",
              "score": "150/5 (20.0) vs 145/8 (20.0)", "result": "tie",
-             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "old-1"},
+             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "old-1", "gender": "female", "format": "T20"},
             {"date": "2025-08-10", "teams": "South Africa vs India",
              "score": "160/5 (20.0) vs 150/8 (20.0)", "result": "South Africa won",
-             "source": "https://example.com/old-target-row", "match_id": "old-2"},
+             "source": "https://example.com/old-target-row", "match_id": "old-2", "gender": "female", "format": "T20"},
         ]
         found = [
             {"date": "2026-06-21", "teams": "India vs South Africa",
              "score": "158/7 (20.0) vs 161/4 (19.1)", "result": "South Africa won",
-             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "new-1"},
+             "source": "https://cricsheet.org/downloads/all_json.zip", "match_id": "new-1", "gender": "female", "format": "T20"},
         ]
         merged = merge_h2h_rows(stored, found, ["South Africa Women", "India Women"])
         self.assertEqual(len(merged), 2)

@@ -463,7 +463,7 @@ def parse_h2h_match(payload, filename, archive_name, target_date, target_teams):
 
 
 
-def merge_h2h_rows(stored, found, target_teams=None):
+def merge_h2h_rows(stored, found, target_teams=None, gender=None):
     """Merge H2H rows by match identity (date and team pair), never by score.
 
     Rows parsed in this run replace every stored row for the same date and teams.
@@ -488,6 +488,11 @@ def merge_h2h_rows(stored, found, target_teams=None):
             return ""
         return str(row.get("match_id") or "")
 
+    target_gender = str(gender or target_match_gender({
+        "team_1": (target_teams or ["", ""])[0],
+        "team_2": (target_teams or ["", ""])[1],
+    })).casefold()
+
     def matches_target_pair(row):
         if target_teams is None:
             return True
@@ -495,7 +500,7 @@ def merge_h2h_rows(stored, found, target_teams=None):
         wanted = tuple(sorted(team_norm(team) for team in target_teams))
         return (
             len(wanted) == 2 and sides == wanted
-            and str(row.get("gender") or "").casefold() == TARGET_GENDER
+            and str(row.get("gender") or "").casefold() == target_gender
             and is_completed_result(str(row.get("result") or ""))
             and bool(canonical_t20_format(row.get("format")))
         )
