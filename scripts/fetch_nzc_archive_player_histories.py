@@ -58,6 +58,23 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
+def canonical_archive_url(value):
+    """Use the accessible CricketArchive mirror for NZC archive pages.
+
+    The NZC and Blackcaps archive hosts expose the same player/scorecard IDs.
+    GitHub runners receive intermittent 403/404 responses from archive.nzc.nz;
+    the mirror serves the same canonical archive content and keeps the path/ID
+    unchanged, so provenance remains tied to the actual fetched URL.
+    """
+    parsed = urllib.parse.urlsplit(str(value or "").strip())
+    if parsed.scheme == "https" and (parsed.hostname or "").casefold() == "archive.nzc.nz":
+        return urllib.parse.urlunsplit((
+            parsed.scheme, "archive.blackcaps.co.nz", parsed.path,
+            parsed.query, parsed.fragment,
+        ))
+    return str(value or "").strip()
+
+
 class ProfileHeadingParser(HTMLParser):
     """Collect all h1/h2 headings, excluding unrelated page body text."""
 
@@ -569,7 +586,7 @@ def main(fetcher=None):
         configured = configured or fixture_target.get("nzc_archive_player_profiles") or {}
         configured_profile_names = configured_profile_names or fixture_target.get("nzc_archive_player_profile_names") or {}
         configured_alias_sources = configured_alias_sources or fixture_target.get("nzc_archive_player_profile_alias_sources") or {}
-    configured_by_name = {norm(name): str(url).strip() for name, url in configured.items()}
+    configured_by_name = {norm(name): canonical_archive_url(url) for name, url in configured.items()}
     profile_name_by_name = {
         norm(name): str(profile_name).strip()
         for name, profile_name in configured_profile_names.items()
