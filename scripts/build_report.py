@@ -536,11 +536,13 @@ def main():
 
     # Live dismissal filtering affects the active ranked list only; source/history data is preserved.
     ws.merge_cells("A3:X3")
-    if dismissed_names:
-        removed = ", ".join(sorted(dismissed_names))
-        status = f"LIVE DISMISSAL STATUS — {removed}. Dismissed players remain in the player-history list; only live active-list state is affected."
+    if apply_dismissals and dismissed_names:
+        listed = ", ".join(sorted(dismissed_names))
+        status = f"LIVE DISMISSAL STATUS — {listed}. Dismissed players remain in the player-history list."
+    elif apply_dismissals:
+        status = "LIVE DISMISSAL STATUS — no dismissals in the fresh exact-fixture snapshot. Player-history rows are retained."
     else:
-        status = "LIVE DISMISSAL STATUS — no dismissed players recorded. Player-history rows are retained regardless of live dismissal state."
+        status = "LIVE DISMISSAL STATUS — fresh exact-fixture dismissal data unavailable or stale; no dismissal state applied. Player-history rows are retained."
     ws["A3"] = status
     ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006" if dismissed_names else GREY)
     ws["A3"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
