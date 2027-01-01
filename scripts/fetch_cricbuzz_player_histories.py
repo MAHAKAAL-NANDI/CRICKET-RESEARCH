@@ -86,6 +86,9 @@ KNOWN_EYESCORES_T20_RECORDS = {
 }
 
 KNOWN_PROFILE_LINKS = {
+    # Women's Super Smash / NZ U19 identities independently verified on Cricbuzz.
+    "antoniahamilton": ("36851", "antonia-hamilton"),
+    "meliekerr": ("11855", "melie-kerr-c"),
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
     # Exact Cricbuzz profile identities independently matched to the current
