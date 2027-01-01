@@ -44,6 +44,13 @@ PROFILE_IDS = {
     "Gemma Burleigh": "2416144",
     "Ellyse Perry": "187173",
     "Melie Kerr": "1753217",
+    "Xara Jetly": "2151508",
+    "Georgia Plimmer": "2194803",
+    "Suzie Bates": "45878",
+    "Eden Carson": "1950677",
+    "Nicole Baird": "2616768",
+    "Emma Black": "1950676",
+    "Polly Inglis": "1202158",
 }
 
 
