@@ -538,7 +538,7 @@ def main():
     ws.merge_cells("A3:X3")
     if apply_dismissals and dismissed_names:
         listed = ", ".join(sorted(dismissed_names))
-        status = f"LIVE DISMISSAL STATUS — {listed}. Dismissed players remain in the player-history list."
+        status = f"LIVE DISMISSAL STATUS — {listed}. Dismissed players remain in the player-history list; historical rows are retained."
     elif apply_dismissals:
         status = "LIVE DISMISSAL STATUS — no dismissals in the fresh exact-fixture snapshot. Player-history rows are retained."
     else:
