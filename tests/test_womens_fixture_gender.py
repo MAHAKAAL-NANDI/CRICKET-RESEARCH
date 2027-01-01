@@ -130,7 +130,10 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         target = fixture["target_match"]
-        bundle = target["official_roster_bundle"]
+        bundle = json.loads(json.dumps(target["official_roster_bundle"]))
+        # Disable the cached fallback for this test so the altered live page
+        # cannot be rescued by the previously verified excerpt.
+        bundle["sources"][0].pop("cached_evidence", None)
         expected = [target["team_1"], target["team_2"]]
 
         def fake_fetch(url):
