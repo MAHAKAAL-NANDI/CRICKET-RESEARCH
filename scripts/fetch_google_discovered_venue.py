@@ -316,7 +316,7 @@ def normalize_team_name(value):
         "otago women": "otago sparks", "otago sparks women": "otago sparks",
         "canterbury women": "canterbury magicians", "canterbury magicians women": "canterbury magicians",
         "central districts women": "central hinds", "central hinds women": "central hinds",
-        "northern districts women": "northern brave women", "northern brave": "northern brave women",
+        "northern districts women": "northern brave women", "northern brave women": "northern brave women",
         "auckland women": "auckland hearts", "auckland hearts women": "auckland hearts",
     }
     return aliases.get(normalized, normalized)
