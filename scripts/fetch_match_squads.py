@@ -674,6 +674,13 @@ def verify_official_roster_bundle(bundle, target, expected, fetch_page=fetch_off
         url = str(item.get("url") or "").strip()
         if team not in expected or not url:
             raise SystemExit("Official roster bundle source is not assigned to an exact fixture team.")
+        parsed_host = (urlparse(url).hostname or "").casefold()
+        team_hosts = {
+            "Wellington Blaze": {"cricketwellington.co.nz", "www.cricketwellington.co.nz", "nzc.nz", "www.nzc.nz"},
+            "Otago Sparks": {"otagocricket.co.nz", "www.otagocricket.co.nz", "nzc.nz", "www.nzc.nz"},
+        }
+        if parsed_host not in team_hosts.get(team, set()):
+            raise SystemExit("Official roster bundle source is not from the relevant team's association or NZC.")
         page_text, final_url = fetch_page(url)
         page_norm = norm(page_text)
         required_text = item.get("required_text") or []
@@ -1019,6 +1026,8 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         "note": ("Verified official XI applied after full-squad history collection; non-playing squad members removed."
                  if apply_verified_xi else "Verified official XI retained; squad extras removed."
                  if filter_to_xi else
+                 "Official 2026/27 published squad pool assembled from current association and NZC roster/availability announcements; not the official playing XI. Full player-history research runs before XI filtering."
+                 if live_evidence.get("bundle_verified") else
                  "Full published squads retained for independent player-history collection; official XI filtering is deferred." if preserve_published_squads else
                  "Published squads for this fixture; not the official playing XI.")
     }
