@@ -1091,6 +1091,7 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         })
 
     data["teams"] = output
+    data["published_squad_evidence"] = live_evidence
     data["squad_source"] = {
         "source": source, "sources": team_sources,
         "status": "official_playing_xi" if filter_to_xi else "published_match_squads",
