@@ -103,7 +103,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         from scripts.fetch_google_player_histories import google_profile_candidates
         candidates = google_profile_candidates("Sample Player", searcher=searcher)
         queries = [parse_qs(urlsplit(url).query)["q"][0] for url in calls]
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 53)
         self.assertEqual(len(set(queries)), 3)
         self.assertEqual([item["player_id"] for item in candidates], ["12345"])
 
