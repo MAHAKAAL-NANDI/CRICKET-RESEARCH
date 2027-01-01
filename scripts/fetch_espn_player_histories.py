@@ -50,6 +50,12 @@ PROFILE_IDS = {
     # Verified BBL|16 Melbourne Stars published-squad player identities.
     "austinanlezark": ("1357425", "austin-anlezark"),
     "liamblackford": ("1295849", "liam-blackford"),
+    # Verified New Zealand women's T20 profile IDs from ESPNcricinfo scorecards.
+    "isyparry": ("1466451", "isy-parry"),
+    "anikatodd": ("1417196", "anika-todd"),
+    "harriettcuttance": ("1300021", "harriett-cuttance"),
+    "hannahoconnor": ("1469037", "hannah-o-connor"),
+    "saffronwilson": ("1239674", "saffron-wilson"),
 }
 FORMAT_ALIASES = {
     "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
