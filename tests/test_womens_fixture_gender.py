@@ -53,8 +53,7 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
             "match_id": "women-h2h-1", "gender": "female", "format": "T20",
         }
         merged = histories.merge_h2h_rows(
-            [row], [], ["Wellington Blaze", "Otago Sparks"], "2027-01-02",
-            gender="female",
+            [row], [], ["Wellington Blaze", "Otago Sparks"], gender="female",
         )
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0]["gender"], "female")
@@ -70,8 +69,8 @@ class WomensFixtureGenderRegressionTests(unittest.TestCase):
             ],
         )
         self.assertEqual(resolved, 1)
-        self.assertIn(histories.norm("Canonical Name"), wanted)
-        self.assertIn(histories.norm("Scorecard Alias"), wanted)
+        self.assertEqual(wanted, {histories.norm("Canonical Name"): "Published Name"})
+        self.assertIn(histories.norm("Scorecard Alias"), player_by_key)
         self.assertIs(player_by_key[histories.norm("Scorecard Alias")], player)
 
     def test_cricbuzz_verified_profiles_are_available_without_fixture_match_url(self):
