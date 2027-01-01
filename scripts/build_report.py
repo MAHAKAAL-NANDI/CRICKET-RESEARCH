@@ -53,6 +53,15 @@ def is_dismissed(player, dismissed_names):
     return bool(player_name) and player_name in dismissed_names
 
 
+def players_for_report(team_players, xi_is_verified, dismissed_names=None):
+    """Keep squad/history rows intact; dismissals are only live-strip state."""
+    return select_report_players(
+        team_players,
+        partial_squad_report=not bool(xi_is_verified),
+        live_dismissed_players=dismissed_names or set(),
+    )
+
+
 def verified_xi_names(xi, team_name, match_key):
     """Return XI names only when fixture binding and exact 11-name uniqueness hold."""
     if str(xi.get("status", "")).casefold() != "confirmed" or xi.get("target_match_key") != match_key:
@@ -290,10 +299,8 @@ def main():
             # history list. Keep every published-squad member until both exact-
             # fixture XIs are verified; after that, the XI filter above leaves
             # the eleven official players for this section.
-            report_players = select_report_players(
-                team.get("players", []),
-                partial_squad_report=not xi_is_verified,
-                live_dismissed_players=dismissed_names,
+            report_players = players_for_report(
+                team.get("players", []), xi_is_verified, dismissed_names
             )
             players = [
                 p for p in report_players
