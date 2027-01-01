@@ -91,7 +91,7 @@ def main():
             "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
             "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
-            "icc_match_url":str(target.get("icc_match_url") or ""), "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "",
+            "icc_match_url":str(target.get("icc_match_url") or ""), "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "", "nzc_archive_player_profiles":dict(target.get("nzc_archive_player_profiles") or {}),
             "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
         # Import a fixture XI only if the payload itself passes the strict
         # official-XI validator. A pending placeholder must never erase an
@@ -114,7 +114,7 @@ def main():
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
         "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
         "icc_match_url":str(target.get("icc_match_url") or ""),
-        "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "",
+        "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "", "nzc_archive_player_profiles":dict(target.get("nzc_archive_player_profiles") or {}),
         "sources":list(dict.fromkeys([source]+list(team_sources.values())+list(target.get("sources") or [])+([str(target.get("icc_match_url")).strip()] if str(target.get("icc_match_url") or "").strip() else [])))}
     try:
         from xi_validation import validate_official_xi
