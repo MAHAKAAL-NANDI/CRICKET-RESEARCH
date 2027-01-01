@@ -7357,7 +7357,7 @@
     "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40736&jsconfig=eccn%3Atrue&format=json",
     "source_type": "official_live_scorecard",
     "announced_at": null,
-    "observed_at": "2027-01-01T00:10:16.390678+00:00",
+    "observed_at": "2027-01-01T06:41:41.684332+00:00",
     "teams": {
       "Adelaide Strikers": [
         "Matt Short",
@@ -7586,7 +7586,7 @@
   "cricsheet_history_xi_verified": true,
   "xi_report_dispatch": {
     "target_match_key": "Adelaide Strikers|Melbourne Stars|2026-12-31",
-    "last_dispatched_at": "2027-01-01T00:10:16.505860+00:00",
+    "last_dispatched_at": "2027-01-01T06:41:41.793777+00:00",
     "status": "initial_final_xi_send_requested"
   },
   "bigballsdata_player_history_series_failures": [],
