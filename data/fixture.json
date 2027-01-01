@@ -19,7 +19,157 @@
     ],
     "nzc_match_id": "b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
     "local_timezone": "Pacific/Auckland",
-    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0"
+    "squad_source_url": "https://scoring.nzc.nz/match/b8a83ea7-6bb7-44e7-aaf5-1ea15a50faa0",
+    "official_roster_bundle": {
+      "fixture_key": "Wellington Blaze|Otago Sparks|2027-01-02",
+      "fixture_source_url": "https://www.cricketwellington.co.nz/newsarticle/173377",
+      "expected_counts": {
+        "Wellington Blaze": 19,
+        "Otago Sparks": 18
+      },
+      "teams": {
+        "Wellington Blaze": [
+          "Hannah Francis",
+          "Isla McKenzie",
+          "Isy Parry",
+          "Jess McFadyen",
+          "Jess Simmons",
+          "Natasha Codyre",
+          "Neha Ramanathan",
+          "Nicole Baird",
+          "Rachel Bryant",
+          "Rebecca Burns",
+          "Sam Mackinder",
+          "Anvi Verma",
+          "Xara Jetly",
+          "Georgia Plimmer",
+          "Jess Kerr",
+          "Melie Kerr",
+          "Antonia Hamilton",
+          "Ellyse Perry",
+          "Tahlia Wilson"
+        ],
+        "Otago Sparks": [
+          "Suzie Bates",
+          "Emma Black",
+          "Anna Browning",
+          "Gemma Burleigh",
+          "Harriett Cuttance",
+          "Chloe Deerness",
+          "Abby Fookes",
+          "Louisa Kotkamp",
+          "Georgie McEwan",
+          "Hannah O'Connor",
+          "Anika Todd",
+          "PJ Watkins",
+          "Saffron Wilson",
+          "Eden Carson",
+          "Bella James",
+          "Polly Inglis",
+          "Laura Harris",
+          "Hannah Darlington"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/169397",
+          "team": "Wellington Blaze",
+          "players": [
+            "Hannah Francis",
+            "Isla McKenzie",
+            "Isy Parry",
+            "Jess McFadyen",
+            "Jess Simmons",
+            "Natasha Codyre",
+            "Neha Ramanathan",
+            "Nicole Baird",
+            "Rachel Bryant",
+            "Rebecca Burns",
+            "Sam Mackinder",
+            "Anvi Verma",
+            "Xara Jetly",
+            "Georgia Plimmer",
+            "Jess Kerr",
+            "Melie Kerr"
+          ],
+          "required_text": [
+            "2026/27 Blaze Squad",
+            "Georgia Plimmer",
+            "Jess Kerr",
+            "Melie Kerr"
+          ]
+        },
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/168616",
+          "team": "Wellington Blaze",
+          "players": [
+            "Antonia Hamilton"
+          ],
+          "required_text": [
+            "2026/27",
+            "Antonia Hamilton",
+            "wider Blaze squad"
+          ]
+        },
+        {
+          "url": "https://www.cricketwellington.co.nz/newsarticle/173377",
+          "team": "Wellington Blaze",
+          "players": [
+            "Ellyse Perry",
+            "Tahlia Wilson"
+          ],
+          "required_text": [
+            "Super Smash 2026/27",
+            "Saturday 2 January",
+            "Cello Basin Reserve",
+            "Otago Sparks"
+          ]
+        },
+        {
+          "url": "https://www.otagocricket.co.nz/newsarticle/169428",
+          "team": "Otago Sparks",
+          "players": [
+            "Suzie Bates",
+            "Emma Black",
+            "Anna Browning",
+            "Gemma Burleigh",
+            "Harriett Cuttance",
+            "Chloe Deerness",
+            "Abby Fookes",
+            "Louisa Kotkamp",
+            "Georgie McEwan",
+            "Hannah O'Connor",
+            "Anika Todd",
+            "PJ Watkins",
+            "Saffron Wilson",
+            "Eden Carson",
+            "Bella James",
+            "Polly Inglis"
+          ],
+          "required_text": [
+            "Sparks Complete 2026/27 Squad",
+            "Otago Sparks Contracted Players",
+            "Eden Carson",
+            "Bella James",
+            "Polly Inglis"
+          ]
+        },
+        {
+          "url": "https://www.nzc.nz/sparks-name-overseas-recruits/",
+          "team": "Otago Sparks",
+          "players": [
+            "Laura Harris",
+            "Hannah Darlington"
+          ],
+          "required_text": [
+            "Sparks name overseas recruits",
+            "Laura Harris",
+            "Hannah Darlington",
+            "upcoming Super Smash"
+          ]
+        }
+      ]
+    }
   },
   "sources": [
     "https://nzc.nz/media/fztgg3hm/a3-schedule-2.pdf",
