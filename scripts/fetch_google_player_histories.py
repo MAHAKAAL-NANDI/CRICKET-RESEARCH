@@ -232,6 +232,36 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
             self.matches.append(item)
 
 
+def competition_search_terms(target_match=None, target_gender="male"):
+    target_match = target_match or {}
+    gender = str(target_gender or "").casefold()
+    terms = [str(target_match.get("competition") or "").strip()]
+    if gender == "female":
+        terms.extend([
+            "Women's Super Smash",
+            "Super Smash Women",
+            "Women's Big Bash League",
+            "Women's T20 World Cup",
+            "Women's Premier League",
+            "Women's T20 Challenge",
+        ])
+    else:
+        terms.extend(["Big Bash League", "T20 Blast", "T20 Max"])
+    terms.extend([
+        str(target_match.get("team_1") or "").strip(),
+        str(target_match.get("team_2") or "").strip(),
+    ])
+    unique = []
+    seen = set()
+    for term in terms:
+        key = norm(term)
+        if term and key and key not in seen:
+            seen.add(key)
+            unique.append(term)
+    return unique
+
+
+
 def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None):
     """Search Cricbuzz player-performance pages one query at a time, newest years first."""
     name = str(player_name or "").strip()
