@@ -387,6 +387,20 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         ]
         self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male"), 1)
 
+    def test_google_discovery_failure_is_raised_when_no_verified_fallback_history_exists(self):
+        def blocked_search(_url):
+            raise RuntimeError("Google search blocked by test fixture")
+
+        player = {"name": "Unregistered Test Player", "recent_matches": []}
+        with self.assertRaisesRegex(RuntimeError, "Google discovery"):
+            collect_google_cricbuzz_scorecards(
+                player,
+                "2026-12-30",
+                target_gender="female",
+                searcher=blocked_search,
+                fetcher=lambda _url: "",
+            )
+
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
         payload = self.scorecard()
