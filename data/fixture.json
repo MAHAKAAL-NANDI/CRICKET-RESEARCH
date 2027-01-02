@@ -1,33 +1,31 @@
 {
   "target_match": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Perth Scorchers",
-    "date": "2027-01-02",
-    "time": "13:45 IST",
-    "local_time": "19:15 AEDT",
+    "team_1": "India",
+    "team_2": "Zimbabwe",
+    "date": "2027-01-03",
+    "time": "14:00 IST",
+    "local_time": "14:00 IST",
     "timezone": "Asia/Kolkata",
-    "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney",
-    "format": "T20",
+    "venue": "Eden Gardens, Kolkata",
+    "format": "ODI",
     "gender": "men",
-    "competition": "KFC Big Bash League 2026-27 (BBL|16)",
-    "match_number": "21st Match",
+    "competition": "Zimbabwe in India 2027",
+    "match_number": "1st ODI",
     "sources": [
-      "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-      "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-      "https://www.cricket.com.au/matches/series/CA%3A4691"
+      "https://www.bcci.tv/series/international/c348c2a2-885d-4261-ba60-0af0c6ebf4ec/zimbabwe-in-india-9062",
+      "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027"
     ],
-    "local_timezone": "Australia/Sydney",
-    "squad_source_url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner"
+    "local_timezone": "Asia/Kolkata",
+    "squad_source_url": "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027"
   },
   "sources": [
-    "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-    "https://www.cricket.com.au/matches/series/CA%3A4691"
+    "https://www.bcci.tv/series/international/c348c2a2-885d-4261-ba60-0af0c6ebf4ec/zimbabwe-in-india-9062",
+    "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027"
   ],
   "squad_source_status": "published_squads_available",
-  "squad_source": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027",
   "squad_sources": {
-    "Sydney Thunder": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "Perth Scorchers": "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption"
+    "India": "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027",
+    "Zimbabwe": "https://www.cricbuzz.com/cricket-match-facts/151679/ind-vs-zim-1st-odi-zimbabwe-tour-of-india-2027"
   }
 }
