@@ -659,7 +659,7 @@ def cricbuzz_profile_scorecard_candidates(player_name, target_date, target_gende
         if not scorecard_url:
             continue
         path = urllib.parse.urlsplit(scorecard_url).path
-        match = re.search(r"/(?:live-cricket-scorecard|scorecard)/(\\d+)(?:/|$)", path)
+        match = re.search(r"/(?:live-cricket-scorecard|scorecard)/(\d+)(?:/|$)", path)
         if not match:
             continue
         match_id = match.group(1)
