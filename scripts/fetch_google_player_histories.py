@@ -839,8 +839,30 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     fresh = []
     for row in rows:
         record = to_record(row, target_date, name, profile["player_id"], target_gender)
-        if record and record.get("format") in {"T20", "T20I"}:
-            fresh.append(record)
+        if not record or record.get("format") not in {"T20", "T20I", "IT20"}:
+            continue
+        # Fetch the individual scorecard, not just the profile's match-list row.
+        # The profile table discovers candidates; the scorecard page supplies
+        # retained bytes and must visibly contain the exact player's name.
+        try:
+            scorecard_payload = fetcher(record["source"])
+            if isinstance(scorecard_payload, bytes):
+                scorecard_bytes = scorecard_payload
+                scorecard_text = scorecard_payload.decode("utf-8", errors="replace")
+            else:
+                scorecard_text = str(scorecard_payload or "")
+                scorecard_bytes = scorecard_text.encode("utf-8")
+            if not scorecard_bytes or norm(name) not in norm(scorecard_text):
+                continue
+            fetched_at = datetime.now(timezone.utc).isoformat()
+            record["fetched_at"] = fetched_at
+            record["verification"] = build_verification(
+                "espncricinfo", record["source"], scorecard_bytes,
+                fetched_at, record, name,
+            )
+        except Exception:
+            continue
+        fresh.append(record)
 
     fetched_at = datetime.now(timezone.utc).isoformat()
     ordered = merge_history_records(
