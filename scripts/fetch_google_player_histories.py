@@ -839,9 +839,9 @@ def espn_scorecard_record(parsed, player_name, target_date, target_gender, sourc
     """Create a player appearance only from the parsed individual ESPN scorecard."""
     if not isinstance(parsed, dict) or parsed.get("parser_error"):
         return None
-    match = re.search(r"/scorecard/(\\d+)(?:/|$)", urllib.parse.urlsplit(source_url).path)
+    match = re.search(r"/scorecard/(\d+)(?:/|$)", urllib.parse.urlsplit(source_url).path)
     if not match:
-        match = re.search(r"-(\\d+)/full-scorecard$", urllib.parse.urlsplit(source_url).path)
+        match = re.search(r"-(\d+)/full-scorecard$", urllib.parse.urlsplit(source_url).path)
     if not match:
         return None
     match_id = match.group(1)
@@ -852,11 +852,11 @@ def espn_scorecard_record(parsed, player_name, target_date, target_gender, sourc
     if record_format not in {"T20", "T20I", "IT20"} or gender != canonical_gender(target_gender):
         return None
     match_date = str(parsed.get("match_date") or "")[:10]
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", match_date) or match_date >= str(target_date):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", match_date) or match_date >= str(target_date):
         return None
     result = str(parsed.get("result") or "").strip()
-    if (not result or re.search(r"\\bno result\\b|\\babandoned\\b|\\bcancelled\\b|\\bdls\\b|duckworth|revised target|rain rule", result, re.I)
-            or not re.search(r"\\bwon by\\b|\\btied\\b|\\btie\\b|\\bsuper over\\b", result, re.I)
+    if (not result or re.search(r"\bno result\b|\babandoned\b|\bcancelled\b|\bdls\b|duckworth|revised target|rain rule", result, re.I)
+            or not re.search(r"\bwon by\b|\btied\b|\btie\b|\bsuper over\b", result, re.I)
             or parsed.get("dls_applied") is True):
         return None
 
