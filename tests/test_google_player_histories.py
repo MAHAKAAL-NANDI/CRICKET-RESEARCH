@@ -688,6 +688,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             "batting": {"runs": 1}, "bowling": {"wickets": 1},
         }
         verified = dict(legacy)
+        verified["match_id"] = "cricbuzz_scorecard:159243"
         verified["verification"] = build_verification(
             "cricbuzz", verified["source"], b'{"matchId":159243}',
             verified["fetched_at"], verified, "Calvin Harrison",
