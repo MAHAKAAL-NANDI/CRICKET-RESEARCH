@@ -138,7 +138,7 @@ class GoogleITBridgeTests(unittest.TestCase):
             second = raw_record(
                 match_id="98766", source_url=second_url, source=second_url,
                 venue_id="291", venue_slug="manuka-oval-canberra",
-                venue_name="Manuka Oval, Canberra",
+                venue_name="Manuka Oval, Canberra", match_date="2026-12-19",
             )
             summaries = []
             for row in (first, second):
