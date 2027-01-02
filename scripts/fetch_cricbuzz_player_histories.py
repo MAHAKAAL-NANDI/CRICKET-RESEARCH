@@ -92,6 +92,68 @@ KNOWN_EYESCORES_T20_RECORDS = {
     ]
 }
 
+# Independently verified Riley Kingsell youth scorecards. His Cricbuzz profile
+# (ID 1431003; DOB 26 Sep 2005) matches the official Cricket Australia profile.
+# U19 is retained as age_group; Youth Tests/ODIs retain their underlying format.
+KNOWN_VERIFIED_CAREER_SCORECARD_RECORDS = {
+    "rileykingsell": [
+        {
+            "date": "2024-10-07",
+            "opponent": "India U19",
+            "competition": "Australia Under 19 tour of India, 2024",
+            "venue": "MA Chidambaram Stadium, Chennai",
+            "format": "TEST",
+            "age_group": "U19",
+            "gender": "male",
+            "batting": {"runs": 6, "balls": 26, "fours": 1, "sixes": 0},
+            "bowling": {"overs": "1.3", "maidens": 0, "runs": 7, "wickets": 1, "economy": 4.67},
+            "source": "https://www.cricbuzz.com/live-cricket-scorecard/106452/indu19-vs-ausu19-2nd-youth-test-australia-under-19-tour-of-india-2024",
+            "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/106452/indu19-vs-ausu19-2nd-youth-test-australia-under-19-tour-of-india-2024",
+            "source_name": "Cricbuzz scorecard",
+            "match_date": "2024-10-07",
+            "fetched_at": "2027-01-02T17:05:00+05:30",
+            "match_id": "cricbuzz:106452",
+            "sources": ["https://www.cricbuzz.com/live-cricket-scorecard/106452/indu19-vs-ausu19-2nd-youth-test-australia-under-19-tour-of-india-2024"]
+        },
+        {
+            "date": "2024-09-30",
+            "opponent": "India U19",
+            "competition": "Australia Under 19 tour of India, 2024",
+            "venue": "MA Chidambaram Stadium, Chennai",
+            "format": "TEST",
+            "age_group": "U19",
+            "gender": "male",
+            "batting": {"runs": 101, "balls": 134, "fours": 16, "sixes": 2},
+            "bowling": {"status": "did_not_bowl"},
+            "source": "https://www.cricbuzz.com/live-cricket-scorecard/106449/indu19-vs-ausu19-1st-youth-test-australia-under-19-tour-of-india-2024",
+            "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/106449/indu19-vs-ausu19-1st-youth-test-australia-under-19-tour-of-india-2024",
+            "source_name": "Cricbuzz scorecard",
+            "match_date": "2024-09-30",
+            "fetched_at": "2027-01-02T17:05:00+05:30",
+            "match_id": "cricbuzz:106449",
+            "sources": ["https://www.cricbuzz.com/live-cricket-scorecard/106449/indu19-vs-ausu19-1st-youth-test-australia-under-19-tour-of-india-2024"]
+        },
+        {
+            "date": "2024-09-23",
+            "opponent": "India U19",
+            "competition": "Australia Under 19 tour of India, 2024",
+            "venue": "Cricket Association Puducherry Siechem Ground, Puducherry",
+            "format": "ODI",
+            "age_group": "U19",
+            "gender": "male",
+            "batting": {"runs": 15, "balls": 29, "fours": 1, "sixes": 0},
+            "bowling": {"overs": "3", "maidens": 0, "runs": 23, "wickets": 0, "economy": 7.67},
+            "source": "https://www.cricbuzz.com/live-cricket-scorecard/106436/indu19-vs-ausu19-2nd-youth-odi-australia-under-19-tour-of-india-2024",
+            "source_url": "https://www.cricbuzz.com/live-cricket-scorecard/106436/indu19-vs-ausu19-2nd-youth-odi-australia-under-19-tour-of-india-2024",
+            "source_name": "Cricbuzz scorecard",
+            "match_date": "2024-09-23",
+            "fetched_at": "2027-01-02T17:05:00+05:30",
+            "match_id": "cricbuzz:106436",
+            "sources": ["https://www.cricbuzz.com/live-cricket-scorecard/106436/indu19-vs-ausu19-2nd-youth-odi-australia-under-19-tour-of-india-2024"]
+        }
+    ]
+}
+
 KNOWN_PROFILE_LINKS = {
     "rileykingsell": ("1431003", "riley-kingsell"),
     "brycejackson": ("55587", "bryce-jackson"),
@@ -647,7 +709,9 @@ def main():
                 continue
             if verified_history_count(existing, before_date, target_gender) >= 10:
                 continue
-            extra_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
+            eyescores_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
+            career_scorecard_records = KNOWN_VERIFIED_CAREER_SCORECARD_RECORDS.get(profile_norm(name), [])
+            extra_records = eyescores_records + career_scorecard_records
             profile = profiles.get(profile_norm(name))
             fresh = []
             if profile:
@@ -670,8 +734,10 @@ def main():
             sources = list(player.get("history_sources_checked") or [])
             if SOURCE_LABEL not in sources:
                 sources.append(SOURCE_LABEL)
-            if extra_records and "Eyescores verified domestic T20 scorecards" not in sources:
+            if eyescores_records and "Eyescores verified domestic T20 scorecards" not in sources:
                 sources.append("Eyescores verified domestic T20 scorecards")
+            if career_scorecard_records and "Cricbuzz verified U19 scorecards" not in sources:
+                sources.append("Cricbuzz verified U19 scorecards")
             player["history_sources_checked"] = sources
             verified_count = verified_history_count(ordered, before_date, target_gender)
             player["history_verified_records"] = verified_count
