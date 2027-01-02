@@ -12,6 +12,7 @@ on:
       - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
       - fix/player-list-retain-dismissed-history
+      - fix/cricket-research-reconcile-jan02
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
