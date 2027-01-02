@@ -180,8 +180,8 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
     """Return a validation error for a history format/gender mismatch, or None."""
     if record_format not in accepted_formats:
         return "unsupported format"
-    if record_gender != target_gender:
-        return "missing or wrong gender"
+    if record_gender and record_gender != target_gender:
+        return "wrong gender"
     if record_format not in target_format_aliases and record_gender != target_gender:
         return f"missing verified {target_gender} gender tag for cross-format history"
     return None
@@ -398,10 +398,10 @@ def main():
     target_gender=fixture_gender(target_match)
     if target_gender=="male":
         accepted_formats={"TEST","ODI","T20","T20I","IT20"}
-        target_format_aliases=set(accepted_formats)
+        target_format_aliases={"T20","T20I","IT20"}
     elif target_gender=="female":
         accepted_formats={"TEST","ODI","T20","T20I","IT20","WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
-        target_format_aliases=set(accepted_formats)
+        target_format_aliases={"WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
     else:
         accepted_formats={target_format}
         target_format_aliases={target_format}
