@@ -235,6 +235,16 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 for record in player["recent_matches"]:
                     record["format"] = "T20I"
                     record["gender"] = "female"
+                    # The evidence binds the exact format/player/date fields;
+                    # rebuild it after changing the fixture-gender test record.
+                    raw = json.dumps(
+                        {"fixture": record["match_id"], "player": player["name"], "format": "T20I"},
+                        sort_keys=True,
+                    ).encode()
+                    record["verification"] = build_verification(
+                        "cricket_australia", record["source_url"], raw,
+                        "2026-11-30T10:00:00+00:00", record, player["name"],
+                    )
         for row in data["venue_last_10_matches"]:
             row["gender"] = "female"
         for rows in data["same_ground_last_5"]["by_team"].values():
