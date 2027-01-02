@@ -109,6 +109,9 @@ KNOWN_PROFILE_LINKS = {
     # Exact player-profile identities verified from Cricbuzz search results for
     # the current Perth Scorchers / Sydney Thunder published squads.
     "calvinharrison": ("18415", "calvin-harrison"),
+    # Google-discovered exact Cricbuzz profiles verified against names and current squad identity.
+    "aneurindonald": ("10026", "aneurin-donald-wk"),
+    "trentboult": ("8117", "trent-boult"),
     "joelcurtis": ("52502", "joel-curtis"),
     "albertesterhuysen": ("1462973", "albert-esterhuysen"),
     "willmalajczuk": ("1462907", "will-malajczuk"),
