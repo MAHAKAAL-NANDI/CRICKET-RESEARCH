@@ -750,7 +750,7 @@ def google_profile_candidates(player_name, searcher=None):
         f'"{name}" ESPNcricinfo cricketer profile T20',
     )
     unique, failures = {}, []
-    search = searcher or fetch
+    search = searcher or google_search_fetch
     for query in queries:
         url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
         try:
@@ -1034,6 +1034,7 @@ def main(searcher=None, fetcher=None):
     updated, failures = 0, {}
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
+            name = str(player.get("name") or "Unknown")
             records = player.get("recent_matches") or []
             short_career_valid, _ = validate_player_history_coverage(player)
             if (player.get("history_status") == "complete_career_under_10"
@@ -1041,7 +1042,6 @@ def main(searcher=None, fetcher=None):
                 continue
             if verified_t20_history_count(records, target_date, target_gender, name) >= 10:
                 continue
-            name = str(player.get("name") or "Unknown")
             source_errors = []
             cricbuzz_count = 0
             espn_count = 0
