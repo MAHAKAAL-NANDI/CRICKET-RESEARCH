@@ -858,7 +858,7 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
 
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
-    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
+    verified_count = verified_t20_history_count(ordered, target_date, target_gender, name)
     player["history_verified_records"] = verified_count
     if verified_count == 10:
         player["history_status"] = "complete_last_10"
@@ -930,7 +930,7 @@ def main(searcher=None, fetcher=None):
                 except Exception as exc:
                     source_errors.append("ESPNcricinfo: " + str(exc))
             count = cricbuzz_count + espn_count
-            final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
+            final_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender, name)
             if count:
                 updated += 1
                 print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
