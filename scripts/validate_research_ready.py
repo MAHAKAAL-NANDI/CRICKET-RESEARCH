@@ -11,6 +11,11 @@ except ModuleNotFoundError:
     # from workflow inline Python, where sys.path[0] is the repository root.
     from scripts.xi_validation import validate_official_xi
 
+try:
+    from history_verification import history_key, verify_record, verified_records
+except ModuleNotFoundError:
+    from scripts.history_verification import history_key, verify_record, verified_records
+
 DATA=Path("data/research.json")
 
 def norm_team(value):
@@ -199,6 +204,12 @@ def validate_player_history_coverage(player):
     if required != 10:
         return False, f"{name} must retain the ten-match history target."
     records=player.get("recent_matches") or []
+    verified=verified_records(records,name)
+    if len(verified)!=len(records):
+        return False, f"{name} has one or more history rows without valid fetched-scorecard verification evidence."
+    appearance_keys=[history_key(row) for row in verified]
+    if len(set(appearance_keys))!=len(appearance_keys):
+        return False, f"{name} has duplicate cross-provider scorecard appearances."
     if len(records)>10:
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
@@ -439,6 +450,9 @@ def main():
                 seen_ids.add(match_id)
                 if record.get("is_estimated") or record.get("placeholder"):
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
+                evidence_ok, evidence_reason = verify_record(record, player["name"])
+                if not evidence_ok:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" lacks verified scorecard evidence: "+evidence_reason+".")
                 display_ok, display_reason = validate_player_display_fields(record, player["name"])
                 if not display_ok:
                     raise SystemExit(
