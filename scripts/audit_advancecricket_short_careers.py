@@ -20,10 +20,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 try:
     from scripts.history_verification import verify_record
-    from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, fetch_profile_career_total
+    from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, MatchTableParser, fetch_profile_career_total
 except ModuleNotFoundError:
     from history_verification import verify_record
-    from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, fetch_profile_career_total
+    from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, MatchTableParser, fetch_profile_career_total
 DATA = ROOT / "data" / "research.json"
 SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 PROFILE_URLS = {
@@ -68,6 +68,55 @@ def fetch(url):
 
 
 def profile_t20_total(html, player_name, source_url=''):
+    raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
+    host = (urlsplit(str(source_url or "")).hostname or "").casefold()
+    identity_parser = VisibleTextParser()
+    identity_parser.feed(raw)
+    visible = " ".join(identity_parser.parts)
+    if norm(player_name) not in norm(visible):
+        raise ValueError("independent player profile does not identify the exact player")
+
+    if host.endswith("cricprism.com"):
+        tables = MatchTableParser()
+        tables.feed(raw)
+        totals = {}
+        for row in tables.rows:
+            if len(row) < 2:
+                continue
+            label = norm(row[0])
+            if label in {"bbl", "t20 leagues"}:
+                value = re.sub(r"[^0-9]", "", str(row[1] or ""))
+                if value:
+                    totals[label] = max(totals.get(label, 0), int(value))
+        if not totals:
+            raise ValueError("CricPrism profile has no parseable BBL/T20 leagues career totals")
+        return sum(totals.values()), {label.upper(): count for label, count in totals.items()}
+
+    if host.endswith("statz.ai"):
+        tables = MatchTableParser()
+        tables.feed(raw)
+        for index, header_row in enumerate(tables.rows):
+            headers = [norm(cell) for cell in header_row]
+            if "competition" not in headers or "season" not in headers:
+                continue
+            matches_index = headers.index("m") if "m" in headers else (
+                headers.index("matches") if "matches" in headers else -1
+            )
+            if matches_index < 0:
+                continue
+            total = 0
+            for row in tables.rows[index + 1:]:
+                if len(row) <= matches_index:
+                    continue
+                if "competition" in [norm(cell) for cell in row]:
+                    break
+                value = re.sub(r"[^0-9]", "", str(row[matches_index] or ""))
+                if value:
+                    total += int(value)
+            if total:
+                return total, {"T20": total}
+        raise ValueError("Statz.ai T20 profile has no parseable competition match totals")
+
     parser = VisibleTextParser()
     raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
     parser.feed(raw)
