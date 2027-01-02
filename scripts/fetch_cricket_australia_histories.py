@@ -20,6 +20,15 @@ KNOWN_MENS_T20_COMPETITIONS={
     "4691":"KFC Big Bash League 2026-27 (BBL|16)",
     "4708":"Study NT Top End T20 Series 2026",
 }
+# Official Cricket Australia historical domestic competition IDs. The live
+# catalogue omits completed seasons, so these must be queried explicitly to
+# recover players' latest senior List A and first-class matches.
+KNOWN_MENS_MULTI_FORMAT_COMPETITIONS={
+    "2688":"Sheffield Shield 2024-25",
+    "3196":"Sheffield Shield 2025-26",
+    "2686":"One-Day Cup 2024-25",
+    "3194":"One-Day Cup 2025-26",
+}
 
 def norm(v):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v or "").casefold()).split())
@@ -345,6 +354,7 @@ def main():
     discovered=competitions(catalogue)
     competition_ids={str(item["id"]):str(item["name"]) for item in discovered}
     competition_ids.update(KNOWN_MENS_T20_COMPETITIONS)
+    competition_ids.update(KNOWN_MENS_MULTI_FORMAT_COMPETITIONS)
     comp_ids=sorted(competition_ids)
     if not comp_ids:
         raise SystemExit("Cricket Australia competition catalogue exposed no supported men's Big Bash/T20 Max T20 competitions.")
