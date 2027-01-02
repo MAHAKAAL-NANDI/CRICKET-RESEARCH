@@ -11,6 +11,7 @@ on:
       - scripts/fetch_cricbuzz_player_histories.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_cricket_australia_histories.py
+      - scripts/audit_advancecricket_short_careers.py
       - scripts/enforce_t20_histories.py
       - scripts/update_player_history_ledger.py
       - scripts/validate_player_history_squad.py
@@ -78,6 +79,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         run: python scripts/fetch_google_player_histories.py
+      - name: Audit independently verified short T20 careers
+        continue-on-error: true
+        run: python scripts/audit_advancecricket_short_careers.py
       - name: Normalize only evidence-verified T20-family histories
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
