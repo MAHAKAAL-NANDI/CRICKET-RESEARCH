@@ -305,4 +305,16 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["squad_source"]["status"],"published_match_squads")
             self.assertEqual([len(team["players"]) for team in loaded["teams"]],[14,14])
 
+
+    def test_cricket_australia_match_id_and_fixture_gender_survive_fixture_loading(self):
+        fixture = self.fixture()
+        fixture["target_match"]["cricket_australia_match_id"] = "40739"
+        fixture["target_match"]["gender"] = "men"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, {})
+            loaded = self.run_loader(root)
+            self.assertEqual(loaded["target_match"]["cricket_australia_match_id"], "40739")
+            self.assertEqual(loaded["target_match"]["gender"], "men")
+
 if __name__=="__main__": unittest.main()
