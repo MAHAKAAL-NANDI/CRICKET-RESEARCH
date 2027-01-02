@@ -84,7 +84,11 @@ def profile_t20_total(html, player_name, source_url=''):
             if len(row) < 2:
                 continue
             label = norm(row[0]).removeprefix("button")
-            if label in {"bbl", "t20leagues"}:
+            if label.endswith("bbl"):
+                label = "bbl"
+            elif label.endswith("t20leagues"):
+                label = "t20 leagues"
+            if label in {"bbl", "t20 leagues"}:
                 value = re.sub(r"[^0-9]", "", str(row[1] or ""))
                 if value:
                     totals[label] = max(totals.get(label, 0), int(value))
