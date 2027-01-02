@@ -10,7 +10,7 @@ from scripts.history_verification import (
 )
 
 
-def make_row(provider="cricket_australia", source=None, match_id="ca-42", player="Test Player"):
+def make_row(provider="cricket_australia", source=None, match_id="ca_fixture_42", player="Test Player"):
     source = source or "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=42"
     row = {
         "date": "2026-12-20",
@@ -52,6 +52,10 @@ class HistoryVerificationTests(unittest.TestCase):
         self.assertFalse(verify_record(row, "Test Player")[0])
         row = make_row()
         row["verification"]["date"] = "2026-12-19"
+        self.assertFalse(verify_record(row, "Test Player")[0])
+
+    def test_cricket_australia_match_id_must_match_url(self):
+        row = make_row(match_id="ca_fixture_999")
         self.assertFalse(verify_record(row, "Test Player")[0])
 
     def test_invalid_digest_and_timestamp_are_rejected(self):
