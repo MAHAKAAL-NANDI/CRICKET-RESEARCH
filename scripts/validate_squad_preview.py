@@ -112,13 +112,14 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
 
-    if target_format in {"T20", "T20I", "IT20"} and target_gender == "male":
-        accepted_formats = {"T20", "T20I", "IT20"}
-        target_aliases = {"T20", "T20I", "IT20"}
+    if target_gender == "male":
+        # Histories are the latest ten actual senior matches across formats,
+        # not just T20 appearances; every row must still carry explicit male provenance.
+        accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20"}
+        target_aliases = set(accepted_formats)
     elif target_gender == "female":
-        accepted_formats = {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
-        # Generic T20/T20I labels require an explicit matching gender tag.
-        target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I"}
+        accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
+        target_aliases = set(accepted_formats)
     else:
         accepted_formats = {target_format}
         target_aliases = {target_format}
