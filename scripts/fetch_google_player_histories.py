@@ -28,6 +28,7 @@ from scripts.validate_research_ready import validate_player_history_coverage
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
 )
+from scripts.espncricinfo_scorecard_parser import parse_espncricinfo_scorecard
 
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
@@ -834,6 +835,109 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
     return matches[0]
 
 
+def espn_scorecard_record(parsed, player_name, target_date, target_gender, source_url):
+    """Create a player appearance only from the parsed individual ESPN scorecard."""
+    if not isinstance(parsed, dict) or parsed.get("parser_error"):
+        return None
+    match = re.search(r"/scorecard/(\\d+)(?:/|$)", urllib.parse.urlsplit(source_url).path)
+    if not match:
+        match = re.search(r"-(\\d+)/full-scorecard$", urllib.parse.urlsplit(source_url).path)
+    if not match:
+        return None
+    match_id = match.group(1)
+    if str(parsed.get("match_id") or "") != match_id:
+        return None
+    record_format = canonical_t20_format(parsed.get("format"))
+    gender = canonical_gender(parsed.get("gender"))
+    if record_format not in {"T20", "T20I", "IT20"} or gender != canonical_gender(target_gender):
+        return None
+    match_date = str(parsed.get("match_date") or "")[:10]
+    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", match_date) or match_date >= str(target_date):
+        return None
+    result = str(parsed.get("result") or "").strip()
+    if (not result or re.search(r"\\bno result\\b|\\babandoned\\b|\\bcancelled\\b|\\bdls\\b|duckworth|revised target|rain rule", result, re.I)
+            or not re.search(r"\\bwon by\\b|\\btied\\b|\\btie\\b|\\bsuper over\\b", result, re.I)
+            or parsed.get("dls_applied") is True):
+        return None
+
+    innings = parsed.get("innings") or []
+    teams = list(dict.fromkeys(
+        str(inn.get("team") or "").strip()
+        for inn in innings if str(inn.get("team") or "").strip()
+    ))
+    if len(teams) != 2:
+        return None
+    wanted = norm(player_name)
+    player_teams = set()
+    batting_rows = []
+    bowling_rows = []
+    for inn in innings:
+        team = str(inn.get("team") or "").strip()
+        for batter in inn.get("batters") or []:
+            if norm(batter.get("name")) == wanted:
+                player_teams.add(team)
+                batting_rows.append(batter)
+        for bowler in inn.get("bowlers") or []:
+            if norm(bowler.get("name")) == wanted:
+                player_teams.add(team)
+                bowling_rows.append(bowler)
+    if len(player_teams) != 1:
+        return None
+    player_team = next(iter(player_teams))
+    opponent = next((team for team in teams if norm(team) != norm(player_team)), "")
+    if not opponent:
+        return None
+
+    batting = (
+        {
+            "runs": sum(int(row.get("runs") or 0) for row in batting_rows),
+            "balls": sum(int(row.get("balls") or 0) for row in batting_rows),
+            "fours": sum(int(row.get("fours") or 0) for row in batting_rows),
+            "sixes": sum(int(row.get("sixes") or 0) for row in batting_rows),
+            "dismissal": "; ".join(str(row.get("dismissal") or "") for row in batting_rows if row.get("dismissal")),
+        }
+        if batting_rows else {"status": "did_not_bat"}
+    )
+    if bowling_rows:
+        legal_balls = 0
+        for row in bowling_rows:
+            over_text = str(row.get("overs") or "0").split(".", 1)
+            try:
+                legal_balls += int(over_text[0]) * 6 + (int(over_text[1]) if len(over_text) > 1 else 0)
+            except ValueError:
+                return None
+        conceded = sum(int(row.get("runs_conceded") or 0) for row in bowling_rows)
+        wickets = sum(int(row.get("wickets") or 0) for row in bowling_rows)
+        bowling = {
+            "overs": f"{legal_balls // 6}.{legal_balls % 6}",
+            "maidens": sum(int(row.get("maidens") or 0) for row in bowling_rows),
+            "runs": conceded,
+            "wickets": wickets,
+            "economy": round(conceded / (legal_balls / 6), 2) if legal_balls else None,
+        }
+    else:
+        bowling = {"status": "did_not_bowl"}
+
+    return {
+        "date": match_date,
+        "match_date": match_date,
+        "opponent": opponent,
+        "competition": "ESPNcricinfo scorecard",
+        "venue": str(parsed.get("venue_name") or ""),
+        "format": record_format,
+        "gender": gender,
+        "source": source_url,
+        "source_url": source_url,
+        "source_name": "ESPNcricinfo scorecard",
+        "match_id": "espn_scorecard:" + match_id,
+        "player_name": player_name,
+        "batting": batting,
+        "bowling": bowling,
+        "result": result,
+        "sources": [source_url],
+    }
+
+
 def collect_player_history(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
     name = str(player.get("name") or "").strip()
     if not name:
@@ -844,40 +948,44 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     rows = rows_from_html(fetcher(matches_url))
     fresh = []
     for row in rows:
-        record = to_record(row, target_date, name, profile["player_id"], target_gender)
-        if not record or record.get("format") not in {"T20", "T20I", "IT20"}:
+        hint = to_record(row, target_date, name, profile["player_id"], target_gender)
+        if not hint or hint.get("format") not in {"T20", "T20I", "IT20"}:
             continue
-        # Fetch the individual scorecard, not just the profile's match-list row.
-        # The profile table discovers candidates; the scorecard page supplies
-        # retained bytes and must visibly contain the exact player's name.
         try:
-            scorecard_payload = fetcher(record["source"])
+            scorecard_payload = fetcher(hint["source"])
             if isinstance(scorecard_payload, bytes):
                 scorecard_bytes = scorecard_payload
-                scorecard_text = scorecard_payload.decode("utf-8", errors="replace")
+                scorecard_html = scorecard_payload.decode("utf-8", errors="replace")
             else:
-                scorecard_text = str(scorecard_payload or "")
-                scorecard_bytes = scorecard_text.encode("utf-8")
-            if not scorecard_bytes or norm(name) not in norm(scorecard_text):
+                scorecard_html = str(scorecard_payload or "")
+                scorecard_bytes = scorecard_html.encode("utf-8")
+            if not scorecard_bytes:
+                continue
+            parsed = parse_espncricinfo_scorecard(scorecard_html, hint["source"])
+            record = espn_scorecard_record(
+                parsed, name, target_date, target_gender, hint["source"],
+            )
+            if not record:
                 continue
             fetched_at = datetime.now(timezone.utc).isoformat()
             record["fetched_at"] = fetched_at
+            record["content_sha256"] = hashlib.sha256(scorecard_bytes).hexdigest()
             record["verification"] = build_verification(
                 "espncricinfo", record["source"], scorecard_bytes,
                 fetched_at, record, name,
             )
+            fresh.append(record)
         except Exception:
             continue
-        fresh.append(record)
+
+    if not fresh:
+        raise RuntimeError("Google-discovered ESPN profile yielded no individually parsed and identity-verified T20-family scorecards.")
 
     fetched_at = datetime.now(timezone.utc).isoformat()
     ordered = merge_history_records(
         player.get("recent_matches") or [], fresh,
         verified_at=player.get("history_checked_at") or fetched_at,
     )
-    if not ordered:
-        raise RuntimeError("Google-discovered profile yielded no eligible sourced T20/T20I scorecards.")
-
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
     verified_count = verified_t20_history_count(ordered, target_date, target_gender, name)
@@ -894,9 +1002,8 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     if GOOGLE_LABEL not in checked:
         checked.append(GOOGLE_LABEL)
     player["history_sources_checked"] = checked
-    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google profile discovery."
+    player["history_coverage_note"] = f"{verified_count}/10 verified T20-family scorecards after Google ESPN scorecard discovery."
     return len(fresh)
-
 
 def collection_failure_reason(final_count, source_errors, history_status=None, short_career_valid=False):
     """Fail closed unless ten verified rows or a fully validated short-career audit exists."""
