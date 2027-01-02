@@ -263,7 +263,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "scorecard_url": "https://www.cricinfo.com/series/sheffield-shield-2026-27-1544841/new-south-wales-vs-tasmania-2nd-match-1544865/full-scorecard",
         }
         record = to_record(row, "2026-12-26", "Bryce Jackson", "1337529")
-        self.assertEqual(record["format"], "TEST")
+        self.assertEqual(record["format"], "FC")
         self.assertEqual(record["match_id"], "espn_scorecard:1544865")
         self.assertEqual(record["batting"]["runs"], 8)
         self.assertEqual(record["bowling"]["wickets"], 3)
@@ -380,6 +380,24 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
         }
         self.assertEqual(cricbuzz.verified_history_count([row], "2027-01-03", "male"), 0)
+
+    def test_espn_format_normalization_preserves_list_a_odi_and_t10(self):
+        base = {
+            "match": "NSW vs Opponent", "bat": "12", "bowl": "--",
+            "date": "07-Oct-2026", "ground": "Sydney",
+            "scorecard_url": "https://www.espncricinfo.com/series/example/match-123/full-scorecard",
+        }
+        expected = {
+            "List A": "LIST A",
+            "ODI": "ODI",
+            "One Day Cup": "LIST A",
+            "T10": "T10",
+        }
+        for raw_format, normalized in expected.items():
+            with self.subTest(raw_format=raw_format):
+                row = dict(base, format=raw_format)
+                record = to_record(row, "2026-12-26", "Riley Kingsell", "1451790")
+                self.assertEqual(record["format"], normalized)
 
 
 if __name__ == "__main__":
