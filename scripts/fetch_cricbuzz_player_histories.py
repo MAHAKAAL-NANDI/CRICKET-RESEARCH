@@ -427,17 +427,20 @@ def fetch_profile_career_total(player_id, slug, player_name, fetcher=None):
         raise RuntimeError("Cricbuzz profile page did not identify the exact player")
     parser = MatchTableParser()
     parser.feed(html)
-    for table in parser.tables:
-        for index, row in enumerate(table):
-            headers = [norm(cell) for cell in row]
-            if "t20" not in headers or not any(header in headers for header in ("test", "odi", "ipl")):
-                continue
-            t20_index = headers.index("t20")
-            for data_row in table[index + 1:]:
-                if data_row and norm(data_row[0]) == "matches" and t20_index < len(data_row):
-                    value = re.sub(r"[^0-9]", "", str(data_row[t20_index] or ""))
-                    if value:
-                        return int(value), url, raw
+    rows = parser.rows
+    for index, row in enumerate(rows):
+        headers = [norm(cell) for cell in row]
+        if "t20" not in headers or not any(header in headers for header in ("test", "odi", "ipl")):
+            continue
+        t20_index = headers.index("t20")
+        for data_row in rows[index + 1:]:
+            data_headers = [norm(cell) for cell in data_row]
+            if "t20" in data_headers and any(header in data_headers for header in ("test", "odi", "ipl")):
+                break
+            if data_row and norm(data_row[0]) == "matches" and t20_index < len(data_row):
+                value = re.sub(r"[^0-9]", "", str(data_row[t20_index] or ""))
+                if value:
+                    return int(value), url, raw
     raise RuntimeError("Cricbuzz profile page did not expose a T20 career Matches total")
 
 
