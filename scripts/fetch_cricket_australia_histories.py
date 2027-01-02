@@ -232,9 +232,17 @@ def merge(player,incoming):
         key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),
              str(row.get("format") or "").upper())
         unique.setdefault(key,row)
-    player["recent_matches"]=sorted(
-        unique.values(), key=lambda r: str(r.get("date") or ""), reverse=True
-    )[:10]
+    values=list(unique.values())
+    verified=[
+        row for row in values
+        if verify_record(
+            row, row.get("player_name") or (row.get("verification") or {}).get("player_name")
+        )[0]
+    ]
+    unverified=[row for row in values if row not in verified]
+    verified.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+    unverified.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+    player["recent_matches"]=(verified+unverified)[:10]
 
 def annotate_coverage(data, checked_at):
     checked_sources=[]
