@@ -612,9 +612,9 @@ def _fetch_official_team_site_squad(url, target, team, opponent):
             )
             with urllib.request.urlopen(reader_request, timeout=45) as response:
                 reader_text = response.read().decode("utf-8", errors="replace")
-            source_header = "\\n".join(reader_text.splitlines()[:12])
+            source_header = "\n".join(reader_text.splitlines()[:12])
             if not re.search(
-                r"(?:URL Source|Final URL):\\s*" + re.escape(url) + r"(?:\\b|$)",
+                r"(?:URL Source|Final URL):\s*" + re.escape(url) + r"(?:\b|$)",
                 source_header, flags=re.I,
             ):
                 raise RuntimeError("reader did not confirm the exact official article URL")
