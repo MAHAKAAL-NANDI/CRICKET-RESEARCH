@@ -496,6 +496,38 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                 fetcher=lambda _url: "",
             )
 
+    def test_verified_rows_are_not_crowded_out_by_newer_unverified_rows(self):
+        legacy = []
+        for i in range(10):
+            legacy.append({
+                "match_id": f"legacy-{i}", "date": f"2026-11-{i + 1:02d}",
+                "match_date": f"2026-11-{i + 1:02d}", "opponent": f"Legacy Opponent {i}",
+                "format": "T20", "gender": "male",
+                "source": "https://www.cricbuzz.com/api/mcenter/scorecard/90000",
+                "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/90000",
+                "source_name": "Cricbuzz scorecard",
+                "fetched_at": "2026-12-29T10:00:00+00:00",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            })
+        verified = {
+            "match_id": "cricbuzz_scorecard:159243",
+            "date": "2026-10-01", "match_date": "2026-10-01",
+            "opponent": "Verified Opponent", "format": "T20", "gender": "male",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+            "source_name": "Cricbuzz scorecard",
+            "fetched_at": "2026-12-29T10:00:00+00:00",
+            "batting": {"runs": 12}, "bowling": {"status": "did_not_bowl"},
+        }
+        verified["verification"] = build_verification(
+            "cricbuzz", verified["source"], b'{"verified":true}',
+            verified["fetched_at"], verified, "Calvin Harrison",
+        )
+        merged = merge_history_records(legacy, [verified])
+        self.assertEqual(len(merged), 10)
+        self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:159243")
+        self.assertTrue(verify_record(merged[0], "Calvin Harrison")[0])
+
     def test_verified_google_row_upgrades_matching_legacy_profile_row(self):
         legacy = {
             "match_id": "cricbuzz_scorecard:159243",
