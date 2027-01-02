@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+from scripts.history_verification import build_verification
 from scripts.validate_research_ready import validate_player_history_coverage
 
 from scripts.fetch_espn_player_histories import (
@@ -637,8 +638,16 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
             )
             if not record:
                 continue
-            record["content_sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+            raw_bytes = raw.encode("utf-8")
+            record["content_sha256"] = hashlib.sha256(raw_bytes).hexdigest()
             record["fetched_at"] = datetime.now(timezone.utc).isoformat()
+            # Bind every accepted Google-discovered Cricbuzz row to the exact
+            # fetched scorecard API response bytes; snippets and candidate URLs
+            # alone must never satisfy the shared history validator.
+            record["verification"] = build_verification(
+                "cricbuzz", record["source"], raw_bytes, record["fetched_at"],
+                record, name,
+            )
             fresh.append(record)
         except Exception as exc:
             errors.append(f"{match_id}: {exc}")
