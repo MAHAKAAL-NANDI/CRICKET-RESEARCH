@@ -74,6 +74,8 @@ def canonical_history_format(value):
         return "WODI"
     if compact.startswith("WTEST"):
         return "WTEST"
+    if compact.startswith("T10"):
+        return "T10"
     if compact.startswith("T20I"):
         return "T20I"
     if compact.startswith("IT20"):
