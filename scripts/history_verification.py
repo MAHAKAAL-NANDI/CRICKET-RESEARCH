@@ -36,7 +36,7 @@ def normalize_opponent(value):
 
 def normalize_format(value):
     """Canonicalize explicit T20-family labels for row/evidence comparisons."""
-    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\\s+", "", str(value or "").strip().upper())
+    raw = re.sub(r"^(?:MEN\'?S?|WOMEN\'?S?|MALE|FEMALE)\\s+", "", str(value or "").strip().upper())
     compact = re.sub(r"[^A-Z0-9]", "", raw)
     if compact.startswith("T20I"):
         return "T20I"
