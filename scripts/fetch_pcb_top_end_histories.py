@@ -97,7 +97,7 @@ class ScorecardTables(HTMLParser):
 
 def parse_scorecard(html, url, wanted, target_date):
     lower_html = str(html or "").casefold()
-    if re.search(r"\\b(no result|abandoned|match abandoned|dls|duckworth[- ]lewis)\\b", lower_html):
+    if re.search(r"\b(no result|abandoned|match abandoned|dls|duckworth[- ]lewis)\b", lower_html):
         return {}
     parser = ScorecardTables()
     parser.feed(html)
