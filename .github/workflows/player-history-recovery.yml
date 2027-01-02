@@ -17,7 +17,7 @@ on:
       - scripts/validate_player_history_squad.py
       - scripts/history_verification.py
       - scripts/history_provenance.py
-      - scripts/fetch_match_squads.py
+      - scripts/validate_published_squad_inputs.py
       - scripts/load_fixture_json.py
       - data/fixture.json
       - data/match2/fixture.json
@@ -67,8 +67,8 @@ jobs:
         run: |
           python scripts/match_slot.py stage
           python scripts/load_fixture_json.py
-      - name: Refresh published squads
-        run: python scripts/fetch_match_squads.py --preserve-published-squads
+      - name: Validate the fixture's independently sourced published squads
+        run: python scripts/validate_published_squad_inputs.py
       - name: Recover player histories from Cricsheet match archives
         continue-on-error: true
         run: python scripts/fetch_cricsheet_histories.py
