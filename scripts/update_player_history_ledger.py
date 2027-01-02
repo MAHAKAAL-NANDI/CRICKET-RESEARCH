@@ -88,12 +88,13 @@ def _classify(status, failures):
 def refresh_player_history_ledger(data, checked_at=None):
     """Update status without ever promoting an unverified/partial history."""
     try:
-        from scripts.validate_research_ready import validate_player_history_coverage
+        from scripts.validate_research_ready import fixture_gender, validate_player_history_coverage
     except ImportError:
-        from validate_research_ready import validate_player_history_coverage
+        from validate_research_ready import fixture_gender, validate_player_history_coverage
 
     checked_at = checked_at or datetime.now(timezone.utc).isoformat()
     key = fixture_key(data)
+    target_gender = fixture_gender(data.get("target_match") or {})
     squad_total = 0
     counts = {name: 0 for name in ("COMPLETE", "AUDITED_SHORT_CAREER", "INCOMPLETE", "RETRY_REQUIRED", "IDENTITY_UNVERIFIED")}
     for team in data.get("teams") or []:
@@ -102,7 +103,7 @@ def refresh_player_history_ledger(data, checked_at=None):
                 continue
             squad_total += 1
             records = player.get("recent_matches") or []
-            verified = verified_records(records, player.get("name"))
+            verified = verified_records(records, player.get("name"), target_gender=target_gender)
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
@@ -114,10 +115,10 @@ def refresh_player_history_ledger(data, checked_at=None):
             ):
                 provisional_status = player.get("history_status")
                 player["history_status"] = "complete_career_under_10"
-                audited_ok, _ = validate_player_history_coverage(player)
+                audited_ok, _ = validate_player_history_coverage(player, target_gender)
                 if not audited_ok:
                     player["history_status"] = provisional_status
-            coverage_ok, _ = validate_player_history_coverage(player)
+            coverage_ok, _ = validate_player_history_coverage(player, target_gender)
             prior = player.get("history_recovery") or {}
             failures = _player_failures(data, player)
             # A verified official NZC profile resolves player identity. Ignore
@@ -198,7 +199,7 @@ def validate_player_history_ledger(data):
         records = player.get("recent_matches") or []
         if recovery.get("target_match_key") != expected_key:
             return False, str(player["name"]) + " has a missing or stale player-history recovery record."
-        actual_verified = len(verified_records(records, player.get("name")))
+        actual_verified = len(verified_records(records, player.get("name"), target_gender=fixture_gender(match)))
         if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records) or actual_verified != len(records):
             return False, str(player["name"]) + " recovery counts do not reconcile with fully sourced retained history."
         if state == "COMPLETE":
