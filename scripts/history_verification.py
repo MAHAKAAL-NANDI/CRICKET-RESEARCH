@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import hashlib
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 PROVIDER_HOSTS = {
     "cricket_australia": {"apiv2.cricket.com.au", "cricket.com.au", "www.cricket.com.au"},
@@ -68,6 +68,12 @@ def verify_record(record, player_name=None):
     host = _host(source_url)
     if host not in PROVIDER_HOSTS[provider]:
         return False, "source URL host does not match provider"
+    match_id = str(record.get("match_id") or "").strip()
+    parsed_source = urlsplit(source_url)
+    if provider == "cricket_australia":
+        fixture_id = (parse_qs(parsed_source.query).get("fixtureId") or [""])[0]
+        if not fixture_id or match_id != "ca_fixture_" + fixture_id:
+            return False, "Cricket Australia match ID does not match scorecard URL"
     digest = str(evidence.get("content_sha256") or "").casefold()
     if not re.fullmatch(r"[a-f0-9]{64}", digest):
         return False, "missing valid fetched-content SHA-256"
