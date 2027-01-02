@@ -8,7 +8,7 @@ from scripts.fetch_google_player_histories import (
     collect_player_history, GoogleCricbuzzPerformanceParser,
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
-    merge_known_scorecard_candidates, collection_failure_reason,
+    merge_known_scorecard_candidates, merge_history_records, collection_failure_reason,
     google_search_fetch,
 )
 from scripts.history_verification import build_verification, verify_record
@@ -495,6 +495,26 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                 searcher=blocked_search,
                 fetcher=lambda _url: "",
             )
+
+    def test_verified_google_row_upgrades_matching_legacy_profile_row(self):
+        legacy = {
+            "match_id": "cricbuzz_scorecard:159243",
+            "date": "2026-07-18", "match_date": "2026-07-18",
+            "opponent": "Hampshire", "format": "T20", "gender": "male",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
+            "source_name": "Cricbuzz scorecard",
+            "fetched_at": "2026-12-29T10:00:00+00:00",
+            "batting": {"runs": 1}, "bowling": {"wickets": 1},
+        }
+        verified = dict(legacy)
+        verified["verification"] = build_verification(
+            "cricbuzz", verified["source"], b'{"matchId":159243}',
+            verified["fetched_at"], verified, "Calvin Harrison",
+        )
+        merged = merge_history_records([legacy], [verified])
+        self.assertEqual(len(merged), 1)
+        self.assertTrue(verify_record(merged[0], "Calvin Harrison")[0])
 
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
