@@ -84,6 +84,40 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 7)
         self.assertTrue(validate_player_history_coverage(player)[0])
 
+    def test_audit_falls_back_to_exact_cricbuzz_profile_career_table(self):
+        name = "Hugo Burdon"
+        player = {"name": name, "recent_matches": []}
+        for i in range(5):
+            fixture_id = 40800 + i
+            url = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixture_id}"
+            row = {
+                "date": f"2026-12-{10 + i:02d}", "opponent": f"Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"ca_fixture_{fixture_id}",
+                "source": url, "sources": [url],
+                "batting": {"runs": 8 + i}, "bowling": {"status": "did_not_bowl"},
+            }
+            player["recent_matches"].append(
+                attach_scorecard_evidence(row, name, "cricket_australia", f"scorecard-{fixture_id}".encode())
+            )
+        advance_url = "https://advancecricket.com/player/hugo-burdon/89721753"
+        career_html = """
+        <html><h1>Hugo Burdon</h1>
+        <table><tr><th>Test</th><th>ODI</th><th>T20</th><th>IPL</th></tr>
+        <tr><td>Matches</td><td>0</td><td>5</td><td>0</td></tr></table></html>
+        """
+        def audit_fetch(url):
+            if url == advance_url:
+                return b"<html><h1>Hugo Burdon</h1><p>Player profile</p></html>"
+            return f"<html>{name} official scorecard</html>".encode()
+        with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=audit_fetch), \
+             patch("scripts.fetch_cricbuzz_player_histories.fetch", return_value=career_html):
+            changed, message = audit_player(player, "2027-01-02")
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 5)
+        self.assertIn("cricbuzz.com/profiles/54210/hugo-burdon", player["history_career_coverage"]["evidence"][1]["source_url"])
+        self.assertTrue(validate_player_history_coverage(player)[0])
+
     def test_profile_total_normalizes_curly_apostrophes(self):
         html = "<p>Aidan O’Connor is a player. In BBL, Aidan O’Connor has played 3 matches.</p>"
         total, formats = profile_t20_total(html, "Aidan O'Connor")
