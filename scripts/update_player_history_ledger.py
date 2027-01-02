@@ -1,19 +1,41 @@
 #!/usr/bin/env python3
 """Persist an auditable recovery state for every published-squad player history."""
 import json
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 DATA = Path("data/research.json")
+FIXTURE = Path("data/fixture.json")
+FIXTURE_FIELDS = ("team_1", "team_2", "date", "venue", "time", "format")
 try:
     from scripts.history_provenance import is_complete_history_provenance
 except ModuleNotFoundError:
     from history_provenance import is_complete_history_provenance
 
 
+def _fixture_value(value):
+    return " ".join(str(value or "").casefold().split())
+
+
 def fixture_key(data):
+    """Bind history recovery to every identity field used by the preview gate."""
     match = data.get("target_match") or {}
-    return "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+    return "|".join(_fixture_value(match.get(key)) for key in FIXTURE_FIELDS)
+
+
+def validate_active_fixture_binding(data, fixture_path=None):
+    """Fail closed before mutating the ledger when research belongs to another fixture."""
+    fixture_path = Path(fixture_path) if fixture_path is not None else FIXTURE
+    active = json.loads(fixture_path.read_text(encoding="utf-8")).get("target_match") or {}
+    research = data.get("target_match") or {}
+    for field in FIXTURE_FIELDS:
+        expected = _fixture_value(active.get(field))
+        actual = _fixture_value(research.get(field))
+        if not expected or not actual or expected != actual:
+            return False, f"research ledger is stale for active fixture ({field} mismatch)."
+    return True, ""
 
 
 def _record_is_verified(record):
@@ -184,8 +206,26 @@ def validate_player_history_ledger(data):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    fixture_ok, fixture_reason = validate_active_fixture_binding(data, FIXTURE)
+    if not fixture_ok:
+        raise SystemExit("Player-history ledger update blocked: " + fixture_reason)
     refresh_player_history_ledger(data)
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DATA.parent,
+            prefix=f".{DATA.name}.", suffix=".tmp", delete=False
+        ) as temporary:
+            temporary.write(payload)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+            temporary_path = Path(temporary.name)
+        os.replace(temporary_path, DATA)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
     ledger = data["player_history_ledger"]
     print("Player-history recovery ledger: " + json.dumps(ledger["status_counts"], sort_keys=True))
     if not ledger["complete"]:
