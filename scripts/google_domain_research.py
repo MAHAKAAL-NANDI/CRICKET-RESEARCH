@@ -66,8 +66,20 @@ def _rows(value):
     return value if isinstance(value, list) else []
 
 
+def _sourced_rows(rows, count, fields):
+    if len(_rows(rows)) < count:
+        return False
+    for row in _rows(rows)[:count]:
+        if not isinstance(row, dict) or any(not row.get(field) for field in fields):
+            return False
+        source = str(row.get("source_url") or row.get("source") or "")
+        if not source.startswith("https://") or not str(row.get("match_id") or "").strip():
+            return False
+    return True
+
+
 def missing_sections(research: dict) -> list[str]:
-    """Return report sections whose structured evidence is still insufficient."""
+    """Return report sections whose structured, sourced evidence is insufficient."""
     target = research.get("target_match") or {}
     teams = _rows(research.get("teams"))[:2]
     missing = []
@@ -81,9 +93,10 @@ def missing_sections(research: dict) -> list[str]:
     xi = research.get("official_playing_xi") or {}
     if xi.get("status") not in {"confirmed", "verified"}:
         missing.append("official_xi")
-    if len(_rows(research.get("h2h_last_5"))) < 5:
+    if not _sourced_rows(research.get("h2h_last_5"), 5, ("date", "teams", "score", "result")):
         missing.append("h2h_last_5")
-    if len(_rows(research.get("venue_last_10_matches"))) < 10:
+    if not _sourced_rows(research.get("venue_last_10_matches"), 10,
+                         ("date", "teams", "score", "result", "venue", "format", "gender")):
         missing.append("venue_last_10")
     ground = research.get("ground_stats") or {}
     metric_keys = ("average_first_innings", "average_second_innings", "highest_innings",
@@ -95,12 +108,22 @@ def missing_sections(research: dict) -> list[str]:
     same = (research.get("same_ground_last_5") or {}).get("by_team") or {}
     for team in teams:
         name = str(team.get("name") or "").strip()
-        if len(_rows(form.get(name))) < 5 and "team_last_5" not in missing:
+        if not _sourced_rows(form.get(name), 5, ("date", "teams", "score", "result")) and "team_last_5" not in missing:
             missing.append("team_last_5")
-        if len(_rows(same.get(name))) < 5 and "same_ground_last_5" not in missing:
+        if not _sourced_rows(same.get(name), 5, ("date", "teams", "score", "result", "venue")) and "same_ground_last_5" not in missing:
             missing.append("same_ground_last_5")
-        if any(len(_rows(player.get("recent_matches"))) < 10 for player in _rows(team.get("players"))):
-            if "player_histories" not in missing:
+    try:
+        from scripts.validate_research_ready import validate_player_history_coverage
+    except ImportError:
+        validate_player_history_coverage = None
+    for team in teams:
+        for player in _rows(team.get("players")):
+            records = _rows(player.get("recent_matches"))
+            if validate_player_history_coverage:
+                history_ok = validate_player_history_coverage(player)[0]
+            else:
+                history_ok = len(records) == 10 and player.get("history_status") == "complete_last_10"
+            if not history_ok and "player_histories" not in missing:
                 missing.append("player_histories")
     if not teams and "player_histories" not in missing:
         missing.append("player_histories")
