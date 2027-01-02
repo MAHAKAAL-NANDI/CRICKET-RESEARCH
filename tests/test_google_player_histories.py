@@ -678,7 +678,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
 
     def test_verified_google_row_upgrades_matching_legacy_profile_row(self):
         legacy = {
-            "match_id": "cricbuzz_scorecard:159243",
+            "match_id": "legacy-profile-row",
             "date": "2026-07-18", "match_date": "2026-07-18",
             "opponent": "Hampshire", "format": "T20", "gender": "male",
             "source": "https://www.cricbuzz.com/api/mcenter/scorecard/159243",
@@ -694,7 +694,42 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         )
         merged = merge_history_records([legacy], [verified])
         self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:159243")
         self.assertTrue(verify_record(merged[0], "Calvin Harrison")[0])
+
+    def test_merging_different_provider_ids_never_mixes_scorecard_evidence(self):
+        fetched_at = "2026-12-29T10:00:00+00:00"
+        cricsheet = {
+            "match_id": "1545514", "date": "2026-12-30", "match_date": "2026-12-30",
+            "opponent": "Perth Scorchers", "format": "T20", "gender": "male",
+            "venue": "ENGIE Stadium", "source": "https://cricsheet.org/downloads/all_json.zip",
+            "source_url": "https://cricsheet.org/downloads/all_json.zip",
+            "source_name": "Cricsheet T20 archive", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricsheet["verification"] = build_verification(
+            "cricsheet", cricsheet["source"], b'{"match_id":"1545514"}',
+            fetched_at, cricsheet, "Hugo Burdon",
+        )
+        cricbuzz = {
+            "match_id": "cricbuzz_scorecard:167550",
+            "date": "2026-12-30", "match_date": "2026-12-30",
+            "opponent": "Perth Scorchers", "format": "T20", "gender": "male",
+            "venue": "ENGIE Stadium",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_name": "Cricbuzz scorecard", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricbuzz["verification"] = build_verification(
+            "cricbuzz", cricbuzz["source"], b'{"match_id":"167550"}',
+            fetched_at, cricbuzz, "Hugo Burdon",
+        )
+        merged = merge_history_records([cricsheet], [cricbuzz])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["match_id"], "1545514")
+        self.assertEqual(merged[0]["source"], cricsheet["source"])
+        self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
 
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
