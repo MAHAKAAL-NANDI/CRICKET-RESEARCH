@@ -66,20 +66,56 @@ def google_search_fetch(url, fetcher=None, sleep=None, max_attempts=3):
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
 # verify exact player ID, men's T20 format, completed result, date and scorecard rows.
 KNOWN_SCORECARD_MATCHES = {
+    # Fixture-scoped candidate IDs discovered from Cricbuzz match-performance
+    # pages. Every ID is fetched from the scorecard API and independently
+    # checked for exact player identity, completed men's T20-family result,
+    # date before fixture, and retained response bytes before it can count.
     "calvinharrison": {
-        # Exact target date prevents these reviewed IDs being reused as a stale
-        # career snapshot for a later fixture.
-        "target_date": "2026-12-30",
+        "target_date": "2027-01-02",
         "player_id": "18415",
         "match_ids": [
-            "176470", "176481", "176485",  # England Lions v West Indies A T20s
-            "159210", "159357", "159038", "159133", "159199", "159243",  # T20 Blast 2026
+            "176470", "176481", "176485",
+            "159210", "159357", "159038", "159133", "159199", "159243",
+            "111009", "111045",
+            "167427", "167471", "167491", "167520", "167530", "167550",
         ],
     },
+    "aneurindonald": {
+        "target_date": "2027-01-02",
+        "player_id": "10026",
+        "match_ids": [
+            "159060", "146004", "158456", "110801", "159188", "158396",
+            "158983", "158587", "151352", "158533", "110789", "110345",
+            "167427", "167471", "167491", "167520", "167530", "167550",
+        ],
+    },
+    "hugoburdon": {
+        "target_date": "2027-01-02",
+        "player_id": "54210",
+        "match_ids": ["167427", "167471", "167491", "167520", "167530", "167550"],
+    },
+    "aidanoconnor": {
+        "target_date": "2027-01-02",
+        "player_id": "54836",
+        "match_ids": ["167427", "167471", "167491", "167520", "167530", "167550"],
+    },
+    "joelcurtis": {
+        "target_date": "2027-01-02",
+        "player_id": "52502",
+        "match_ids": ["167427", "167471", "167491", "167520", "167530", "167550"],
+    },
+    "albertesterhuysen": {
+        "target_date": "2027-01-02",
+        "player_id": "1462973",
+        "match_ids": ["167427", "167471", "167491", "167520", "167530", "167550"],
+    },
+    "willmalajczuk": {
+        "target_date": "2027-01-02",
+        "player_id": "1462907",
+        "match_ids": ["167427", "167471", "167491", "167520", "167530", "167550"],
+    },
     "williambosisto": {
-        # Fixture-scoped candidates individually checked against Cricbuzz
-        # scorecard JSON: exact player ID, completed men's T20, non-DLS result.
-        "target_date": "2026-12-30",
+        "target_date": "2027-01-02",
         "player_id": "8487",
         "match_ids": [
             "177743", "138128", "138006", "137921",
@@ -87,13 +123,12 @@ KNOWN_SCORECARD_MATCHES = {
         ],
     },
     "matthewgilkes": {
-        # Fixture-scoped candidates individually checked against Cricbuzz
-        # scorecard JSON: exact player ID, completed men's T20, non-DLS result.
-        "target_date": "2026-12-30",
+        "target_date": "2027-01-02",
         "player_id": "14495",
         "match_ids": [
             "123287", "123210", "123144", "123127", "123089",
             "50524", "50361", "37081", "37007", "36987",
+            "167427", "167471", "167491", "167520", "167530", "167550",
         ],
     },
 }
