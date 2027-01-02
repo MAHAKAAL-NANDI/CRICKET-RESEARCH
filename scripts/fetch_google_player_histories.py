@@ -950,6 +950,8 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     matches_url = profile["url"].rstrip("/") + "/matches"
     rows = rows_from_html(fetcher(matches_url))
     fresh = []
+    rejected = []
+    errors = []
     for row in rows:
         hint = to_record(row, target_date, name, profile["player_id"], target_gender)
         if not hint or hint.get("format") not in {"T20", "T20I", "IT20"}:
@@ -963,12 +965,22 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
                 scorecard_html = str(scorecard_payload or "")
                 scorecard_bytes = scorecard_html.encode("utf-8")
             if not scorecard_bytes:
+                rejected.append(f"{hint['source']}: empty scorecard response")
                 continue
             parsed = parse_espncricinfo_scorecard(scorecard_html, hint["source"])
             record = espn_scorecard_record(
                 parsed, name, target_date, target_gender, hint["source"],
             )
             if not record:
+                if isinstance(parsed, dict):
+                    rejected.append(
+                        f"{hint['source']}: parser fields "
+                        f"match_id={parsed.get('match_id')!r}, format={parsed.get('format')!r}, "
+                        f"gender={parsed.get('gender')!r}, date={parsed.get('match_date')!r}, "
+                        f"result={parsed.get('result')!r}, innings={len(parsed.get('innings') or [])}"
+                    )
+                else:
+                    rejected.append(f"{hint['source']}: scorecard parser returned no record")
                 continue
             fetched_at = datetime.now(timezone.utc).isoformat()
             record["fetched_at"] = fetched_at
@@ -978,11 +990,15 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
                 fetched_at, record, name,
             )
             fresh.append(record)
-        except Exception:
-            continue
+        except Exception as exc:
+            errors.append(f"{hint.get('source')}: {type(exc).__name__}: {exc}")
 
     if not fresh:
-        raise RuntimeError("Google-discovered ESPN profile yielded no individually parsed and identity-verified T20-family scorecards.")
+        detail = " | ".join((errors + rejected)[:3]) or "no eligible scorecard rows"
+        raise RuntimeError(
+            "Google-discovered ESPN profile yielded no individually parsed and identity-verified "
+            f"T20-family scorecards (rows={len(rows)}; {detail})."
+        )
 
     fetched_at = datetime.now(timezone.utc).isoformat()
     ordered = merge_history_records(
