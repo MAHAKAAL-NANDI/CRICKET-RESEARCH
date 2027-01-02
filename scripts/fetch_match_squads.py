@@ -701,16 +701,22 @@ def load_fixture_squad_evidence_snapshot(fixture, target, expected, live_error):
         host = (parsed.hostname or "").casefold()
         source_type = str(team_evidence.get("source_type") or "")
         if source_type == "third_party_match_centre_squad_pool":
+            confirmation = str(team_evidence.get("official_club_confirmation") or "")
+            as_of = re.fullmatch(r"not_found_as_of_(\\d{4}-\\d{2}-\\d{2})", confirmation)
+            # A discovery timestamp may precede the fixture date, but must not
+            # be later than it. Do not require the squad research date to equal
+            # the scheduled match date.
+            valid_as_of = bool(as_of and as_of.group(1) <= date)
             valid_source = (
                 host in {"cricbuzz.com", "www.cricbuzz.com"}
                 and re.search(r"/cricket-match-facts/" + re.escape(match_id) + r"/", parsed.path)
                 and team_evidence.get("source_name") == "Cricbuzz"
-                and team_evidence.get("official_club_confirmation") == "not_found_as_of_" + date
+                and valid_as_of
             )
         elif source_type == "official_club_match_squad":
             valid_source = (
                 host == "www.adelaidestrikers.com.au"
-                and parsed.path.startswith("/news/")
+                and re.fullmatch(r"/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash/?", parsed.path)
                 and team_evidence.get("official_club_confirmation") == "published"
                 and team_evidence.get("source_name") == "Adelaide Strikers"
             )
@@ -769,13 +775,21 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
             live_squads, live_evidence = load_verified_fixture_squad_snapshot(
                 fixture, target, expected, live_error
             )
-        except SystemExit:
+        except SystemExit as snapshot_error:
             # Mixed-source fixtures can retain an explicitly attributed
             # pre-research squad pool. This is not represented as a live
             # refresh or an integrity-verified official snapshot.
-            live_squads, live_evidence = load_fixture_squad_evidence_snapshot(
-                fixture, target, expected, live_error
-            )
+            try:
+                live_squads, live_evidence = load_fixture_squad_evidence_snapshot(
+                    fixture, target, expected, live_error
+                )
+            except SystemExit as mixed_error:
+                raise SystemExit(
+                    "Squad refresh: no verified official snapshot exists and mixed-source "
+                    "evidence is unavailable; live source failures: " + str(live_error)
+                    + "; snapshot validation: " + str(snapshot_error)
+                    + "; mixed-source validation: " + str(mixed_error)
+                ) from mixed_error
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
