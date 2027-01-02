@@ -224,6 +224,10 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 }
             ],
         }
+        for row in player["recent_matches"]:
+            attach_scorecard_evidence(
+                row, player["name"], "cricket_australia", b"one verified scorecard",
+            )
         profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
         with patch("scripts.audit_advancecricket_short_careers.fetch",
                    side_effect=lambda url: (
