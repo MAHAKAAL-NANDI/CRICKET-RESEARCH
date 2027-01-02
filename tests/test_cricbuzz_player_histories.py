@@ -347,10 +347,10 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
                 "match_id": f"profile-match-{i}",
                 "batting": {"runs": i}, "bowling": {"status": "did_not_bowl"},
             })
-        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 10)
+        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 0)
         merged = cricbuzz.merge_history_records(rows, [], "male", "2027-01-03")
-        self.assertEqual(len(merged), 10)
-        self.assertEqual(merged[0]["format"], "TEST")
+        self.assertEqual(merged, [])
+        self.assertTrue(all(not cricbuzz._verified_history_record(row, "male", "2027-01-03") for row in rows))
 
     def test_riley_kingsell_verified_u19_scorecards_complete_latest_ten_history(self):
         youth = cricbuzz.KNOWN_VERIFIED_CAREER_SCORECARD_RECORDS["rileykingsell"]
