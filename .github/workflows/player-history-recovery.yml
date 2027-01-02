@@ -39,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: player-history-recovery-${{ inputs.slot || '1' }}
+  group: player-history-recovery-${{ inputs.slot || '1' }}-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
