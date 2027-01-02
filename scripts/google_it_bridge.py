@@ -161,6 +161,43 @@ def _venue_identity(fixture: dict) -> tuple[dict | None, str]:
     return {"venue_id": venue_id, "venue_slug": venue_slug}, ""
 
 
+def _derive_venue_identity_from_scorecards(records, target_venue, minimum_matches=2):
+    """Derive ESPN's exact ground ID/slug only from multiple validated scorecards.
+
+    The fixture may contain a sponsor name but no ESPN venue ID. We only infer
+    identity when at least two distinct validated scorecards independently
+    expose the same structured ground ID/slug and canonical venue name.
+    """
+    from scripts.venue_names import canonical_ground
+
+    expected_ground = canonical_ground(target_venue)
+    if not expected_ground:
+        return None
+    matches = {}
+    for row in records or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("validation_status") not in {"verified", "dls_verified", "excluded_no_result"}:
+            continue
+        ground_id = str(row.get("venue_id") or "").strip()
+        ground_slug = str(row.get("venue_slug") or "").strip()
+        ground_name = canonical_ground(row.get("venue_name") or "")
+        match_id = str(row.get("match_id") or "").strip()
+        if not ground_id or not re.fullmatch(r"[1-9][0-9]*", ground_id):
+            continue
+        if not ground_slug or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ground_slug):
+            continue
+        if not match_id or ground_name != expected_ground:
+            continue
+        matches.setdefault((ground_id, ground_slug), set()).add(match_id)
+    if len(matches) != 1:
+        return None
+    (ground_id, ground_slug), match_ids = next(iter(matches.items()))
+    if len(match_ids) < int(minimum_matches):
+        return None
+    return {"venue_id": ground_id, "venue_slug": ground_slug}
+
+
 def _fixture_key(target: dict) -> str:
     if not isinstance(target, dict):
         return ""
@@ -628,6 +665,32 @@ def run_bridge(fixture_path=FIXTURE_PATH, research_path=RESEARCH_PATH,
         return {"status": "google_or_collection_failure", "error": str(exc), "exit_code": 2}
 
     raw_records = collected.get("scorecard_records") or []
+    if identity is None:
+        inferred_identity = _derive_venue_identity_from_scorecards(
+            raw_records, str(target.get("venue") or ""), minimum_matches=2,
+        )
+        if inferred_identity:
+            identity = inferred_identity
+            identity_error = ""
+            target["venue_id"] = identity["venue_id"]
+            target["venue_slug"] = identity["venue_slug"]
+            fixture["target_match"] = target
+            _atomic_write_json(fixture_path, fixture)
+            research_target = dict(research_target)
+            research_target["venue_id"] = identity["venue_id"]
+            research_target["venue_slug"] = identity["venue_slug"]
+            research["target_match"] = research_target
+            # Re-run the exact-ground gate using the independently established
+            # identity. Finalized scorecards are served from the validated cache.
+            try:
+                collected = collect_from_discovered_urls(
+                    urls, venue_id=identity["venue_id"], venue_slug=identity["venue_slug"],
+                    target_date=str(target.get("date") or ""), cache=cache,
+                    fetcher=fetcher, gender=gender,
+                )
+                raw_records = collected.get("scorecard_records") or raw_records
+            except Exception as exc:
+                return {"status": "venue_identity_recollection_failure", "error": str(exc), "exit_code": 2}
     accepted = (_importable_records(raw_records, identity, str(target.get("date") or ""), gender)
                 if identity else [])
     accepted_keys = {key for row in accepted if (key := _record_key(row))}
