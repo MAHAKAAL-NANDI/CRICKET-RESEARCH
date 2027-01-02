@@ -162,6 +162,7 @@ class AnnotateCoverageTests(unittest.TestCase):
         fixture = {
             "id": "12345",
             "startDateTime": "2024-01-01T10:00:00Z",
+            "gameType": {"name": "T20"},
             "homeTeamId": 1,
             "awayTeamId": 2,
             "homeTeam": {"displayName": "Team A"},
