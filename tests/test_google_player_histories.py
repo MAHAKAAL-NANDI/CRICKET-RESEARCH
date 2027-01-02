@@ -11,7 +11,7 @@ from scripts.fetch_google_player_histories import (
     merge_known_scorecard_candidates, collection_failure_reason,
     google_search_fetch,
 )
-from scripts.history_verification import verify_record
+from scripts.history_verification import build_verification, verify_record
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
@@ -439,8 +439,10 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
 
     def test_verified_history_count_excludes_wrong_format_gender_and_future_rows(self):
         rows = [
-            {"date": "2026-07-18", "format": "Men's T20", "gender": "Men",
-             "match_id": "match-1", "source": "https://example.com/1",
+            {"date": "2026-07-18", "format": "T20", "gender": "male",
+             "match_id": "cricbuzz_scorecard:1", "opponent": "Team B",
+             "source": "https://www.cricbuzz.com/api/mcenter/scorecard/1",
+             "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/1",
              "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
             {"date": "2026-07-17", "format": "ODI", "gender": "male",
              "match_id": "match-2", "source": "https://example.com/2",
@@ -452,7 +454,11 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
              "match_id": "match-4", "source": "https://example.com/4",
              "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
         ]
-        self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male"), 1)
+        rows[0]["verification"] = build_verification(
+            "cricbuzz", rows[0]["source"], b'{"scorecard":1}',
+            "2026-12-29T10:00:00+00:00", rows[0], "Example Player",
+        )
+        self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male", "Example Player"), 1)
 
     def test_google_candidates_that_fail_scorecard_verification_are_reported(self):
         player = {"name": "Unregistered Test Player", "recent_matches": []}
