@@ -25,6 +25,7 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         fixture = {
             "id": 123,
             "startDateTime": "2026-01-01T00:00:00Z",
+            "gameType": "T20 Domestic",
             "homeTeamId": 1,
             "awayTeamId": 2,
             "homeTeam": {"name": "Home"},
@@ -48,6 +49,17 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         row = result["riley kingsell"]
         self.assertEqual(row["batting"]["runs"], 17)
         self.assertEqual(row["opponent"], "Away")
+
+    def test_parser_preserves_official_one_day_format(self):
+        fixture = {
+            "id": 124, "startDateTime": "2026-01-02T00:00:00Z",
+            "gameType": "List A", "homeTeamId": 1, "awayTeamId": 2,
+            "homeTeam": {"name": "Home"}, "awayTeam": {"name": "Away"},
+        }
+        card = {"fixture": {**fixture, "innings": []}, "players": []}
+        self.assertEqual(CA.canonical_match_format("One Day"), "ODI")
+        self.assertEqual(CA.canonical_match_format("First Class"), "TEST")
+        self.assertEqual(CA.canonical_match_format("T20 Domestic"), "T20")
 
     def test_unmatched_identifier_is_not_fuzzy_matched(self):
         player, stats = CA.batting({"batsmanId": 999, "runsScored": 20}, {"42": "Riley Kingsell"})
