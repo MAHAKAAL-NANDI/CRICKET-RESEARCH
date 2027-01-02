@@ -84,6 +84,11 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(saved["google_player_history_failures"], {})
         self.assertEqual(saved["teams"][0]["players"][0]["history_verified_records"], 10)
 
+    def test_verified_cricbuzz_profiles_cover_all_current_missing_squad_identities(self):
+        from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
+        self.assertEqual(KNOWN_PROFILE_LINKS["aneurindonald"][0], "10026")
+        self.assertEqual(KNOWN_PROFILE_LINKS["trentboult"][0], "8117")
+
     def test_google_429_uses_bounded_retry_after_then_recovers(self):
         calls = []
         waits = []
