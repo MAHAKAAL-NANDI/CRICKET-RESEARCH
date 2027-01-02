@@ -18,8 +18,12 @@
       "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
       "https://www.sydneythunder.com.au/news/4629908/thunders-squad-confirmed-for-welcome-match",
       "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-      "https://www.cricket.com.au/matches/CA%3A40739/sydney-thunder-men-perth-scorchers-men-kfc-bbl-16"
-    ]
+      "https://www.cricket.com.au/matches/CA%3A40739/sydney-thunder-men-perth-scorchers-men-kfc-bbl-16",
+      "https://www.cricbuzz.com/live-cricket-scorecard/167573/syt-vs-prs-21st-match-big-bash-league-2026-27",
+      "https://www.cricbuzz.com/cricket-match-squads/167573/syt-vs-prs-21st-match-big-bash-league-2026-27"
+    ],
+    "cricbuzz_match_url": "https://www.cricbuzz.com/live-cricket-scorecard/167573/syt-vs-prs-21st-match-big-bash-league-2026-27",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167573/syt-vs-prs-21st-match-big-bash-league-2026-27"
   },
   "squad_source_status": "published_squads_verified",
   "squad_source": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
