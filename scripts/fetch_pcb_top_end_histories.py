@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Supplement men's T20 player histories from official PCB Top End scorecards."""
+import hashlib
 import json
 import re
+import sys
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
+
+from scripts.history_verification import build_verification, verify_record
 BASE = "https://www.pcb.com.pk"
 # PCB tournament archives. The 2024 tour archive contains 30 Top End T20
 # fixtures among a mixed-format tour; the 2025 archive contains seven
@@ -174,29 +180,50 @@ def parse_scorecard(html, url, wanted, target_date):
     team_names = [entry["team"] for entry in innings]
     if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
         return {}
+    # Infer each player's side from either batting or bowling tables so a
+    # bowler who did not bat is still retained as a verified appearance.
+    player_teams = {}
+    for innings_row in innings:
+        batting_team = innings_row["team"]
+        bowling_team = next(team for team in team_names if norm(team) != norm(batting_team))
+        for key in innings_row["batting"]:
+            if key in wanted:
+                player_teams.setdefault(key, set()).add(batting_team)
+        for key in innings_row["bowling"]:
+            if key in wanted:
+                player_teams.setdefault(key, set()).add(bowling_team)
     found = {}
-    for batting_innings in innings:
-        batting_team = batting_innings["team"]
-        opponent = next(team for team in team_names if norm(team) != norm(batting_team))
-        for key, player in batting_innings["batting"].items():
-            if key not in wanted:
-                continue
-            other_innings = next(entry for entry in innings if norm(entry["team"]) == norm(opponent))
-            bowling_stats = other_innings["bowling"].get(key, {}).get("stats", {"status": "did_not_bowl"})
-            found[key] = {
-                "date": match_date,
-                "opponent": opponent,
-                "competition": "Top End T20 Series",
-                "venue": venue,
-                "format": "T20",
-                "gender": "male",
-                "source": url,
-                "sources": [url],
-                "source_name": "Pakistan Cricket Board official scorecard",
-                "match_id": "pcb_top_end_" + re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url).group(1),
-                "batting": player["stats"],
-                "bowling": bowling_stats,
-            }
+    for key, teams in player_teams.items():
+        if len(teams) != 1:
+            continue
+        player_team = next(iter(teams))
+        opponent = next(team for team in team_names if norm(team) != norm(player_team))
+        batting_stats = {"status": "did_not_bat"}
+        bowling_stats = {"status": "did_not_bowl"}
+        for innings_row in innings:
+            if norm(innings_row["team"]) == norm(player_team) and key in innings_row["batting"]:
+                batting_stats = dict(innings_row["batting"][key]["stats"])
+            if norm(innings_row["team"]) == norm(opponent) and key in innings_row["bowling"]:
+                bowling_stats = dict(innings_row["bowling"][key]["stats"])
+        match = re.search(r"/(?:match/|match_detail\\.php\\?match_id=)(\\d+)", url)
+        if not match:
+            continue
+        found[key] = {
+            "date": match_date,
+            "match_date": match_date,
+            "opponent": opponent,
+            "competition": "Top End T20 Series",
+            "venue": venue,
+            "format": "T20",
+            "gender": "male",
+            "source": url,
+            "source_url": url,
+            "sources": [url],
+            "source_name": "Pakistan Cricket Board official scorecard",
+            "match_id": "pcb_top_end_" + match.group(1),
+            "batting": batting_stats,
+            "bowling": bowling_stats,
+        }
     return found
 
 
