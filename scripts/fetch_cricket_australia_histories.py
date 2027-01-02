@@ -54,23 +54,38 @@ def is_supported_mens_t20_competition(label):
 
 
 def canonical_match_format(value):
-    """Normalize official Cricket Australia format labels across men's formats."""
+    """Normalize only explicit match formats; preserve FC and List A separately."""
     if isinstance(value, dict):
         value = first(value, ["name", "displayName", "associatedMatchType", "seriesFormatName"])
     raw = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
     if not raw or "hundred" in raw:
         return ""
-    if "t20i" in raw or "international t20" in raw:
+    if re.search(r"\b(t20i|twenty20 international|international t20)\b", raw):
         return "T20I"
-    if "it20" in raw:
+    if re.search(r"\bit20\b", raw):
         return "IT20"
+    if re.search(r"\b(first class|sheffield shield|fc)\b", raw):
+        return "FC"
+    if re.search(r"\b(list a|one day cup)\b", raw):
+        return "LIST A"
+    if re.search(r"\b(odi|one day international)\b", raw):
+        return "ODI"
     if re.search(r"\b(t20|twenty20)\b", raw):
         return "T20"
-    if re.search(r"\b(test|first class|sheffield shield)\b", raw):
+    if re.search(r"\btest\b", raw):
         return "TEST"
-    if re.search(r"\b(odi|one day|list a|one-day)\b", raw):
-        return "ODI"
     return ""
+
+
+def source_format_label(value):
+    if isinstance(value, dict):
+        value = first(value, ["name", "displayName", "associatedMatchType", "seriesFormatName"])
+    return str(value or "").strip()
+
+
+def age_group_label(*values):
+    joined = " ".join(source_format_label(value) for value in values).casefold()
+    return "U19" if re.search(r"\b(?:u\s*19|under\s*19)\b", joined) else ""
 
 
 def competitions(payload):
@@ -148,10 +163,26 @@ def bowling(row, player_names):
     return player,{"overs":str(first(row,["oversBowled","overs","over"]) or ""),"maidens":integer(first(row,["maidensBowled","maidens","medians"])) or 0,"runs":runs or 0,"wickets":wk or 0,"economy":first(row,["economy","economyRate","econ"])}
 
 def parse(f,card,wanted,target_date):
-    detail=card.get("fixture") or {}; innings=detail.get("innings") or []
-    date=date_of(f); mid=str(f.get("id") or detail.get("id") or "")
-    if not date or date>=target_date or not mid or not innings: return {}
+    detail=card.get("fixture") or {}
+    innings=detail.get("innings") or []
+    requested_id=str(f.get("id") or "")
+    returned_id=str(first(detail, ["id", "fixtureId", "matchId"]) or "")
+    if returned_id and requested_id and returned_id != requested_id:
+        return {}
+    date=date_of(f) or date_of(detail)
+    mid=requested_id or returned_id
+    if not date or date>=target_date or not mid or not innings:
+        return {}
     match_fixture={**f,**detail}
+    raw_format_value=first(detail, ["gameType", "gameTypeName", "format", "matchType"])
+    format_source="scorecard" if raw_format_value not in (None, "") else "fixture"
+    if raw_format_value in (None, ""):
+        raw_format_value=first(f, ["gameType", "gameTypeName", "format", "matchType"])
+    raw_format=source_format_label(raw_format_value)
+    match_format=canonical_match_format(raw_format_value)
+    if not match_format:
+        return {}
+    age_group=age_group_label(raw_format_value, match_fixture.get("competition"), match_fixture.get("competitionName"))
     names={}
     for side in ("home","away"):
         tid=match_fixture.get(side+"TeamId"); nm=name(match_fixture.get(side+"Team")) or match_fixture.get(side+"TeamName") or match_fixture.get(side+"TeamShortName")
@@ -168,14 +199,6 @@ def parse(f,card,wanted,target_date):
         roster_key=wanted_key(roster_name,wanted)
         if roster_key in wanted:
             found[roster_key]={"batting":{"status":"did_not_bat"},"bowling":{"status":"did_not_bowl"},"team_id":str(roster_player.get("teamId") or "")}
-    match_format = canonical_match_format(first(match_fixture, ["gameType", "gameTypeName", "format", "matchType"]))
-    if not match_format:
-        match_format = canonical_match_format(first(f, ["gameType", "gameTypeName", "format", "matchType"]))
-    if not match_format:
-        # Legacy unit fixtures and older CA payloads omit gameType; this
-        # adapter's historical default was men's T20. Live catalogue selection
-        # filters unsupported/missing formats before parse() is called.
-        match_format = "T20"
     for inn in innings:
         bt=str(inn.get("battingTeamId") or ""); bw=str(inn.get("bowlingTeamId") or "")
         for raw in inn.get("batsmen") or inn.get("batting") or []:
@@ -193,7 +216,7 @@ def parse(f,card,wanted,target_date):
         if not opponent: continue
         if not e["batting"]: e["batting"]={"status":"did_not_bat"}
         if not e["bowling"]: e["bowling"]={"status":"did_not_bowl"}
-        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":match_format,"gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
+        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":match_format,"source_format_label":raw_format,"format_source":format_source,"age_group":age_group,"gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
 def opponent_key(value):
@@ -221,7 +244,7 @@ def merge(player,incoming):
         srcs=old.setdefault("sources",[])
         for src in (old.get("source"),fresh.get("source")):
             if src and src not in srcs: srcs.append(src)
-        for field in ("opponent","competition","venue","format","source","match_id","source_name"):
+        for field in ("opponent","competition","venue","format","source_format_label","format_source","age_group","source","match_id","source_name"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
         for field in ("batting","bowling"):
             current,new=old.get(field) or {},fresh.get(field) or {}
@@ -238,7 +261,7 @@ def merge(player,incoming):
         # collapse valid T20/T20I appearances merely because venue labels or
         # provider match IDs differ. Format is part of the appearance identity.
         key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),
-             str(row.get("format") or "").upper())
+             str(row.get("format") or "").upper(), str(row.get("age_group") or "").upper())
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(
         unique.values(), key=lambda r: str(r.get("date") or ""), reverse=True
@@ -367,9 +390,10 @@ def main():
             fid=str(f.get("id") or ""); day=date_of(f)
             tour=str((f.get("tour") or {}).get("name") or "")
             label=" ".join([tour,str(f.get("competitionName") or ""),str((f.get("competition") or {}).get("name") or ""),competition_ids.get(comp_id,"")])
-            fmt=canonical_match_format(first(f, ["gameType", "gameTypeName", "format", "matchType"]))
+            # Missing fixture-list format is not a reason to drop the row:
+            # inspect the authoritative scorecard detail before deciding.
             if (fid and day and day<target_date and is_supported_mens_t20_competition(label)
-                    and fmt and f.get("isWomensMatch") is not True):
+                    and f.get("isWomensMatch") is not True):
                 fixtures[fid]=f
     if not fixtures: raise SystemExit("No completed men's T20, List A or first-class scorecards before target date.")
     # Scan newest scorecards first in small concurrent batches. Stop as soon as

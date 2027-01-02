@@ -57,10 +57,61 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
             "homeTeam": {"name": "Home"}, "awayTeam": {"name": "Away"},
         }
         card = {"fixture": {**fixture, "innings": []}, "players": []}
-        self.assertEqual(CA.canonical_match_format("One Day"), "ODI")
-        self.assertEqual(CA.canonical_match_format("First Class"), "TEST")
+        self.assertEqual(CA.canonical_match_format("One Day"), "")
+        self.assertEqual(CA.canonical_match_format("One-Day Cup"), "LIST A")
+        self.assertEqual(CA.canonical_match_format("List A"), "LIST A")
+        self.assertEqual(CA.canonical_match_format("First Class"), "FC")
+        self.assertEqual(CA.canonical_match_format("Sheffield Shield"), "FC")
+        self.assertEqual(CA.canonical_match_format("One Day International"), "ODI")
         self.assertEqual(CA.canonical_match_format("T20 Domestic"), "T20")
+        self.assertEqual(CA.canonical_match_format("Twenty20 International"), "T20I")
         self.assertEqual(CA.canonical_match_format("IT20"), "IT20")
+
+    def test_parse_does_not_default_missing_format_to_t20(self):
+        fixture = {
+            "id": 125, "startDateTime": "2026-01-02T00:00:00Z",
+            "homeTeamId": 1, "awayTeamId": 2,
+            "homeTeam": {"name": "Home"}, "awayTeam": {"name": "Away"},
+        }
+        card = {"fixture": {**fixture, "innings": [{
+            "battingTeamId": 1, "bowlingTeamId": 2,
+            "batsmen": [{"batsmanId": 42, "runsScored": 17}],
+        }]}, "players": [{"playerId": 42, "displayName": "Riley Kingsell", "teamId": 1}]}
+        self.assertEqual(CA.parse(fixture, card, {"riley kingsell": "Riley Kingsell"}, "2026-02-01"), {})
+
+    def test_parse_uses_scorecard_format_when_fixture_list_omits_it(self):
+        fixture = {
+            "id": 126, "startDateTime": "2026-01-02T00:00:00Z",
+            "homeTeamId": 1, "awayTeamId": 2,
+            "homeTeam": {"name": "Home"}, "awayTeam": {"name": "Away"},
+        }
+        detail = {
+            **fixture, "gameType": {"name": "First Class"},
+            "innings": [{"battingTeamId": 1, "bowlingTeamId": 2,
+                         "batsmen": [{"batsmanId": 42, "runsScored": 17}]}],
+        }
+        card = {"fixture": detail, "players": [
+            {"playerId": 42, "displayName": "Riley Kingsell", "teamId": 1},
+        ]}
+        row = CA.parse(fixture, card, {"riley kingsell": "Riley Kingsell"}, "2026-02-01")["riley kingsell"]
+        self.assertEqual(row["format"], "FC")
+        self.assertEqual(row["source_format_label"], "First Class")
+        self.assertEqual(row["format_source"], "scorecard")
+
+    def test_parse_rejects_scorecard_fixture_id_mismatch(self):
+        fixture = {
+            "id": 127, "startDateTime": "2026-01-02T00:00:00Z",
+            "gameType": "T20 Domestic", "homeTeamId": 1, "awayTeamId": 2,
+            "homeTeam": {"name": "Home"}, "awayTeam": {"name": "Away"},
+        }
+        detail = {**fixture, "id": 999, "innings": [{
+            "battingTeamId": 1, "bowlingTeamId": 2,
+            "batsmen": [{"batsmanId": 42, "runsScored": 17}],
+        }]}
+        card = {"fixture": detail, "players": [
+            {"playerId": 42, "displayName": "Riley Kingsell", "teamId": 1},
+        ]}
+        self.assertEqual(CA.parse(fixture, card, {"riley kingsell": "Riley Kingsell"}, "2026-02-01"), {})
 
     def test_historical_multi_format_competitions_are_included(self):
         self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["2688"], "Sheffield Shield 2024-25")
