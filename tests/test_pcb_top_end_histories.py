@@ -48,19 +48,26 @@ class PcbTopEndHistoryTests(unittest.TestCase):
                                {"bryce jackson"}, "2024-08-15")
         self.assertEqual(rows, {})
 
-    def test_verified_pcb_scorecard_upgrades_legacy_match_identity_as_one_bundle(self):
+    def test_official_pcb_scorecard_replaces_verified_cricsheet_duplicate(self):
         player = {
             "name": "Albert Esterhuysen",
             "recent_matches": [{
                 "date": "2025-08-15", "opponent": "Adelaide Strikers",
-                "format": "T20", "gender": "male", "match_id": "legacy-row",
-                "source": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
-                "source_url": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
-                "source_name": "Pakistan Cricket Board official scorecard",
+                "format": "T20", "gender": "male", "match_id": "1545514",
+                "source": "https://cricsheet.org/downloads/all_json.zip",
+                "source_url": "https://cricsheet.org/downloads/all_json.zip",
+                "source_name": "Cricsheet T20 archive",
+                "match_date": "2025-08-15",
+                "fetched_at": "2026-12-29T10:00:00+00:00",
                 "batting": {"status": "did_not_bat"},
                 "bowling": {"wickets": 1, "runs": 18, "overs": "4.0"},
             }],
         }
+        player["recent_matches"][0]["verification"] = build_verification(
+            "cricsheet", player["recent_matches"][0]["source"],
+            b'{"match_id":"1545514"}', "2026-12-29T10:00:00+00:00",
+            player["recent_matches"][0], "Albert Esterhuysen",
+        )
         fresh = {
             "date": "2025-08-15", "match_date": "2025-08-15",
             "opponent": "Adelaide Strikers", "format": "T20", "gender": "male",
