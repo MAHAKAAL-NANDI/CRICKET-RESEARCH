@@ -114,6 +114,10 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         for row in player["recent_matches"]:
             fixture_id = row["match_id"].removeprefix("ca_fixture_")
             attach_scorecard_evidence(row, player["name"], "cricket_australia", ("scorecard-" + fixture_id).encode())
+        attach_scorecard_evidence(
+            player["recent_matches"][0], "Will Malajczuk", "cricket_australia",
+            b"official scorecard bytes for fixture 40731",
+        )
         profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
         def fake_fetch(url):
             if url == profile_url:
