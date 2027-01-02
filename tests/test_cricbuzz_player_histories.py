@@ -367,6 +367,22 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         finally:
             cricbuzz.fetch = original
 
+    def test_career_profile_parser_reads_t20_matches_total(self):
+        html = """
+        <html><h1>Calvin Harrison</h1>
+        <table>
+          <tr><th>Test</th><th>ODI</th><th>T20</th><th>IPL</th></tr>
+          <tr><td>Matches</td><td>0</td><td>63</td><td>0</td></tr>
+        </table></html>
+        """
+        total, url, raw = cricbuzz.fetch_profile_career_total(
+            "18415", "calvin-harrison", "Calvin Harrison",
+            fetcher=lambda _url: html,
+        )
+        self.assertEqual(total, 63)
+        self.assertEqual(url, "https://www.cricbuzz.com/profiles/18415/calvin-harrison")
+        self.assertIn(b"Calvin Harrison", raw)
+
     def test_profile_records_preserve_womens_target_gender(self):
         scorecard_url = "/live-cricket-scorecard/159243/sample-player"
         batting = f"""
