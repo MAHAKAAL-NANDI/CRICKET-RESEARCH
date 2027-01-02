@@ -102,7 +102,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             player["recent_matches"].append(
                 attach_scorecard_evidence(row, name, "cricket_australia", f"scorecard-{fixture_id}".encode())
             )
-        advance_url = "https://advancecricket.com/player/hugo-burdon/89721753"
+        advance_url = "https://cricprism.com/cricket-players/p_106428/hugo-burdon"
         career_html = """
         <html><h1>Hugo Burdon</h1>
         <table><tr><th>Test</th><th>ODI</th><th>T20</th><th>IPL</th></tr>
@@ -120,6 +120,34 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 5)
         self.assertIn("cricbuzz.com/profiles/54210/hugo-burdon", player["history_career_coverage"]["evidence"][1]["source_url"])
         self.assertTrue(validate_player_history_coverage(player)[0])
+
+    def test_profile_t20_total_reads_cricprism_bbl_and_t20_leagues(self):
+        html = """
+        <html><h1>Hugo Burdon</h1>
+        <table><tr><th>Format</th><th>Matches</th><th>Innings</th></tr>
+        <tr><td>BBL</td><td>5</td><td>5</td></tr>
+        <tr><td>T20 leagues</td><td>3</td><td>3</td></tr></table></html>
+        """
+        total, counts = profile_t20_total(
+            html, "Hugo Burdon",
+            "https://cricprism.com/cricket-players/p_106428/hugo-burdon",
+        )
+        self.assertEqual(total, 8)
+        self.assertEqual(counts, {"BBL": 5, "T20 LEAGUES": 3})
+
+    def test_profile_t20_total_reads_statz_competition_matches(self):
+        html = """
+        <html><h1>Will Malajczuk</h1>
+        <table><tr><th>Competition</th><th>Team</th><th>Season</th><th>M</th><th>Runs</th></tr>
+        <tr><td>Big Bash League</td><td>PS</td><td>2026/2027</td><td>4</td><td>50</td></tr>
+        </table></html>
+        """
+        total, counts = profile_t20_total(
+            html, "Will Malajczuk",
+            "https://statz.ai/cricket/players/will-malajczuk/t20",
+        )
+        self.assertEqual(total, 4)
+        self.assertEqual(counts, {"T20": 4})
 
     def test_profile_total_normalizes_curly_apostrophes(self):
         html = "<p>Aidan O’Connor is a player. In BBL, Aidan O’Connor has played 3 matches.</p>"
@@ -197,7 +225,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         for row in player["recent_matches"]:
             fixture_id = row["match_id"].split(":", 1)[1]
             attach_scorecard_evidence(row, player["name"], "cricclubs", ("ntd-" + fixture_id).encode())
-        profile_url = "https://advancecricket.com/player/albert-esterhuysen/64278686"
+        profile_url = "https://cricprism.com/cricket-players/p_100570/albert-esterhuysen"
         def fake_fetch(url):
             if url == profile_url:
                 return b"<p>Albert Esterhuysen</p><p>In T20L, Albert Esterhuysen has played 4 matches.</p>"
@@ -226,7 +254,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         profile_url = "https://advancecricket.com/player/albert-esterhuysen/64278686"
         def fake_fetch(url):
             if url == profile_url:
-                return b"<p>Albert Esterhuysen</p><p>In T20, Albert Esterhuysen has played 4 matches.</p>"
+                return b"<html><h1>Albert Esterhuysen</h1><table><tr><th>Format</th><th>Matches</th></tr><tr><td>T20 leagues</td><td>4</td></tr></table></html>"
             return b"<html>Albert Esterhuysen official PCB scorecard</html>"
         with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=fake_fetch):
             changed, message = audit_player(player, "2027-01-02")
