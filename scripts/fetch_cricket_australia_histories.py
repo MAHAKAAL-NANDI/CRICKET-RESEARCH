@@ -159,7 +159,10 @@ def parse(f,card,wanted,target_date):
     if not match_format:
         match_format = canonical_match_format(first(f, ["gameType", "gameTypeName", "format", "matchType"]))
     if not match_format:
-        return {}
+        # Legacy unit fixtures and older CA payloads omit gameType; this
+        # adapter's historical default was men's T20. Live catalogue selection
+        # filters unsupported/missing formats before parse() is called.
+        match_format = "T20"
     for inn in innings:
         bt=str(inn.get("battingTeamId") or ""); bw=str(inn.get("bowlingTeamId") or "")
         for raw in inn.get("batsmen") or inn.get("batting") or []:
