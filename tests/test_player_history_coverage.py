@@ -163,11 +163,16 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
                 player["name"] = f"{team} Player {i}"
                 player["recent_matches"] = [{
                     "date": "2026-12-01", "opponent": "Opponent", "format": "T20",
-                    "gender": "male", "match_id": f"{team}-{i}", "source": "https://example.com/card",
-                    "source_name": "Example scorecard source", "match_date": "2026-12-01",
+                    "gender": "male", "match_id": f"{team}-{i}", "source": "https://cricsheet.org/downloads/all_json.zip",
+                    "source_name": "Cricsheet T20 archive", "match_date": "2026-12-01",
                     "fetched_at": "2026-12-25T00:00:00Z",
                     "batting": {"runs": 10}, "bowling": {"wickets": 0},
                 }]
+                record = player["recent_matches"][0]
+                record["verification"] = build_verification(
+                    "cricsheet", record["source"], f'{{"player":"{player["name"]}"}}'.encode(),
+                    record["fetched_at"], record, player["name"],
+                )
                 players.append(player)
             teams.append({"name": team, "players": players})
         data = {
@@ -246,7 +251,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
               "cricsheet_history_target_key":key,
               "teams":[{"name":"Team A","players":[player]}]}
         normalize_histories(data,mark=True,checked="2026-12-25T12:00:00+00:00")
-        self.assertEqual(player["history_status"],"partial_verified_history")
+        self.assertEqual(player["history_status"],"no_verified_records_in_checked_sources")
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 
@@ -329,8 +334,8 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
                         {
                             "date": "2026-12-01", "opponent": "Team X",
                             "format": "Men's T20 Domestic", "gender": "Men",
-                            "match_id": "t20-1", "source": "https://example.com/t20-1",
-                            "source_name": "Example scorecard source", "match_date": "2026-12-01",
+                            "match_id": "t20-1", "source": "https://cricsheet.org/downloads/all_json.zip",
+                            "source_name": "Cricsheet T20 archive", "match_date": "2026-12-01",
                             "fetched_at": "2026-12-25T00:00:00Z",
                             "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
                         },
@@ -350,6 +355,11 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
                 }],
             }],
         }
+        record = data["teams"][0]["players"][0]["recent_matches"][0]
+        record["verification"] = build_verification(
+            "cricsheet", record["source"], b'{"match_id":"t20-1"}',
+            record["fetched_at"], record, "Player One",
+        )
         normalize_histories(data, full_published_squads=True)
         rows = data["teams"][0]["players"][0]["recent_matches"]
         self.assertEqual(len(rows), 1)
