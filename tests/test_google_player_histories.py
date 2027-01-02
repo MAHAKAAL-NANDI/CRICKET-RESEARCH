@@ -71,6 +71,18 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         reason = collection_failure_reason(8, [], "partial_verified_history")
         self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
 
+
+    def test_short_career_is_ready_only_with_explicit_complete_audit(self):
+        self.assertIsNone(collection_failure_reason(6, [], "complete_career_under_10", True))
+
+    def test_short_career_status_without_complete_audit_remains_blocked(self):
+        reason = collection_failure_reason(6, [], "complete_career_under_10", False)
+        self.assertEqual(reason, "Only 6/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+
+    def test_short_career_with_source_error_and_invalid_audit_remains_blocked(self):
+        reason = collection_failure_reason(6, ["ESPNcricinfo: HTTP 403"], "complete_career_under_10", False)
+        self.assertEqual(reason, "ESPNcricinfo: HTTP 403")
+
     def test_direct_script_bootstraps_repository_root_before_package_import(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" /
                   "fetch_google_player_histories.py").read_text(encoding="utf-8")
