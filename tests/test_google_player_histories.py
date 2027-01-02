@@ -84,6 +84,24 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(saved["google_player_history_failures"], {})
         self.assertEqual(saved["teams"][0]["players"][0]["history_verified_records"], 10)
 
+    def test_google_block_falls_back_to_verified_cricbuzz_profile_match_history(self):
+        from scripts.fetch_google_player_histories import cricbuzz_profile_scorecard_candidates
+        profile_rows = [{
+            "date": "2026-12-30", "opponent": "Sydney Thunder", "format": "T20",
+            "scorecard_url": "https://www.cricbuzz.com/live-cricket-scorecard/167550/syt-vs-prs-17th-match",
+        }]
+        with patch(
+            "scripts.fetch_cricbuzz_player_histories.make_profile_records",
+            return_value=profile_rows,
+        ):
+            candidates = cricbuzz_profile_scorecard_candidates(
+                "Aneurin Donald", "2027-01-02", "male",
+            )
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(candidates[0]["match_id"], "167550")
+        self.assertEqual(candidates[0]["player_id"], "10026")
+        self.assertEqual(candidates[0]["discovery_source"], "Cricbuzz verified player profile match history")
+
     def test_verified_cricbuzz_profiles_cover_all_current_missing_squad_identities(self):
         from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS
         self.assertEqual(KNOWN_PROFILE_LINKS["aneurindonald"][0], "10026")
