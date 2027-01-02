@@ -417,6 +417,30 @@ def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None)
     raise RuntimeError("Cricbuzz " + kind + " history unavailable on mobile and www hosts: " + " | ".join(failures))
 
 
+def fetch_profile_career_total(player_id, slug, player_name, fetcher=None):
+    """Read Cricbuzz's profile career table and return its all-T20 match total."""
+    url = f"https://www.cricbuzz.com/profiles/{player_id}/{slug}"
+    body = (fetcher or fetch)(url)
+    raw = body if isinstance(body, bytes) else str(body).encode("utf-8")
+    html = raw.decode("utf-8", errors="replace")
+    if norm(player_name) not in norm(html):
+        raise RuntimeError("Cricbuzz profile page did not identify the exact player")
+    parser = MatchTableParser()
+    parser.feed(html)
+    for table in parser.tables:
+        for index, row in enumerate(table):
+            headers = [norm(cell) for cell in row]
+            if "t20" not in headers or not any(header in headers for header in ("test", "odi", "ipl")):
+                continue
+            t20_index = headers.index("t20")
+            for data_row in table[index + 1:]:
+                if data_row and norm(data_row[0]) == "matches" and t20_index < len(data_row):
+                    value = re.sub(r"[^0-9]", "", str(data_row[t20_index] or ""))
+                    if value:
+                        return int(value), url, raw
+    raise RuntimeError("Cricbuzz profile page did not expose a T20 career Matches total")
+
+
 def make_profile_records(player_id, slug, player_name, before_date, match_rows,
                          target_gender="male", fetcher=None):
     """Fetch each linked scorecard and retain only byte-verified T20 records."""
