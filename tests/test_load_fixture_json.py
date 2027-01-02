@@ -251,6 +251,60 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             self.assertEqual(loaded["venue_last_10_matches"],[])
             self.assertNotIn("image_delivery",loaded)
 
+    def test_wellington_to_sydney_transition_discards_old_squad_histories(self):
+        fixture = self.fixture()
+        fixture["target_match"].update({
+            "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+            "date": "2027-01-03", "time": "13:45 IST",
+            "venue": "Corroboree Group Manuka Oval, Canberra", "format": "T20",
+            "cricbuzz_match_id": "167581",
+        })
+        fixture["squads"] = {
+            "Sydney Sixers": [f"Sixers Player {i}" for i in range(18)],
+            "Adelaide Strikers": [f"Strikers Player {i}" for i in range(14)],
+        }
+        fixture["squad_source"] = "https://www.cricbuzz.com/cricket-match-facts/167581"
+        fixture["squad_sources"] = {
+            "Sydney Sixers": fixture["squad_source"],
+            "Adelaide Strikers": "https://www.adelaidestrikers.com.au/news/squad",
+        }
+        stale = self.research()
+        stale["target_match"] = {
+            "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+            "date": "2027-01-02", "time": "05:00 IST",
+            "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+        }
+        stale["teams"] = [
+            {"name": team, "players": [{
+                "name": f"{team} Old Player", "recent_matches": [{"match_id": "wellington-old"}],
+                "batting": {"runs": 44}, "bowling": {"wickets": 1},
+            }]} for team in ("Wellington Blaze", "Otago Sparks")
+        ]
+        stale["player_history_ledger"] = {
+            "target_match_key": "wellington blaze|otago sparks|2027-01-02|cello basin reserve, wellington|05:00 ist|t20",
+            "published_squad_player_count": 2, "complete": True,
+        }
+        stale["cricsheet_history_target_key"] = "wellington blaze|otago sparks|2027-01-02|cello basin reserve, wellington|05:00 ist|t20"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.prepare(root, fixture, stale)
+            loaded = self.run_loader(root)
+
+        self.assertEqual([team["name"] for team in loaded["teams"]],
+                         ["Sydney Sixers", "Adelaide Strikers"])
+        expected_names = set(fixture["squads"]["Sydney Sixers"] + fixture["squads"]["Adelaide Strikers"])
+        actual_names = {
+            player["name"] for team in loaded["teams"] for player in team["players"]
+        }
+        self.assertEqual(actual_names, expected_names)
+        self.assertTrue(all(
+            not player["recent_matches"]
+            for team in loaded["teams"] for player in team["players"]
+        ))
+        self.assertNotIn("player_history_ledger", loaded)
+        self.assertNotIn("cricsheet_history_target_key", loaded)
+
     def test_every_six_field_identity_change_clears_old_player_histories(self):
         for field in ("team_1", "team_2", "date", "venue", "time", "format"):
             with self.subTest(changed_field=field), tempfile.TemporaryDirectory() as tmp:
