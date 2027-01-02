@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import patch
+from scripts.history_verification import build_verification
 from fetch_cricsheet_histories import official_xi_players, verified_t20_appearances
 
 
@@ -45,16 +46,21 @@ class CricsheetXIHistoryScopeTests(unittest.TestCase):
     def test_recovery_uses_verified_t20_records_not_mixed_format_row_count(self):
         player = {"name": "Alpha Player 0", "recent_matches": []}
         for i in range(10):
-            player["recent_matches"].append({
+            row = {
                 "date": f"2026-11-{i + 1:02d}",
                 "opponent": f"Opponent {i}",
                 "format": "T20I" if i < 7 else "ODI",
                 "gender": "female",
-                "source": "https://example.com/scorecard",
+                "source": "https://cricsheet.org/downloads/all_json.zip",
                 "match_id": f"match-{i}",
                 "batting": {"runs": 1},
                 "bowling": {"wickets": 0},
-            })
+            }
+            row["verification"] = build_verification(
+                "cricsheet", row["source"], f'{{"match":{i}}}'.encode(),
+                "2026-12-25T10:00:00+00:00", row, "Alpha Player 0",
+            )
+            player["recent_matches"].append(row)
         with patch("fetch_cricsheet_histories.TARGET_GENDER", "female"):
             self.assertEqual(verified_t20_appearances(player, "2026-12-26"), 7)
             data = {
