@@ -329,7 +329,7 @@ def parse_rows(html, kind, before_date):
             full_url = urllib.parse.urljoin("https://www.cricbuzz.com", href)
             parsed_url = urllib.parse.urlsplit(full_url)
             if (parsed_url.hostname in {"www.cricbuzz.com", "m.cricbuzz.com"}
-                    and re.search(r"/(?:live-cricket-scorecard|scorecard)/(\\d+)", parsed_url.path)):
+                    and re.search(r"/(?:live-cricket-scorecard|scorecard)/(\d+)", parsed_url.path)):
                 base["scorecard_url"] = full_url
                 break
         if kind == "batting":
