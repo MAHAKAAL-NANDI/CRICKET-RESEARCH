@@ -123,6 +123,26 @@ def merge_known_scorecard_candidates(player_name, discovered, target_date=None):
     return result
 
 
+def normalize_google_result_href(href):
+    """Unwrap Google redirect links and normalize supported targets to HTTPS."""
+    raw = str(href or "").replace("&amp;", "&").strip()
+    parsed = urllib.parse.urlsplit(raw)
+    host = (parsed.hostname or "").casefold()
+    google_hosts = {"", "google.com", "www.google.com", "google.co.in", "www.google.co.in"}
+    if parsed.path.rstrip("/") == "/url" and host in google_hosts:
+        params = urllib.parse.parse_qs(parsed.query)
+        raw = (params.get("q") or params.get("url") or [""])[0]
+        parsed = urllib.parse.urlsplit(urllib.parse.unquote(raw))
+    if not parsed.scheme and parsed.netloc:
+        parsed = urllib.parse.urlsplit("https:" + raw)
+    host = (parsed.hostname or "").casefold()
+    if parsed.scheme == "http" and host:
+        parsed = urllib.parse.urlsplit(
+            urllib.parse.urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, parsed.fragment))
+        )
+    return parsed
+
+
 class GooglePlayerProfileParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -132,12 +152,9 @@ class GooglePlayerProfileParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag != "a":
             return
-        href = dict(attrs).get("href") or ""
-        parsed = urllib.parse.urlsplit(href)
-        if parsed.path.startswith("/url"):
-            params = urllib.parse.parse_qs(parsed.query)
-            href = (params.get("q") or params.get("url") or [""])[0]
-            parsed = urllib.parse.urlsplit(href)
+        attributes = dict(attrs)
+        href = attributes.get("href") or attributes.get("data-href") or attributes.get("data-url") or ""
+        parsed = normalize_google_result_href(href)
         host = (parsed.hostname or "").casefold()
         match = PROFILE_RE.match(parsed.path)
         if parsed.scheme == "https" and host in {"espncricinfo.com", "www.espncricinfo.com"} and match:
@@ -203,14 +220,10 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag != "a":
             return
-        href = dict(attrs).get("href") or ""
-        parsed = urllib.parse.urlsplit(href)
+        attributes = dict(attrs)
+        href = attributes.get("href") or attributes.get("data-href") or attributes.get("data-url") or ""
+        parsed = normalize_google_result_href(href)
         host = (parsed.hostname or "").casefold()
-        if parsed.path == "/url" and host in self.GOOGLE_HOSTS:
-            params = urllib.parse.parse_qs(parsed.query)
-            href = (params.get("q") or params.get("url") or [""])[0]
-            parsed = urllib.parse.urlsplit(urllib.parse.unquote(href))
-            host = (parsed.hostname or "").casefold()
         if parsed.scheme != "https" or host not in {
             "cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"
         }:
