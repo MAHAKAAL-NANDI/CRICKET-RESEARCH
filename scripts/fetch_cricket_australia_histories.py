@@ -51,6 +51,8 @@ def canonical_match_format(value):
         return ""
     if "t20i" in raw or "international t20" in raw:
         return "T20I"
+    if "it20" in raw:
+        return "IT20"
     if re.search(r"\b(t20|twenty20)\b", raw):
         return "T20"
     if re.search(r"\b(test|first class|sheffield shield)\b", raw):
