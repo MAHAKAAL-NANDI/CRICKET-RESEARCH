@@ -2,6 +2,9 @@ import json
 import importlib.util
 import tempfile
 import unittest
+from datetime import datetime, timezone
+
+from scripts.history_verification import build_verification
 from pathlib import Path
 from unittest.mock import patch
 
@@ -26,6 +29,29 @@ class SquadPreviewValidationTests(unittest.TestCase):
             ]
 
         def player(name, index):
+            records = []
+            for record_index in range(1, 11):
+                scorecard_url = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={index}-{record_index}"
+                row = {
+                    "match_id": f"ca_fixture_{index}-{record_index}",
+                    "date": f"2026-11-{record_index:02d}",
+                    "opponent": f"Opponent {record_index}",
+                    "format": "T20",
+                    "gender": "male",
+                    "source": scorecard_url, "source_url": scorecard_url,
+                    "source_name": "Cricket Australia official scorecard",
+                    "match_date": f"2026-11-{record_index:02d}",
+                    "fetched_at": "2026-11-30T10:00:00Z",
+                    "player_name": name,
+                    "batting": {"runs": 12, "balls": 10},
+                    "bowling": {"overs": "2", "wickets": 1},
+                }
+                raw = f'{{"fixture":"{index}-{record_index}","player":"{name}"}}'.encode()
+                row["verification"] = build_verification(
+                    "cricket_australia", scorecard_url, raw,
+                    "2026-11-30T10:00:00+00:00", row, name,
+                )
+                records.append(row)
             return {
                 "name": name,
                 "batting": {"runs": 12},
@@ -34,20 +60,8 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 "history_verified_records": 10,
                 "history_status": "complete_last_10",
                 "history_checked_at": "2026-12-24T10:00:00+00:00",
-                "history_sources_checked": ["Cricsheet match archives"],
-                "recent_matches": [{
-                    "match_id": f"match-{index}-{record_index}",
-                    "date": f"2026-11-{record_index:02d}",
-                    "opponent": f"Opponent {record_index}",
-                    "format": "T20",
-                    "gender": "male",
-                    "source": source, "source_url": source,
-                    "source_name": "Example scorecard source",
-                    "match_date": f"2026-11-{record_index:02d}",
-                    "fetched_at": "2026-11-30T10:00:00Z",
-                    "batting": {"runs": 12, "balls": 10},
-                    "bowling": {"overs": "2", "wickets": 1},
-                } for record_index in range(1, 11)],
+                "history_sources_checked": ["Cricket Australia official scorecards"],
+                "recent_matches": records,
             }
 
         return {
