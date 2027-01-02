@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 PROVIDER_HOSTS = {
     "cricket_australia": {"apiv2.cricket.com.au", "cricket.com.au", "www.cricket.com.au"},
+    "cricclubs": {"cricclubs.com"},
     "cricsheet": {"cricsheet.org", "www.cricsheet.org"},
     "cricbuzz": {"cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"},
     "espncricinfo": {"espncricinfo.com", "www.espncricinfo.com", "cricinfo.com", "www.cricinfo.com"},
@@ -77,6 +78,10 @@ def verify_record(record, player_name=None):
         fixture_id = (parse_qs(parsed_source.query).get("fixtureId") or [""])[0]
         if not fixture_id or match_id != "ca_fixture_" + fixture_id:
             return False, "Cricket Australia match ID does not match scorecard URL"
+    if provider == "cricclubs":
+        fixture_id = (parse_qs(parsed_source.query).get("matchId") or [""])[0]
+        if not parsed_source.path.startswith("/NTD/") or not fixture_id or match_id != "cricclubs_ntd:" + fixture_id:
+            return False, "Northern Territory Cricket match ID does not match official scorecard URL"
     digest = str(evidence.get("content_sha256") or "").casefold()
     if not re.fullmatch(r"[a-f0-9]{64}", digest):
         return False, "missing valid fetched-content SHA-256"
