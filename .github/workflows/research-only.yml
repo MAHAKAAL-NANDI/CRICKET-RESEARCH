@@ -11,6 +11,7 @@ on:
       - fix/cricbuzz-scorecard-fallback
       - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
+      - feat/sydney-sixers-adelaide-strikers-2027-01-03
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
