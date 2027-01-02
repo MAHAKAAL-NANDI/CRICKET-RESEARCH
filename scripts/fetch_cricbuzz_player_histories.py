@@ -214,12 +214,19 @@ class MatchTableParser(HTMLParser):
         self.row = None
         self.cell = None
         self.rows = []
+        self.row_links = []
+        self.current_row_links = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "table":
             self.in_table = True
         elif self.in_table and tag == "tr":
             self.row = []
+            self.current_row_links = []
+        elif self.in_table and tag == "a" and self.row is not None:
+            href = dict(attrs).get("href") or ""
+            if href and self.current_row_links is not None:
+                self.current_row_links.append(href)
         elif self.in_table and tag in {"td", "th"} and self.row is not None:
             self.cell = []
 
@@ -234,7 +241,9 @@ class MatchTableParser(HTMLParser):
         elif tag == "tr" and self.row is not None:
             if self.row:
                 self.rows.append(self.row)
+                self.row_links.append(list(self.current_row_links or []))
             self.row = None
+            self.current_row_links = None
         elif tag == "table":
             self.in_table = False
 
@@ -293,7 +302,7 @@ def parse_rows(html, kind, before_date):
     parser.feed(html)
     records = []
     competition = ""
-    for row in parser.rows:
+    for row_index, row in enumerate(parser.rows):
         if len(row) == 1:
             competition = row[0]
             continue
@@ -315,6 +324,14 @@ def parse_rows(html, kind, before_date):
             "venue": row[3].strip(),
             "format": fmt,
         }
+        row_links = parser.row_links[row_index] if row_index < len(parser.row_links) else []
+        for href in row_links:
+            full_url = urllib.parse.urljoin("https://www.cricbuzz.com", href)
+            parsed_url = urllib.parse.urlsplit(full_url)
+            if (parsed_url.hostname in {"www.cricbuzz.com", "m.cricbuzz.com"}
+                    and re.search(r"/(?:live-cricket-scorecard|scorecard)/(\\d+)", parsed_url.path)):
+                base["scorecard_url"] = full_url
+                break
         if kind == "batting":
             score = row[0].strip()
             if "DNB" in score.upper():
@@ -408,6 +425,8 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows, 
             "date": row["date"], "opponent": row["opponent"],
             "competition": row["competition"], "venue": row["venue"], "format": row["format"],
         })
+        if row.get("scorecard_url") and not combined[key].get("scorecard_url"):
+            combined[key]["scorecard_url"] = row["scorecard_url"]
         combined[key]["bowling"] = row["bowling"]
     if not batting_rows and not bowling_rows:
         raise RuntimeError("Cricbuzz all-matches profile endpoints returned no usable scorecard rows.")
