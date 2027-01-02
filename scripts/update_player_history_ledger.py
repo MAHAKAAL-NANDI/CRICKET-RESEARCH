@@ -193,13 +193,18 @@ def validate_player_history_ledger(data):
         return False, "player-history ledger status totals do not reconcile with the current report squad."
     if ledger.get("complete") is not True:
         return False, "player-history ledger is incomplete; at least one squad member needs recovery."
+    try:
+        from scripts.validate_research_ready import fixture_gender
+    except ImportError:
+        from validate_research_ready import fixture_gender
+    target_gender = fixture_gender(match)
     for player in players:
         recovery = player.get("history_recovery") or {}
         state = recovery.get("status")
         records = player.get("recent_matches") or []
         if recovery.get("target_match_key") != expected_key:
             return False, str(player["name"]) + " has a missing or stale player-history recovery record."
-        actual_verified = len(verified_records(records, player.get("name"), target_gender=fixture_gender(match)))
+        actual_verified = len(verified_records(records, player.get("name"), target_gender=target_gender))
         if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records) or actual_verified != len(records):
             return False, str(player["name"]) + " recovery counts do not reconcile with fully sourced retained history."
         if state == "COMPLETE":
