@@ -18,6 +18,7 @@ SCORECARD = """
 <tr><th><h4>Bowling</h4></th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wickets</th><th>Wides</th><th>No balls</th></tr>
 <tr><td>Bryce Jackson</td><td>4.0</td><td>0</td><td>36</td><td>3</td><td>2</td><td>0</td></tr>
 <tr><td>Corey Rocchiccioli</td><td>3.0</td><td>0</td><td>22</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Albert Esterhuysen</td><td>4.0</td><td>0</td><td>18</td><td>1</td><td>0</td><td>0</td></tr>
 </tbody></table>
 <table><tbody>
 <tr><th colspan="3"><h4>Perth Scorchers Innings</h4></th><th>R</th><th>M</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
@@ -29,7 +30,7 @@ SCORECARD = """
 
 class PcbTopEndHistoryTests(unittest.TestCase):
     def test_parses_batting_bowling_and_did_not_bat(self):
-        wanted = {"bryce jackson", "corey rocchiccioli", "jordan buckingham"}
+        wanted = {"bryce jackson", "corey rocchiccioli", "jordan buckingham", "albert esterhuysen"}
         url = "https://www.pcb.com.pk/tournament/match/35669.html"
         rows = parse_scorecard(SCORECARD, url, wanted, "2026-12-26")
         self.assertEqual(rows["bryce jackson"]["opponent"], "Adelaide Strikers")
@@ -38,6 +39,8 @@ class PcbTopEndHistoryTests(unittest.TestCase):
         self.assertEqual(rows["corey rocchiccioli"]["batting"]["runs"], 8)
         self.assertEqual(rows["corey rocchiccioli"]["bowling"]["wickets"], 1)
         self.assertEqual(rows["jordan buckingham"]["batting"]["status"], "did_not_bat")
+        self.assertEqual(rows["albert esterhuysen"]["batting"]["status"], "did_not_bat")
+        self.assertEqual(rows["albert esterhuysen"]["bowling"]["wickets"], 1)
 
     def test_excludes_future_and_non_two_innings_cards(self):
         rows = parse_scorecard(SCORECARD, "https://www.pcb.com.pk/match/35669.html",
