@@ -124,8 +124,14 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - id: select
-        name: Select fixture slots that have not reached kickoff
-        run: python scripts/select_research_slots.py --slot "${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+        name: Select the requested fixture slot or upcoming fixtures
+        run: |
+          if [ "$GITHUB_REF_NAME" = "feat/sydney-sixers-adelaide-strikers-2027-01-03" ] && [ -z "${{ inputs.slot }}" ]; then
+            python scripts/select_research_slots.py --slot "1" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/select_research_slots.py --slot "${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
 
   research:
     needs: select_slots
