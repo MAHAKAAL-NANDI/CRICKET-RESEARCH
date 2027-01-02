@@ -352,7 +352,8 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
                 continue
             # Player names are batched into a small number of queries per domain;
             # the page evidence remains individually linked to its section.
-            for query_text in queries[:8]:
+            # Search every player batch; do not silently truncate published-squad coverage.
+            for query_text in queries:
                 if clock() - started >= budget_seconds:
                     break
                 query = f"site:{domain} {query_text}"
@@ -362,10 +363,11 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
                 else:
                     try:
                         urls = list(dict.fromkeys(searcher(query) or []))[:MAX_RESULTS_PER_QUERY]
+                        # Cache successful responses only; transient failures must be retried.
+                        cache["queries"][query_key] = urls
                     except Exception as exc:
                         urls = []
                         errors.append(str(exc)[:240])
-                    cache["queries"][query_key] = urls
                 page_count = 0
                 for url in urls:
                     if clock() - started >= budget_seconds or page_count >= MAX_RESULTS_PER_QUERY:
@@ -382,7 +384,9 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
                         except Exception as exc:
                             page = {"url": url, "status": "fetch_error", "error": str(exc)[:240],
                                     "retrieved_at": now_iso()}
-                        cache["pages"][page_key] = page
+                        # A failed fetch is transient evidence, not a cache hit.
+                        if page.get("status") != "fetch_error":
+                            cache["pages"][page_key] = page
                     identity = (domain, section, str(page.get("url") or url), page.get("content_sha256"))
                     if identity not in seen:
                         seen.add(identity)
