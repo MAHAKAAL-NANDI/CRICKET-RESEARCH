@@ -246,12 +246,7 @@ def annotate_coverage(data, checked_at):
             # before calculating verified appearance counts.
             merge(player, [])
             rows=player.get("recent_matches") or []
-            verified=[]
-            for row in rows:
-                sources=list(row.get("sources") or [])
-                if row.get("source"): sources.append(row.get("source"))
-                if verify_record(row,player.get("name"))[0]:
-                    verified.append(row)
+            verified=verified_records(rows,player.get("name"),target_gender="male")
             count=min(10,len(verified))
             player["history_target_records"]=10
             player["history_required_records"]=10
