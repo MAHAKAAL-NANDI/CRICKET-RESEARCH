@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
-from scripts.history_verification import build_verification, verified_records, verify_record
+from scripts.history_verification import build_verification, evidence_priority, verified_records, verify_record
 from scripts.validate_research_ready import validate_player_history_coverage
 
 from scripts.fetch_espn_player_histories import (
@@ -644,7 +644,7 @@ def merge_history_records(existing, incoming, verified_at=None):
         incoming_player = row.get("player_name") or (row.get("verification") or {}).get("player_name")
         current_valid = bool(current.get("verification")) and verify_record(current, current_player)[0]
         incoming_valid = bool(row.get("verification")) and verify_record(row, incoming_player)[0]
-        if incoming_valid and not current_valid:
+        if incoming_valid and (not current_valid or evidence_priority(row) > evidence_priority(current)):
             for field in (
                 "match_id", "player_name", "source", "source_url", "source_name",
                 "source_match_id", "content_sha256", "fetched_at", "match_date",
