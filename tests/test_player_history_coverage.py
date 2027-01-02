@@ -154,6 +154,39 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertFalse(validate_player_history_coverage(player)[0])
 
 
+    def test_history_format_normalizer_accepts_test_and_list_a(self):
+        from scripts.enforce_t20_histories import canonical_history_format
+        self.assertEqual(canonical_history_format("First Class"), "TEST")
+        self.assertEqual(canonical_history_format("Sheffield Shield"), "TEST")
+        self.assertEqual(canonical_history_format("List A"), "ODI")
+        self.assertEqual(canonical_history_format("One Day"), "ODI")
+        self.assertEqual(canonical_history_format("T20I"), "T20I")
+
+    def test_t20_fixture_keeps_verified_multi_format_history_rows(self):
+        from scripts.enforce_t20_histories import normalize_histories
+        row = {
+            "date": "2026-11-14", "match_date": "2026-11-14",
+            "fetched_at": "2026-11-15T00:00:00+00:00",
+            "opponent": "Tasmania", "competition": "Sheffield Shield",
+            "venue": "Sydney", "format": "TEST", "gender": "male",
+            "match_id": "ca_fixture_998", "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=998",
+            "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=998",
+            "source_name": "Cricket Australia official scorecard",
+            "batting": {"runs": 42}, "bowling": {"status": "did_not_bowl"},
+        }
+        data = {
+            "target_match": {"team_1": "Team A", "team_2": "Team B", "date": "2026-12-01", "format": "T20", "gender": "male"},
+            "teams": [{"name": "Team A", "players": [{
+                "name": "Example Player", "recent_matches": [row],
+                "history_required_records": 10, "history_status": "partial_verified_history",
+                "history_sources_checked": ["Cricket Australia official scorecards"],
+            }]}, {"name": "Team B", "players": []}],
+        }
+        normalize_histories(data, full_published_squads=True)
+        retained = data["teams"][0]["players"][0]["recent_matches"]
+        self.assertEqual(len(retained), 1)
+        self.assertEqual(retained[0]["format"], "TEST")
+
     def test_setup2_full_squad_normalization_preserves_non_xi_histories_after_toss(self):
         key = "Team A|Team B|2026-12-26"
         xi = {team: [f"{team} Player {i}" for i in range(11)] for team in ("Team A", "Team B")}
