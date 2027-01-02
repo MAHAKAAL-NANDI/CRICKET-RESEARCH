@@ -289,6 +289,28 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
         self.assertEqual(research["same_ground_last_5"]["by_team"]["Side A"][0]["opponent"], "Side B")
 
+    def test_statz_canonical_ground_index_can_audit_espn_venue_identity(self):
+        record = raw_record(
+            venue_id="291", venue_slug="manuka-oval-canberra",
+            venue_name="Manuka Oval, Canberra",
+        )
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://statz.ai/cricket/grounds/manuka-oval/t20",
+                "coverage_by_team": {"Side A": 1, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B",
+             "venue": "Corroboree Group Manuka Oval, Canberra"},
+            {"venue_id": "291", "venue_slug": "manuka-oval-canberra"},
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
+
     def test_google_search_results_cannot_claim_exhaustive_same_ground_coverage(self):
         record = raw_record()
         record["innings"] = [
