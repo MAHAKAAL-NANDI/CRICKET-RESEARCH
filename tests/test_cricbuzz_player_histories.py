@@ -334,7 +334,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "cricsheet", cricsheet["source"], b'{"match_id":"1545514"}',
             fetched_at, cricsheet, "Hugo Burdon",
         )
-        cricbuzz = {
+        cricbuzz_row = {
             "date": "2026-12-30", "opponent": "Perth Scorchers", "format": "T20",
             "gender": "male", "venue": "ENGIE Stadium",
             "match_id": "cricbuzz_scorecard:167550",
@@ -343,11 +343,11 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "source_name": "Cricbuzz scorecard", "fetched_at": fetched_at,
             "batting": {"runs": 19}, "bowling": {"wickets": 1},
         }
-        cricbuzz["verification"] = build_verification(
-            "cricbuzz", cricbuzz["source"], b'{"matchId":167550}',
-            fetched_at, cricbuzz, "Hugo Burdon",
+        cricbuzz_row["verification"] = build_verification(
+            "cricbuzz", cricbuzz_row["source"], b'{"matchId":167550}',
+            fetched_at, cricbuzz_row, "Hugo Burdon",
         )
-        merged = cricbuzz.merge_t20_records([cricbuzz], [cricsheet], "male", "2027-01-02")
+        merged = cricbuzz.merge_t20_records([cricbuzz_row], [cricsheet], "male", "2027-01-02")
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:167550")
         self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
