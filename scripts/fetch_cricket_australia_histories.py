@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Supplement T20 player histories from Cricket Australia's official scorecards (no key)."""
-import hashlib,json,re,urllib.parse,urllib.request
+import json,re,urllib.parse,urllib.request
 try:
     from scripts.player_name_aliases import canonical_player_name
 except ImportError:
