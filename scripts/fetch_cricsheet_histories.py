@@ -374,7 +374,7 @@ def parse_ground_appearance(payload, filename, target_date, target_venue):
     eligible = is_completed_result(info)
     if eligible:
         reason = ""
-    elif re.search(r"\\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\\b", method + " " + result, re.I):
+    elif re.search(r"\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\b", method + " " + result, re.I):
         reason = "DLS"
     elif re.search(r"no result|abandoned|cancelled|canceled", result, re.I):
         reason = "no_result_or_abandoned"
@@ -410,7 +410,7 @@ def parse_statz_ground_team_counts(html, team_names):
             key = norm(team)
             if not key or key not in first_cell:
                 continue
-            match = re.search(r"\\d+", str(row[p_index] or ""))
+            match = re.search(r"\d+", str(row[p_index] or ""))
             if match:
                 counts[str(team)] = int(match.group(0))
     return counts if len(counts) == len(team_names) and all(0 < n <= 5 for n in counts.values()) else {}
@@ -1026,7 +1026,7 @@ def main():
             if not match_id or match_id in valid_scorecard_ids:
                 continue
             valid_scorecard_ids.add(match_id)
-            sides = re.split(r"\\s+vs\\s+", str(row.get("teams") or ""), flags=re.I)
+            sides = re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
             for side in sides:
                 matched = next((team for team in target_teams
                                 if team_norm(side) == team_norm(team)), None)
@@ -1055,6 +1055,14 @@ def main():
                     "eligible_scorecards_by_team": valid_scorecard_counts,
                     "excluded_by_team": excluded,
                     "exclusion_rule": "DLS, no-result and abandoned matches are excluded.",
+                },
+                "coverage_index": {
+                    "complete": True,
+                    "source_url": statz_url,
+                    "team_appearances_before_fixture": valid_scorecard_counts,
+                    "total_appearances_before_fixture": archive_counts,
+                    "excluded_by_team": excluded,
+                },
                 },
                 "source": "Cricsheet scorecards cross-checked against the Statz.ai men's T20 venue appearance index.",
             })
