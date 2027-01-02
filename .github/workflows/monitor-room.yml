@@ -1,0 +1,64 @@
+name: MONITOR ROOM — Setup 2
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      report_path:
+        description: "Optional complete GOOGLE IT report path in setup2-monitor-room/inbox/"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-room-setup2
+  cancel-in-progress: false
+
+jobs:
+  monitor-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile isolated MONITOR ROOM modules
+        run: python -m py_compile setup2-monitor-room/*.py scripts/publish_monitor_room_handoff.py
+      - name: Verify handoff and provider imports
+        run: |
+          python scripts/publish_monitor_room_handoff.py --help
+          python -c "import sys; sys.path.insert(0, 'setup2-monitor-room'); import providers"
+      - name: Run MONITOR ROOM unit tests
+        run: python -m unittest discover -s setup2-monitor-room/tests -v
+      - name: Validate and ingest complete report handoffs
+        env:
+          REPORT_PATH: ${{ inputs.report_path }}
+        run: |
+          set -euo pipefail
+          if [ -n "${REPORT_PATH:-}" ]; then
+            python setup2-monitor-room/monitor_room.py ingest "$REPORT_PATH"
+          else
+            shopt -s nullglob
+            for report in setup2-monitor-room/inbox/*.json; do
+              python setup2-monitor-room/monitor_room.py ingest "$report"
+            done
+          fi
+      - name: Poll official toss/XI sources and live scorecard
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: python setup2-monitor-room/providers.py
+      - name: Persist MONITOR ROOM-owned state only
+        run: |
+          if [ -n "$(git status --porcelain setup2-monitor-room)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A setup2-monitor-room
+            git commit -m "chore(monitor-room): persist Setup 2 watchdog state"
+            git push
+          fi
