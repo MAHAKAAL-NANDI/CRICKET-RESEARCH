@@ -644,6 +644,41 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                 fetcher=lambda _url: "",
             )
 
+    def test_official_ca_evidence_is_not_replaced_by_cricbuzz_duplicate(self):
+        fetched_at = "2026-12-29T10:00:00+00:00"
+        ca = {
+            "match_id": "ca_fixture_40739", "date": "2026-12-30", "match_date": "2026-12-30",
+            "opponent": "Perth Scorchers", "format": "T20", "gender": "male",
+            "venue": "ENGIE Stadium",
+            "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40739",
+            "source_url": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40739",
+            "source_name": "Cricket Australia official scorecard", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        ca["verification"] = build_verification(
+            "cricket_australia", ca["source"], b'{"fixtureId":40739}',
+            fetched_at, ca, "Hugo Burdon",
+        )
+        cricbuzz = {
+            "match_id": "cricbuzz_scorecard:167550",
+            "date": "2026-12-30", "match_date": "2026-12-30",
+            "opponent": "Perth Scorchers", "format": "T20", "gender": "male",
+            "venue": "ENGIE Stadium",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_name": "Cricbuzz scorecard", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricbuzz["verification"] = build_verification(
+            "cricbuzz", cricbuzz["source"], b'{"matchId":167550}',
+            fetched_at, cricbuzz, "Hugo Burdon",
+        )
+        merged = merge_history_records([ca], [cricbuzz])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["match_id"], "ca_fixture_40739")
+        self.assertEqual(merged[0]["source"], ca["source"])
+        self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
+
     def test_verified_rows_are_not_crowded_out_by_newer_unverified_rows(self):
         legacy = []
         for i in range(10):
@@ -728,8 +763,8 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         )
         merged = merge_history_records([cricsheet], [cricbuzz])
         self.assertEqual(len(merged), 1)
-        self.assertEqual(merged[0]["match_id"], "1545514")
-        self.assertEqual(merged[0]["source"], cricsheet["source"])
+        self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:167550")
+        self.assertEqual(merged[0]["source"], cricbuzz["source"])
         self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
 
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
