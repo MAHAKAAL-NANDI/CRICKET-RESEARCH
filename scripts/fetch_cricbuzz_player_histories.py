@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
 
-from scripts.history_verification import build_verification, verify_record
+from scripts.history_verification import build_verification, evidence_priority, verify_record
 from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record,
     fetch_cricbuzz_scorecard_json,
@@ -541,14 +541,29 @@ def verified_t20_history_count(records, target_date, target_gender):
 
 
 def merge_t20_records(fresh, existing, target_gender=None, before_date=None):
-    """Keep the latest ten verified T20-family appearances, not mixed-format rows."""
+    """Keep the latest ten verified T20 rows, preferring stronger evidence bundles."""
     merged = {}
-    for record in list(fresh or []) + list(existing or []):
+    for record in list(existing or []) + list(fresh or []):
         if not _verified_t20_record(record, target_gender, before_date):
             continue
         key = record_key(record)
-        if key not in merged or record in (existing or []):
-            merged[key] = record
+        current = merged.get(key)
+        if current is None:
+            merged[key] = dict(record)
+            continue
+        if evidence_priority(record) > evidence_priority(current):
+            chosen, other = dict(record), current
+        else:
+            chosen, other = current, record
+        sources = list(chosen.get("sources") or [])
+        for source in (
+            other.get("source"), other.get("source_url"),
+            *(other.get("sources") or []),
+        ):
+            if source and source not in sources:
+                sources.append(source)
+        chosen["sources"] = sources
+        merged[key] = chosen
     return sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
 
 
@@ -557,7 +572,6 @@ def record_key(record):
         str(record.get("date") or ""),
         norm(record.get("opponent")),
         str(record.get("format") or "").upper(),
-        norm(record.get("venue")),
     )
 
 
