@@ -347,7 +347,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "cricbuzz", cricbuzz["source"], b'{"matchId":167550}',
             fetched_at, cricbuzz, "Hugo Burdon",
         )
-        merged = cricbuzz_module.merge_t20_records([cricbuzz], [cricsheet], "male", "2027-01-02")
+        merged = cricbuzz.merge_t20_records([cricbuzz], [cricsheet], "male", "2027-01-02")
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:167550")
         self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
