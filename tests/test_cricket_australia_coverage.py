@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.history_verification import build_verification, verify_record
+from scripts.history_verification import build_verification, verify_record, verify_record
 
 from scripts.fetch_cricket_australia_histories import (
     KNOWN_MENS_T20_COMPETITIONS,
