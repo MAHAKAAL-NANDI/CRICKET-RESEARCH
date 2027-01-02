@@ -164,6 +164,14 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         self.assertEqual(canonical_history_format("ODI"), "ODI")
         self.assertEqual(canonical_history_format("Test"), "TEST")
         self.assertEqual(canonical_history_format("T20I"), "T20I")
+        self.assertEqual(canonical_history_format("T10"), "T10")
+
+    def test_cross_format_validator_accepts_first_class_list_a_and_t10(self):
+        from scripts.validate_research_ready import player_history_format_error
+        accepted = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20"}
+        aliases = {"T20", "T20I", "IT20"}
+        for fmt in ("FC", "LIST A", "TEST", "ODI", "T10"):
+            self.assertIsNone(player_history_format_error(fmt, "male", "male", accepted, aliases))
 
     def test_t20_fixture_keeps_verified_multi_format_history_rows(self):
         from scripts.enforce_t20_histories import normalize_histories
