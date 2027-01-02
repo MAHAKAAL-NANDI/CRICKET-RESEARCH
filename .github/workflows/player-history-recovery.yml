@@ -15,6 +15,7 @@ on:
       - scripts/enforce_t20_histories.py
       - scripts/update_player_history_ledger.py
       - scripts/validate_player_history_squad.py
+      - scripts/validate_published_squad_inputs.py
       - scripts/history_verification.py
       - scripts/history_provenance.py
       - scripts/validate_published_squad_inputs.py
