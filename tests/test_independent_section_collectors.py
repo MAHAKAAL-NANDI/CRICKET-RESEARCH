@@ -18,8 +18,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
         self.assertEqual(len(statsguru), 1)
         self.assertNotIn(statsguru[0], runner.PRIMARY_COLLECTORS)
         self.assertNotIn(statsguru[0], runner.GOOGLE_GAP_FILL)
+        self.assertEqual(runner.GOOGLE_DOMAIN_RESEARCH[0][1], "google_domain_research.py")
         for _, script, _ in (runner.PRIMARY_COLLECTORS + runner.GOOGLE_GAP_FILL
-                             + runner.SHORT_CAREER_AUDITS + runner.OPTIONAL_FALLBACK_COLLECTORS):
+                             + runner.GOOGLE_DOMAIN_RESEARCH + runner.SHORT_CAREER_AUDITS
+                             + runner.OPTIONAL_FALLBACK_COLLECTORS):
             self.assertTrue((runner.ROOT / "scripts" / script).is_file(), script)
 
     def test_match_level_report_sections_run_before_long_player_history_sources(self):
@@ -50,7 +52,8 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     def test_primary_collectors_reserve_google_and_short_career_audit_budgets(self):
         google_budget = sum(cap for _, _, cap in runner.GOOGLE_GAP_FILL)
         audit_budget = sum(cap for _, _, cap in runner.SHORT_CAREER_AUDITS)
-        self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget + audit_budget)
+        domain_budget = sum(cap for _, _, cap in runner.GOOGLE_DOMAIN_RESEARCH)
+        self.assertEqual(runner.GOOGLE_RESERVE_SECONDS, google_budget + domain_budget + audit_budget)
         self.assertGreaterEqual(google_budget, 600)
         self.assertGreaterEqual(audit_budget, 180)
 
@@ -98,7 +101,8 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock, _readiness):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
-                 + len(runner.SHORT_CAREER_AUDITS) + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
+                 + len(runner.GOOGLE_DOMAIN_RESEARCH) + len(runner.SHORT_CAREER_AUDITS)
+                 + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
             type("Result", (), {"returncode": 0})() for _ in range(total - 1)
         ]
@@ -120,7 +124,10 @@ class IndependentSectionCollectorTests(unittest.TestCase):
                          [item[1] for item in runner.PRIMARY_COLLECTORS])
         self.assertEqual(called[primary_count:primary_count + google_count],
                          [item[1] for item in runner.GOOGLE_GAP_FILL])
-        audit_start = primary_count + google_count
+        domain_start = primary_count + google_count
+        self.assertEqual(called[domain_start:domain_start + len(runner.GOOGLE_DOMAIN_RESEARCH)],
+                         [item[1] for item in runner.GOOGLE_DOMAIN_RESEARCH])
+        audit_start = domain_start + len(runner.GOOGLE_DOMAIN_RESEARCH)
         self.assertEqual(called[audit_start:audit_start + audit_count],
                          [item[1] for item in runner.SHORT_CAREER_AUDITS])
         self.assertEqual(called[-optional_count:],
