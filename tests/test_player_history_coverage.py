@@ -14,9 +14,12 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
             {"id":3200,"name":"Queensland T20 Max","gameType":{"name":"T20 Domestic"},"isWomensCompetition":False},
             {"id":3201,"name":"Womens Big Bash League","gameType":{"name":"T20 Domestic"},"isWomensCompetition":True},
             {"id":3202,"name":"Queensland One Day Cup","gameType":{"name":"List A"},"isWomensCompetition":False},
+            {"id":3203,"name":"Sheffield Shield","gameType":{"name":"First Class"},"isWomensCompetition":False},
         ]}
         found=competitions(payload)
-        self.assertEqual({row["id"] for row in found},{3185,3200})
+        self.assertEqual({row["id"] for row in found},{3185,3200,3202,3203})
+        self.assertEqual({row["id"]:row["formats"] for row in found}[3202],["ODI"])
+        self.assertEqual({row["id"]:row["formats"] for row in found}[3203],["TEST"])
         self.assertIn("2407", KNOWN_MENS_T20_COMPETITIONS)
         self.assertIn("2673", KNOWN_MENS_T20_COMPETITIONS)
         self.assertIn("3185", KNOWN_MENS_T20_COMPETITIONS)
