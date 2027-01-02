@@ -1,4 +1,5 @@
 name: Player History Recovery — Published Squad
+# Dedicated run: collect and validate player histories only; never deliver Telegram.
 
 on:
   push:
