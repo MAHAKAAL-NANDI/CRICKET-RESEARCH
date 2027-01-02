@@ -19,9 +19,15 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+# Direct execution (python scripts/fetch_cricsheet_histories.py) places only
+# scripts/ on sys.path. Add the repository root before importing the shared
+# verifier so the dedicated recovery workflow can run the collector itself.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.history_verification import build_verification, verified_records
 
-ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
     # Keep the broad archive as a fallback; main() prepends a format-specific archive
