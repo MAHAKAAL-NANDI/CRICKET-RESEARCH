@@ -124,14 +124,18 @@ def build_query_plan(research: dict) -> dict[str, list[str]]:
         "same_ground_last_5": [f'"{a}" "{b}" "{venue}" T20 scorecards last five'],
         "player_histories": [],
     }
+    player_terms = []
     for team in _rows(research.get("teams"))[:2]:
         team_name = str(team.get("name") or "")
         for player in _rows(team.get("players")):
             name = str(player.get("name") or "").strip()
             if name:
-                plan["player_histories"].append(
-                    f'"{name}" "{team_name}" T20 scorecards batting bowling career'
-                )
+                player_terms.append(f'"{name}" "{team_name}"')
+    # Batch every published-squad player into bounded Google queries. No player
+    # is silently dropped by a fixed slice, even for squads larger than 11.
+    for start in range(0, len(player_terms), 4):
+        batch = " OR ".join(player_terms[start:start + 4])
+        plan["player_histories"].append(f'({batch}) T20 scorecards batting bowling career')
     return plan
 
 
