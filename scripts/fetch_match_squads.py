@@ -702,7 +702,7 @@ def load_fixture_squad_evidence_snapshot(fixture, target, expected, live_error):
         source_type = str(team_evidence.get("source_type") or "")
         if source_type == "third_party_match_centre_squad_pool":
             confirmation = str(team_evidence.get("official_club_confirmation") or "")
-            as_of = re.fullmatch(r"not_found_as_of_(\\d{4}-\\d{2}-\\d{2})", confirmation)
+            as_of = re.fullmatch(r"not_found_as_of_(\d{4}-\d{2}-\d{2})", confirmation)
             # A discovery timestamp may precede the fixture date, but must not
             # be later than it. Do not require the squad research date to equal
             # the scheduled match date.
