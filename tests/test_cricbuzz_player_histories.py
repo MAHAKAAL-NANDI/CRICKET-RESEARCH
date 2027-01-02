@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,6 +22,33 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
                 "batting": {"runs": 1}, "bowling": {"wickets": 0},
             })
         self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
+
+    def test_fixture_bound_squad_url_is_recovered_only_for_exact_fixture(self):
+        data = {"target_match": {
+            "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+            "date": "2027-01-03", "cricbuzz_match_id": "167581",
+            "cricbuzz_match_url": "",
+        }}
+        fixture = {"target_match": {
+            "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+            "date": "2027-01-03", "cricbuzz_match_id": "167581",
+            "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167581/sys-vs-ads",
+        }}
+        with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8") as handle:
+            json.dump(fixture, handle)
+            handle.flush()
+            squad_url, scorecard_url = cricbuzz.fixture_bound_cricbuzz_urls(data, handle.name)
+            self.assertEqual(squad_url, fixture["target_match"]["cricbuzz_squad_url"])
+            self.assertEqual(scorecard_url, "")
+            fixture["target_match"]["team_2"] = "Different Opponent"
+            handle.seek(0)
+            handle.truncate()
+            json.dump(fixture, handle)
+            handle.flush()
+            self.assertEqual(cricbuzz.fixture_bound_cricbuzz_urls(data, handle.name), ("", ""))
+
+    def test_riley_kingsell_exact_cricbuzz_profile_is_available_for_fixture_recovery(self):
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["rileykingsell"], ("1431003", "riley-kingsell"))
 
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
