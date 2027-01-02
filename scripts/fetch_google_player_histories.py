@@ -788,6 +788,31 @@ def resolve_google_profile(player_name, *, searcher=None, fetcher=None):
         visible = norm(" ".join(identity.identity_text))
         if wanted and wanted in visible:
             matches.append(candidate)
+
+    # A non-empty Google result set is not proof that the correct profile was
+    # found. If every returned link belongs to another player, still try the
+    # reviewed registry candidate and verify its fetched page identity.
+    if not matches:
+        registry_entry = PROFILE_IDS.get(wanted)
+        if registry_entry:
+            player_id, slug = registry_entry
+            fallback = {
+                "url": f"https://www.espncricinfo.com/cricketers/{slug}-{player_id}",
+                "slug": slug,
+                "player_id": str(player_id),
+                "label": str(player_name),
+                "registry_fallback": True,
+            }
+            try:
+                html = fetcher(fallback["url"])
+            except Exception:
+                html = ""
+            identity = ProfileIdentityParser()
+            identity.feed(str(html or ""))
+            visible = norm(" ".join(identity.identity_text))
+            if wanted and wanted in visible:
+                matches.append(fallback)
+
     ids = {item["player_id"] for item in matches}
     if len(ids) != 1:
         raise RuntimeError("No uniquely identity-verified ESPNcricinfo profile for " + str(player_name))
