@@ -13,6 +13,9 @@ FULL = "Thomas Stewart Rogers"
 
 
 class TomRogersAliasTests(unittest.TestCase):
+    def test_matt_gilkes_matches_matthew_gilkes_provider_identity(self):
+        self.assertEqual(canonical_player_name("Matt Gilkes"), canonical_player_name("Matthew Gilkes"))
+
     def test_history_lookup(self):
         self.assertEqual(histories.profile_norm(FULL), histories.profile_norm("Tom Rogers"))
 
