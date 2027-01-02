@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.update_player_history_ledger import fixture_key
+
 SPEC = importlib.util.spec_from_file_location(
     "validate_squad_preview", Path(__file__).resolve().parents[1] / "scripts" / "validate_squad_preview.py"
 )
@@ -15,7 +17,7 @@ SPEC.loader.exec_module(MODULE)
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
-        key = "Team A|Team B|2099-12-20"
+        key = "team a|team b|2099-12-20|ground, city|20:00 ist|t20"
         source = "https://scores.example/match"
 
         def form_rows(team, prefix):
@@ -106,7 +108,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         # Build the fixture-bound recovery ledger that production writes before
         # either report validator is allowed to run.
         target = data.get("target_match") or {}
-        key = "|".join(str(target.get(field) or "") for field in ("team_1", "team_2", "date"))
+        key = fixture_key(data)
         counts = {"COMPLETE": 0, "AUDITED_SHORT_CAREER": 0, "INCOMPLETE": 0,
                   "RETRY_REQUIRED": 0, "IDENTITY_UNVERIFIED": 0}
         total = 0
