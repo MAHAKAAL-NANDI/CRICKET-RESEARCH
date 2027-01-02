@@ -536,6 +536,38 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(thunder_evidence["provider"], "Official team website")
         self.assertEqual(scorcher_evidence["provider"], "Official team website")
 
+    def test_official_team_site_uses_exact_url_verified_reader_after_401(self):
+        url = "https://www.sydneythunder.com.au/news/4629908/test"
+        names = (
+            "David Warner (C) (31) Wes Agar (8) Tom Andrews (54) Cameron Bancroft (1) "
+            "James Bazley (11) Sam Billings (7) Trent Boult (18) Hugo Burdon (29) "
+            "Lockie Ferguson (69) Matt Gilkes (22) Chris Green (93) Aidan O'Connor (46) "
+            "Daniel Sams (95) Tanveer Sangha (14)"
+        )
+        reader_text = (
+            f"URL Source: {url}\\n"
+            "Title: Thunder squad confirmed for Perth Scorchers match\\n"
+            "Saturday, January 2 | Perth Scorchers | ENGIE Stadium | Sydney\\n"
+            f"Sydney Thunder squad v Perth Scorchers {names} INS: James Bazley OUTS: Will Bosisto"
+        )
+        reader_response = MagicMock()
+        reader_response.status = 200
+        reader_response.read.return_value = reader_text.encode("utf-8")
+        reader_response.__enter__.return_value = reader_response
+        denied = HTTPError(url, 401, "Unauthorized", {}, None)
+        with patch.object(loader.urllib.request, "urlopen",
+                          side_effect=[denied, reader_response]) as mocked:
+            result, evidence = loader._fetch_official_team_site_squad(
+                url,
+                {"date": "2027-01-02", "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney"},
+                "Sydney Thunder", "Perth Scorchers",
+            )
+        self.assertEqual(len(result), 14)
+        self.assertEqual(result[0], "David Warner")
+        self.assertEqual(mocked.call_count, 2)
+        self.assertEqual(evidence["source_url"], url)
+        self.assertIn("Jina Reader", evidence["transport_provider"])
+
     def test_main_uses_independent_team_sources_without_merging_rosters(self):
         fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
         fixture["squad_sources"] = {
