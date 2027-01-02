@@ -298,6 +298,13 @@ class FixtureLoaderPersistenceTests(unittest.TestCase):
             player["name"] for team in loaded["teams"] for player in team["players"]
         }
         self.assertEqual(actual_names, expected_names)
+        from scripts.fetch_cricsheet_histories import official_xi_players
+        selected_for_collection = official_xi_players(
+            loaded, False, full_published_squads=True
+        )
+        self.assertEqual(
+            {player["name"] for player in selected_for_collection}, expected_names
+        )
         self.assertTrue(all(
             not player["recent_matches"]
             for team in loaded["teams"] for player in team["players"]
