@@ -689,7 +689,7 @@ def load_fixture_squad_evidence_snapshot(fixture, target, expected, live_error):
 
     normalized = {}
     for team in expected:
-        names = [re.sub(r"\\s+", " ", str(name)).strip() for name in (squads.get(team) or [])]
+        names = [re.sub(r"\s+", " ", str(name)).strip() for name in (squads.get(team) or [])]
         team_evidence = evidence.get(team) or {}
         source_url = str(sources.get(team) or "").strip()
         if (not source_url.startswith("https://") or team_evidence.get("source_url") != source_url
