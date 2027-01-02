@@ -306,12 +306,8 @@ def main():
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
     history_gaps=any(
-        sum(1 for row in (p.get("recent_matches") or [])[:10]
-            if p.get("name") and row.get("match_id")
-            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
-            and isinstance(row.get("batting"),dict) and row.get("batting")
-            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
-        for team in data.get("teams",[])[:2] for p in team.get("players",[])
+        len(verified_records(p.get("recent_matches") or [],p.get("name"),target_gender="male")) < 10
+        for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
     )
     if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
         try:
