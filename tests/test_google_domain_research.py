@@ -75,6 +75,19 @@ class GoogleDomainResearchTests(unittest.TestCase):
             self.assertTrue(any(f'"A{i}" "A"' in query for query in queries))
             self.assertTrue(any(f'"B{i}" "B"' in query for query in queries))
 
+    def test_conflicting_page_versions_are_flagged_not_resolved(self):
+        from scripts.google_domain_research import evidence_conflicts
+        rows = [
+            {"section": "h2h_last_5", "url": "https://icc-cricket.com/match/1",
+             "content_sha256": "aaa", "domain": "icc-cricket.com"},
+            {"section": "h2h_last_5", "url": "https://icc-cricket.com/match/1",
+             "content_sha256": "bbb", "domain": "icc-cricket.com"},
+        ]
+        conflicts = evidence_conflicts(rows)
+        self.assertEqual(len(conflicts), 1)
+        self.assertEqual(conflicts[0]["resolution"], "unresolved_no_evidence_promoted")
+        self.assertEqual(len(conflicts[0]["content_versions"]), 2)
+
     def test_domain_budget_stops_sequential_loop(self):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2027-01-02"},
