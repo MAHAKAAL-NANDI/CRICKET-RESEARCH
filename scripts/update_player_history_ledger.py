@@ -162,8 +162,7 @@ def refresh_player_history_ledger(data, checked_at=None):
 
 def validate_player_history_ledger(data):
     """Require a complete, fixture-bound recovery ledger for every current squad player."""
-    match = data.get("target_match") or {}
-    expected_key = "|".join(str(match.get(key) or "") for key in ("team_1", "team_2", "date"))
+    expected_key = fixture_key(data)
     ledger = data.get("player_history_ledger") or {}
     players = [
         player
