@@ -1,6 +1,9 @@
+import json
 import sys
 import unittest
 from pathlib import Path
+
+from scripts.history_verification import build_verification, verify_record
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -9,16 +12,73 @@ from fetch_cricbuzz_player_histories import parse_rows, record_key, ProfileLinkP
 from fetch_espn_player_histories import rows_from_html, to_record
 
 
+
+
+def attach_verified_cricbuzz_row(row, player_name, index):
+    url = f"https://www.cricbuzz.com/api/mcenter/scorecard/{index}"
+    row["source"] = url
+    row["source_url"] = url
+    row["match_id"] = f"cricbuzz_scorecard:{index}"
+    row["player_name"] = player_name
+    row["fetched_at"] = "2026-12-29T10:00:00+00:00"
+    row["verification"] = build_verification(
+        "cricbuzz", url, f'{{"scorecard":{index}}}'.encode(),
+        row["fetched_at"], row, player_name,
+    )
+    valid, reason = verify_record(row, player_name)
+    if not valid:
+        raise AssertionError("test evidence fixture invalid: " + reason)
+    return row
+
+
+def scorecard_payload(player_name, player_id, series="Men's T20 Cup", *, bowls=True):
+    return json.dumps({
+        "matchHeader": {
+            "matchId": 159243, "matchFormat": "T20", "complete": True,
+            "status": "Team A won by 5 runs", "seriesName": series,
+            "matchDescription": "T20", "matchStartTimestamp": 1781265600000,
+            "team1": {"name": "Team A"}, "team2": {"name": "Team B"},
+            "venue": {"name": "County Ground", "timezone": "+00:00"},
+        },
+        "status": "Team A won by 5 runs",
+        "scoreCard": [
+            {
+                "batTeamDetails": {
+                    "batTeamName": "Team A",
+                    "batsmenData": [{
+                        "batName": player_name, "batId": int(player_id),
+                        "runs": 22, "balls": 15, "fours": 2, "sixes": 1,
+                        "strikeRate": 146.67, "outDesc": "caught",
+                    }],
+                },
+                "bowlTeamDetails": {"bowlTeamName": "Team B", "bowlersData": []},
+            },
+            {
+                "batTeamDetails": {"batTeamName": "Team B", "batsmenData": []},
+                "bowlTeamDetails": {
+                    "bowlTeamName": "Team A",
+                    "bowlersData": ([{
+                        "bowlName": player_name, "bowlerId": int(player_id),
+                        "overs": "4.0", "maidens": 0, "runs": 18, "wickets": 1,
+                        "economy": 4.5,
+                    }] if bowls else []),
+                },
+            },
+        ],
+    })
+
 class CricbuzzPlayerHistoryTests(unittest.TestCase):
     def test_history_recovery_counts_only_verified_pre_fixture_t20_family_rows(self):
         rows = []
         for i in range(10):
-            rows.append({
+            row = {
                 "date": f"2026-11-{i + 1:02d}", "opponent": f"OP{i}",
                 "format": "T20I" if i < 7 else "ODI", "gender": "female",
-                "source": "https://example.com/card", "match_id": f"match-{i}",
                 "batting": {"runs": 1}, "bowling": {"wickets": 0},
-            })
+            }
+            if i < 7:
+                attach_verified_cricbuzz_row(row, "Example Player", i + 1)
+            rows.append(row)
         self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
 
     def test_verified_profiles_include_unresolved_fixture_players(self):
@@ -28,27 +88,22 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["kaylareyneke"], ("36727", "kayla-reyneke-c"))
 
 
-    def test_seshnie_domestic_t20_scorecards_complete_latest_ten_history(self):
+    def test_static_scorecard_summaries_without_retained_bytes_do_not_count(self):
         extra = cricbuzz.KNOWN_EYESCORES_T20_RECORDS["seshnienaidu"]
         self.assertEqual(len(extra), 5)
         self.assertTrue(all(row["format"] == "T20" and row["gender"] == "female" for row in extra))
-        self.assertTrue(all(row["match_id"] and row["source"].startswith("https://") for row in extra))
-        existing_dates = [
-            "2026-12-29", "2026-09-19", "2026-09-15", "2026-09-13",
-            "2026-09-11", "2024-09-20", "2024-09-18", "2024-09-16",
-        ]
         existing = [{
             "date": date, "opponent": "Opponent", "format": "T20I", "gender": "female",
-            "source": "https://www.cricbuzz.com/profile/test", "sources": ["https://www.cricbuzz.com/profile/test"],
+            "source": "https://www.cricbuzz.com/profile/test",
+            "sources": ["https://www.cricbuzz.com/profile/test"],
             "match_id": "test:" + date, "batting": {"status": "did_not_bat"},
             "bowling": {"wickets": 0, "runs": 10, "overs": "2"},
-        } for date in existing_dates]
-        merged = merge_t20_records(extra, existing, "female", "2026-12-30")
-        self.assertEqual(len(merged), 10)
-        self.assertEqual(merged[0]["date"], "2026-12-29")
-        self.assertEqual(merged[1]["date"], "2026-11-29")
-        self.assertEqual(merged[2]["date"], "2026-11-22")
-        self.assertEqual(merged[-1]["date"], "2026-08-09")
+        } for date in [
+            "2026-12-29", "2026-09-19", "2026-09-15", "2026-09-13",
+            "2026-09-11", "2024-09-20", "2024-09-18", "2024-09-16",
+        ]]
+        self.assertEqual(merge_t20_records(extra, existing, "female", "2026-12-30"), [])
+        self.assertEqual(cricbuzz.verified_t20_history_count(extra + existing, "2026-12-30", "female"), 0)
 
     def test_batting_parser_keeps_pre_fixture_cross_format_records(self):
         html = """
@@ -68,6 +123,22 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual({r["format"] for r in rows}, {"T20I", "TEST", "ODI"})
         self.assertEqual(rows[0]["batting"]["balls"], 19)
         self.assertEqual(rows[0]["competition"], "India tour of New Zealand 2026")
+
+    def test_batting_history_parser_retains_individual_scorecard_link(self):
+        html = """
+        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
+        <tr>
+          <td><a href="/live-cricket-scorecard/167550/syt-vs-prs-17th-match">22(15)</a></td>
+          <td>Perth Scorchers</td><td>T20</td><td>Sydney</td><td>30 Dec 26</td>
+          <td>146.6</td><td>2</td><td>1</td>
+        </tr></table>
+        """
+        rows = parse_rows(html, "batting", "2027-01-02")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(
+            rows[0]["scorecard_url"],
+            "https://www.cricbuzz.com/live-cricket-scorecard/167550/syt-vs-prs-17th-match",
+        )
 
     def test_dnb_and_bowling_figures_are_preserved(self):
         batting = """
@@ -174,20 +245,24 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertIn("needs.detect-changed-slots.outputs.slot1 == 'true'", workflow)
         self.assertIn("needs.detect-changed-slots.outputs.slot2 == 'true'", workflow)
 
-    def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
-        batting = """
+    def test_profile_history_falls_back_to_www_and_fetches_verified_scorecard(self):
+        scorecard_url = "/live-cricket-scorecard/159243/calvin-harrison"
+        batting = f"""
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
-        <tr><td>22(15)</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
+        <tr><td><a href="{scorecard_url}">22(15)</a></td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
         """
-        bowling = """
+        bowling = f"""
         <table><tr><th>Wickets</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>Economy</th><th>Overs</th><th>Maidens</th></tr>
-        <tr><td>1-18</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>4.5</td><td>4</td><td>0</td></tr></table>
+        <tr><td><a href="{scorecard_url}">1-18</a></td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>4.5</td><td>4</td><td>0</td></tr></table>
         """
+        api_payload = scorecard_payload("Calvin Harrison", 18415)
         calls = []
         def fetcher(url):
             calls.append(url)
             if url.startswith("https://m.cricbuzz.com/"):
                 raise RuntimeError("HTTP 403")
+            if "/api/mcenter/scorecard/159243" in url:
+                return api_payload
             return batting if url.endswith("/batting") else bowling
         records = cricbuzz.make_profile_records(
             "18415", "calvin-harrison", "Calvin Harrison", "2026-12-30", [],
@@ -197,8 +272,9 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(records[0]["format"], "T20")
         self.assertEqual(records[0]["batting"]["runs"], 22)
         self.assertEqual(records[0]["bowling"]["wickets"], 1)
+        self.assertTrue(cricbuzz.verify_record(records[0], "Calvin Harrison")[0])
         self.assertTrue(all(url.startswith("https://www.cricbuzz.com/") for url in records[0]["sources"]))
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 5)
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
@@ -244,13 +320,46 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         row["date"] = "27-Dec-2026"
         self.assertIsNone(to_record(row, "2026-12-26", "Bryce Jackson", "1337529"))
 
+    def test_cricbuzz_verified_scorecard_replaces_cricsheet_duplicate_bundle(self):
+        fetched_at = "2026-12-29T10:00:00+00:00"
+        cricsheet = {
+            "date": "2026-12-30", "opponent": "Perth Scorchers", "format": "T20",
+            "gender": "male", "venue": "ENGIE Stadium", "match_id": "1545514",
+            "source": "https://cricsheet.org/downloads/all_json.zip",
+            "source_url": "https://cricsheet.org/downloads/all_json.zip",
+            "source_name": "Cricsheet T20 archive", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricsheet["verification"] = build_verification(
+            "cricsheet", cricsheet["source"], b'{"match_id":"1545514"}',
+            fetched_at, cricsheet, "Hugo Burdon",
+        )
+        cricbuzz_row = {
+            "date": "2026-12-30", "opponent": "Perth Scorchers", "format": "T20",
+            "gender": "male", "venue": "ENGIE Stadium",
+            "match_id": "cricbuzz_scorecard:167550",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_name": "Cricbuzz scorecard", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricbuzz_row["verification"] = build_verification(
+            "cricbuzz", cricbuzz_row["source"], b'{"matchId":167550}',
+            fetched_at, cricbuzz_row, "Hugo Burdon",
+        )
+        merged = merge_t20_records([cricbuzz_row], [cricsheet], "male", "2027-01-02")
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:167550")
+        self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
+
     def test_history_merge_selects_ten_t20_family_rows_before_cross_format_cap(self):
         rows = []
         for i in range(1, 13):
-            rows.append({"date": f"2026-{i:02d}-01", "opponent": f"OP{i}", "format": "T20",
-                         "venue": "Ground", "source": "https://example.com/card",
-                         "match_id": f"t20-{i}", "batting": {"runs": 1},
-                         "bowling": {"wickets": 0}})
+            row = {"date": f"2026-{i:02d}-01", "opponent": f"OP{i}", "format": "T20",
+                   "gender": "male", "venue": "Ground", "batting": {"runs": 1},
+                   "bowling": {"wickets": 0}}
+            attach_verified_cricbuzz_row(row, "Test Player", i)
+            rows.append(row)
         rows.extend([
             {"date": "2026-12-20", "opponent": "ODI", "format": "ODI", "venue": "Ground",
              "source": "https://example.com/odi", "match_id": "odi-1",
@@ -290,21 +399,44 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         finally:
             cricbuzz.fetch = original
 
-    def test_profile_records_preserve_womens_target_gender(self):
+    def test_career_profile_parser_reads_t20_matches_total(self):
         html = """
-        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
-        <tr><td>20(15)</td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
+        <html><h1>Calvin Harrison</h1>
+        <table>
+          <tr><th>Test</th><th>ODI</th><th>T20</th><th>IPL</th></tr>
+          <tr><td>Matches</td><td>0</td><td>63</td><td>0</td></tr>
+        </table></html>
         """
-        original = cricbuzz.fetch
-        try:
-            cricbuzz.fetch = lambda _url: html
-            records = cricbuzz.make_profile_records("123", "sample-player", "Sample Player",
-                "2026-12-28", [], "female")
-        finally:
-            cricbuzz.fetch = original
+        total, url, raw = cricbuzz.fetch_profile_career_total(
+            "18415", "calvin-harrison", "Calvin Harrison",
+            fetcher=lambda _url: html,
+        )
+        self.assertEqual(total, 63)
+        self.assertEqual(url, "https://www.cricbuzz.com/profiles/18415/calvin-harrison")
+        self.assertIn(b"Calvin Harrison", raw)
+
+    def test_profile_records_preserve_womens_target_gender(self):
+        scorecard_url = "/live-cricket-scorecard/159243/sample-player"
+        batting = f"""
+        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
+        <tr><td><a href="{scorecard_url}">20(15)</a></td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
+        """
+        bowling = """
+        <table><tr><th>Wickets</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>Economy</th><th>Overs</th><th>Maidens</th></tr></table>
+        """
+        api_payload = scorecard_payload("Sample Player", 123, "Women's T20 Cup", bowls=False)
+        def fetcher(url):
+            if "/api/mcenter/scorecard/159243" in url:
+                return api_payload
+            return batting if url.endswith("/batting") else bowling
+        records = cricbuzz.make_profile_records(
+            "123", "sample-player", "Sample Player", "2026-12-28", [],
+            "female", fetcher=fetcher,
+        )
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["gender"], "female")
-        self.assertEqual(records[0]["format"], "T20I")
+        self.assertEqual(records[0]["format"], "T20")
+        self.assertTrue(cricbuzz.verify_record(records[0], "Sample Player")[0])
 
 if __name__ == "__main__":
     unittest.main()

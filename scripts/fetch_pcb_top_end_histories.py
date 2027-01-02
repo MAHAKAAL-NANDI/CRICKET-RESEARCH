@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Supplement men's T20 player histories from official PCB Top End scorecards."""
+import hashlib
 import json
 import re
+import sys
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
+
+from scripts.history_verification import build_verification, evidence_priority, verify_record
 BASE = "https://www.pcb.com.pk"
 # PCB tournament archives. The 2024 tour archive contains 30 Top End T20
 # fixtures among a mixed-format tour; the 2025 archive contains seven
@@ -90,6 +96,9 @@ class ScorecardTables(HTMLParser):
 
 
 def parse_scorecard(html, url, wanted, target_date):
+    lower_html = str(html or "").casefold()
+    if re.search(r"\b(no result|abandoned|match abandoned|dls|duckworth[- ]lewis)\b", lower_html):
+        return {}
     parser = ScorecardTables()
     parser.feed(html)
     innings = []
@@ -174,29 +183,50 @@ def parse_scorecard(html, url, wanted, target_date):
     team_names = [entry["team"] for entry in innings]
     if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
         return {}
+    # Infer each player's side from either batting or bowling tables so a
+    # bowler who did not bat is still retained as a verified appearance.
+    player_teams = {}
+    for innings_row in innings:
+        batting_team = innings_row["team"]
+        bowling_team = next(team for team in team_names if norm(team) != norm(batting_team))
+        for key in innings_row["batting"]:
+            if key in wanted:
+                player_teams.setdefault(key, set()).add(batting_team)
+        for key in innings_row["bowling"]:
+            if key in wanted:
+                player_teams.setdefault(key, set()).add(bowling_team)
     found = {}
-    for batting_innings in innings:
-        batting_team = batting_innings["team"]
-        opponent = next(team for team in team_names if norm(team) != norm(batting_team))
-        for key, player in batting_innings["batting"].items():
-            if key not in wanted:
-                continue
-            other_innings = next(entry for entry in innings if norm(entry["team"]) == norm(opponent))
-            bowling_stats = other_innings["bowling"].get(key, {}).get("stats", {"status": "did_not_bowl"})
-            found[key] = {
-                "date": match_date,
-                "opponent": opponent,
-                "competition": "Top End T20 Series",
-                "venue": venue,
-                "format": "T20",
-                "gender": "male",
-                "source": url,
-                "sources": [url],
-                "source_name": "Pakistan Cricket Board official scorecard",
-                "match_id": "pcb_top_end_" + re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url).group(1),
-                "batting": player["stats"],
-                "bowling": bowling_stats,
-            }
+    for key, teams in player_teams.items():
+        if len(teams) != 1:
+            continue
+        player_team = next(iter(teams))
+        opponent = next(team for team in team_names if norm(team) != norm(player_team))
+        batting_stats = {"status": "did_not_bat"}
+        bowling_stats = {"status": "did_not_bowl"}
+        for innings_row in innings:
+            if norm(innings_row["team"]) == norm(player_team) and key in innings_row["batting"]:
+                batting_stats = dict(innings_row["batting"][key]["stats"])
+            if norm(innings_row["team"]) == norm(opponent) and key in innings_row["bowling"]:
+                bowling_stats = dict(innings_row["bowling"][key]["stats"])
+        match = re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url)
+        if not match:
+            continue
+        found[key] = {
+            "date": match_date,
+            "match_date": match_date,
+            "opponent": opponent,
+            "competition": "Top End T20 Series",
+            "venue": venue,
+            "format": "T20",
+            "gender": "male",
+            "source": url,
+            "source_url": url,
+            "sources": [url],
+            "source_name": "Pakistan Cricket Board official scorecard",
+            "match_id": "pcb_top_end_" + match.group(1),
+            "batting": batting_stats,
+            "bowling": bowling_stats,
+        }
     return found
 
 
@@ -235,41 +265,51 @@ def candidate_urls():
 
 
 def merge_player(player, incoming):
+    """Merge PCB rows without separating a match ID from its own evidence."""
     rows = list(player.get("recent_matches") or [])
+    by_key = {
+        (str(row.get("date") or ""), norm(row.get("opponent")), str(row.get("format") or "").upper()): row
+        for row in rows
+    }
+    player_name = str(player.get("name") or "")
     for fresh in incoming:
-        day = str(fresh.get("date") or "")
-        opponent = norm(fresh.get("opponent"))
-        old = next((row for row in rows
-                    if str(row.get("date") or "") == day
-                    and norm(row.get("opponent")) == opponent), None)
+        key = (str(fresh.get("date") or ""), norm(fresh.get("opponent")), str(fresh.get("format") or "").upper())
+        old = by_key.get(key)
         if old is None:
-            rows.append(fresh)
+            by_key[key] = fresh
             continue
+        old_player = old.get("player_name") or (old.get("verification") or {}).get("player_name") or player_name
+        fresh_player = fresh.get("player_name") or (fresh.get("verification") or {}).get("player_name") or player_name
+        old_valid = bool(old.get("verification")) and verify_record(old, old_player)[0]
+        fresh_valid = bool(fresh.get("verification")) and verify_record(fresh, fresh_player)[0]
+        if fresh_valid and (not old_valid or evidence_priority(fresh) > evidence_priority(old)):
+            for field in (
+                "match_id", "player_name", "source", "source_url", "source_name",
+                "source_match_id", "content_sha256", "fetched_at", "match_date",
+                "verification",
+            ):
+                if fresh.get(field) not in (None, ""):
+                    old[field] = fresh[field]
         sources = old.setdefault("sources", [])
-        for source in (old.get("source"), fresh.get("source")):
+        for source in (old.get("source"), old.get("source_url"), fresh.get("source"), fresh.get("source_url")):
             if source and source not in sources:
                 sources.append(source)
-        for field in ("competition", "venue", "format", "gender", "source_name", "match_id"):
+        for field in ("competition", "venue", "format", "gender", "result"):
             if not old.get(field) and fresh.get(field):
                 old[field] = fresh[field]
         for field in ("batting", "bowling"):
-            current = old.get(field) or {}
+            current = dict(old.get(field) or {})
             new = fresh.get(field) or {}
             if current.get("status") and new and not new.get("status"):
-                old[field] = dict(new)
+                current = dict(new)
             else:
-                current = dict(current)
-                for key, value in new.items():
-                    if value not in (None, "") and current.get(key) in (None, ""):
-                        current[key] = value
-                old[field] = current
-    unique = {}
-    for row in rows:
-        key = (str(row.get("date") or ""), norm(row.get("opponent")))
-        unique.setdefault(key, row)
+                for stat, value in new.items():
+                    if value not in (None, "") and current.get(stat) in (None, ""):
+                        current[stat] = value
+            old[field] = current
     player["recent_matches"] = sorted(
-        unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True
-    )[:10]
+        by_key.values(), key=lambda row: str(row.get("date") or ""), reverse=True
+    )
 
 
 def main():
@@ -308,8 +348,22 @@ def main():
                     continue
                 checked_urls += 1
                 successful_scorecards.add(match_id)
+                raw_bytes = html.encode("utf-8") if isinstance(html, str) else bytes(html)
+                fetched_at = datetime.now(timezone.utc).isoformat()
                 for key, record in parse_scorecard(html, url, wanted, target_date).items():
-                    found[key].append(record)
+                    player_name = str(players[key].get("name") or key)
+                    record["player_name"] = player_name
+                    record["match_date"] = record["date"]
+                    record["fetched_at"] = fetched_at
+                    record["content_sha256"] = hashlib.sha256(raw_bytes).hexdigest()
+                    record["verification"] = build_verification(
+                        "pcb", url, raw_bytes, fetched_at, record, player_name,
+                    )
+                    valid, reason = verify_record(record, player_name)
+                    if valid:
+                        found[key].append(record)
+                    else:
+                        failures.append(f"match {match_id}: {player_name} evidence rejected: {reason}")
                 break
             except Exception as exc:
                 route_errors.append(url + ": " + str(exc)[:120])
@@ -320,8 +374,14 @@ def main():
         merge_player(player, sorted(found[key], key=lambda row: row["date"], reverse=True))
         counts[player["name"]] = sum(
             1 for row in player.get("recent_matches", [])
-            if "pcb.com.pk" in str(row.get("source") or "")
-            or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
+            if verify_record(
+                row,
+                row.get("player_name") or (row.get("verification") or {}).get("player_name") or player["name"],
+            )[0]
+            and (
+                "pcb.com.pk" in str(row.get("source") or "")
+                or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
+            )
         )
         # A provider is a checked source only when at least one official
         # Top End scorecard was actually retrieved. HTTP 403/404 attempts

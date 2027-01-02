@@ -144,6 +144,8 @@ def _extract_innings(raw_innings):
                 "name": player.get("name") or player.get("longName") or "Unknown",
                 "runs": _int(row.get("runs"), "batter runs"),
                 "balls": _int(row.get("balls") or 0, "batter balls"),
+                "fours": _int(row.get("fours") or 0, "batter fours"),
+                "sixes": _int(row.get("sixes") or 0, "batter sixes"),
                 "dismissal": (row.get("dismissalText") or {}).get("long") or "",
                 "status": str(row.get("battedType") or ""),
             })
@@ -160,6 +162,8 @@ def _extract_innings(raw_innings):
                 "name": player.get("name") or player.get("longName") or "Unknown",
                 "overs": _overs_from_balls(total_balls),
                 "runs_conceded": _int(row.get("conceded"), "bowler runs conceded"),
+                "wickets": _int(row.get("wickets") or 0, "bowler wickets"),
+                "maidens": _int(row.get("maidens") or 0, "bowler maidens"),
             })
 
         extras = {

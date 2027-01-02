@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -16,7 +17,15 @@ except ImportError:  # Support direct execution from the scripts directory.
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
+
+from scripts.history_verification import build_verification, evidence_priority, verify_record
+from scripts.fetch_google_player_histories import (
+    cricbuzz_scorecard_record,
+    fetch_cricbuzz_scorecard_json,
+)
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
@@ -109,6 +118,9 @@ KNOWN_PROFILE_LINKS = {
     # Exact player-profile identities verified from Cricbuzz search results for
     # the current Perth Scorchers / Sydney Thunder published squads.
     "calvinharrison": ("18415", "calvin-harrison"),
+    # Google-discovered exact Cricbuzz profiles verified against names and current squad identity.
+    "aneurindonald": ("10026", "aneurin-donald-wk"),
+    "trentboult": ("8117", "trent-boult"),
     "joelcurtis": ("52502", "joel-curtis"),
     "albertesterhuysen": ("1462973", "albert-esterhuysen"),
     "willmalajczuk": ("1462907", "will-malajczuk"),
@@ -211,12 +223,19 @@ class MatchTableParser(HTMLParser):
         self.row = None
         self.cell = None
         self.rows = []
+        self.row_links = []
+        self.current_row_links = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "table":
             self.in_table = True
         elif self.in_table and tag == "tr":
             self.row = []
+            self.current_row_links = []
+        elif self.in_table and tag == "a" and self.row is not None:
+            href = dict(attrs).get("href") or ""
+            if href and self.current_row_links is not None:
+                self.current_row_links.append(href)
         elif self.in_table and tag in {"td", "th"} and self.row is not None:
             self.cell = []
 
@@ -231,7 +250,9 @@ class MatchTableParser(HTMLParser):
         elif tag == "tr" and self.row is not None:
             if self.row:
                 self.rows.append(self.row)
+                self.row_links.append(list(self.current_row_links or []))
             self.row = None
+            self.current_row_links = None
         elif tag == "table":
             self.in_table = False
 
@@ -290,7 +311,7 @@ def parse_rows(html, kind, before_date):
     parser.feed(html)
     records = []
     competition = ""
-    for row in parser.rows:
+    for row_index, row in enumerate(parser.rows):
         if len(row) == 1:
             competition = row[0]
             continue
@@ -312,6 +333,14 @@ def parse_rows(html, kind, before_date):
             "venue": row[3].strip(),
             "format": fmt,
         }
+        row_links = parser.row_links[row_index] if row_index < len(parser.row_links) else []
+        for href in row_links:
+            full_url = urllib.parse.urljoin("https://www.cricbuzz.com", href)
+            parsed_url = urllib.parse.urlsplit(full_url)
+            if (parsed_url.hostname in {"www.cricbuzz.com", "m.cricbuzz.com"}
+                    and re.search(r"/(?:live-cricket-scorecard|scorecard)/(\d+)", parsed_url.path)):
+                base["scorecard_url"] = full_url
+                break
         if kind == "batting":
             score = row[0].strip()
             if "DNB" in score.upper():
@@ -388,39 +417,101 @@ def fetch_profile_history_page(player_id, slug, kind, before_date, fetcher=None)
     raise RuntimeError("Cricbuzz " + kind + " history unavailable on mobile and www hosts: " + " | ".join(failures))
 
 
-def make_profile_records(player_id, slug, player_name, before_date, match_rows, target_gender="male", fetcher=None):
-    batting_url, batting_html, batting_rows = fetch_profile_history_page(
+def fetch_profile_career_total(player_id, slug, player_name, fetcher=None):
+    """Read Cricbuzz's profile career table and return its all-T20 match total."""
+    url = f"https://www.cricbuzz.com/profiles/{player_id}/{slug}"
+    body = (fetcher or fetch)(url)
+    raw = body if isinstance(body, bytes) else str(body).encode("utf-8")
+    html = raw.decode("utf-8", errors="replace")
+    if norm(player_name) not in norm(html):
+        raise RuntimeError("Cricbuzz profile page did not identify the exact player")
+    parser = MatchTableParser()
+    parser.feed(html)
+    rows = parser.rows
+    for index, row in enumerate(rows):
+        headers = [norm(cell) for cell in row]
+        if "t20" not in headers or not any(header in headers for header in ("test", "odi", "ipl")):
+            continue
+        t20_index = headers.index("t20")
+        for data_row in rows[index + 1:]:
+            data_headers = [norm(cell) for cell in data_row]
+            if "t20" in data_headers and any(header in data_headers for header in ("test", "odi", "ipl")):
+                break
+            if data_row and norm(data_row[0]) == "matches" and t20_index < len(data_row):
+                value = re.sub(r"[^0-9]", "", str(data_row[t20_index] or ""))
+                if value:
+                    return int(value), url, raw
+    raise RuntimeError("Cricbuzz profile page did not expose a T20 career Matches total")
+
+
+def make_profile_records(player_id, slug, player_name, before_date, match_rows,
+                         target_gender="male", fetcher=None):
+    """Fetch each linked scorecard and retain only byte-verified T20 records."""
+    batting_url, _, batting_rows = fetch_profile_history_page(
         player_id, slug, "batting", before_date, fetcher=fetcher
     )
-    bowling_url, bowling_html, bowling_rows = fetch_profile_history_page(
+    bowling_url, _, bowling_rows = fetch_profile_history_page(
         player_id, slug, "bowling", before_date, fetcher=fetcher
     )
     combined = {}
-    for row in batting_rows:
+    for row in list(batting_rows) + list(bowling_rows):
         key = (row["date"], row["opponent"], row["format"], row["venue"])
-        combined[key] = dict(row)
-    for row in bowling_rows:
-        key = (row["date"], row["opponent"], row["format"], row["venue"])
-        combined.setdefault(key, {
-            "date": row["date"], "opponent": row["opponent"],
-            "competition": row["competition"], "venue": row["venue"], "format": row["format"],
-        })
-        combined[key]["bowling"] = row["bowling"]
-    if not batting_rows and not bowling_rows:
+        current = combined.setdefault(key, dict(row))
+        if row.get("scorecard_url") and not current.get("scorecard_url"):
+            current["scorecard_url"] = row["scorecard_url"]
+        if row.get("batting"):
+            current["batting"] = row["batting"]
+        if row.get("bowling"):
+            current["bowling"] = row["bowling"]
+    if not combined:
         raise RuntimeError("Cricbuzz all-matches profile endpoints returned no usable scorecard rows.")
-    records = []
-    for key, row in combined.items():
-        row.setdefault("batting", {"status": "did_not_bat"})
-        row.setdefault("bowling", {"status": "did_not_bowl"})
-        row.update({
-            "gender": target_gender,
-            "source": batting_url,
-            "match_id": "cricbuzz-profile:" + str(player_id) + ":" + ":".join(key[:3]),
-            "sources": [batting_url, bowling_url],
-        })
-        records.append(row)
-    return records
 
+    records = []
+    failures = []
+    for row in combined.values():
+        scorecard_url = str(row.get("scorecard_url") or "").strip()
+        parsed_url = urllib.parse.urlsplit(scorecard_url)
+        match = re.search(r"/(?:live-cricket-scorecard|scorecard)/(\d+)", parsed_url.path)
+        if (parsed_url.scheme != "https"
+                or parsed_url.hostname not in {"www.cricbuzz.com", "m.cricbuzz.com"}
+                or not match):
+            failures.append("profile history row has no exact Cricbuzz scorecard URL")
+            continue
+        match_id = match.group(1)
+        try:
+            raw_payload, payload = fetch_cricbuzz_scorecard_json(
+                match_id, fetcher=fetcher,
+            )
+            record = cricbuzz_scorecard_record(
+                payload, player_name, before_date, target_gender,
+                match_id, player_id,
+            )
+            if not record:
+                failures.append(f"scorecard {match_id} did not verify player/fixture/T20 result")
+                continue
+            raw_bytes = raw_payload.encode("utf-8") if isinstance(raw_payload, str) else bytes(raw_payload)
+            fetched_at = datetime.now(timezone.utc).isoformat()
+            record["player_name"] = player_name
+            record["fetched_at"] = fetched_at
+            record["match_date"] = record["date"]
+            record["scorecard_url"] = scorecard_url
+            record["verification"] = build_verification(
+                "cricbuzz", record["source"], raw_bytes, fetched_at,
+                record, player_name,
+            )
+            valid, reason = verify_record(record, player_name)
+            if not valid:
+                failures.append(f"scorecard {match_id} failed retained-byte verification: {reason}")
+                continue
+            records.append(record)
+        except Exception as exc:
+            failures.append(f"scorecard {match_id}: {type(exc).__name__}: {exc}")
+
+    if not records and failures:
+        raise RuntimeError("Cricbuzz profile scorecards produced no verified T20 records: " + " | ".join(failures[:3]))
+    if failures:
+        print(f"Cricbuzz profile scorecard skips for {player_name}: " + " | ".join(failures[:5]))
+    return records
 
 def _verified_t20_record(record, target_gender=None, before_date=None):
     if not isinstance(record, dict) or str(record.get("format") or "").upper() not in T20_FORMATS:
@@ -432,13 +523,10 @@ def _verified_t20_record(record, target_gender=None, before_date=None):
         gender = str(record.get("gender") or "").casefold()
         if gender not in ({"female", "f", "women", "w"} if target_gender == "female" else {"male", "m", "men"}):
             return False
-    sources = list(record.get("sources") or []) + [record.get("source")]
-    if not str(record.get("match_id") or "").strip() or not any(
-        isinstance(source, str) and source.startswith("https://") for source in sources
-    ):
-        return False
-    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
-            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
+    return verify_record(
+        record,
+        record.get("player_name") or (record.get("verification") or {}).get("player_name"),
+    )[0]
 
 
 def verified_t20_history_count(records, target_date, target_gender):
@@ -453,14 +541,29 @@ def verified_t20_history_count(records, target_date, target_gender):
 
 
 def merge_t20_records(fresh, existing, target_gender=None, before_date=None):
-    """Keep the latest ten verified T20-family appearances, not mixed-format rows."""
+    """Keep the latest ten verified T20 rows, preferring stronger evidence bundles."""
     merged = {}
-    for record in list(fresh or []) + list(existing or []):
+    for record in list(existing or []) + list(fresh or []):
         if not _verified_t20_record(record, target_gender, before_date):
             continue
         key = record_key(record)
-        if key not in merged or record in (existing or []):
-            merged[key] = record
+        current = merged.get(key)
+        if current is None:
+            merged[key] = dict(record)
+            continue
+        if evidence_priority(record) > evidence_priority(current):
+            chosen, other = dict(record), current
+        else:
+            chosen, other = current, record
+        sources = list(chosen.get("sources") or [])
+        for source in (
+            other.get("source"), other.get("source_url"),
+            *(other.get("sources") or []),
+        ):
+            if source and source not in sources:
+                sources.append(source)
+        chosen["sources"] = sources
+        merged[key] = chosen
     return sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
 
 
@@ -469,7 +572,6 @@ def record_key(record):
         str(record.get("date") or ""),
         norm(record.get("opponent")),
         str(record.get("format") or "").upper(),
-        norm(record.get("venue")),
     )
 
 

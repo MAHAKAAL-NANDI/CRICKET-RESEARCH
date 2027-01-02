@@ -6,6 +6,7 @@ SOURCE_NAMES_BY_HOST = {
     "cricsheet.org": "Cricsheet T20 archive",
     "apiv2.cricket.com.au": "Cricket Australia official scorecard",
     "cricket.com.au": "Cricket Australia official scorecard",
+    "cricclubs.com": "Northern Territory Cricket official scorecard",
     "cricbuzz.com": "Cricbuzz scorecard",
     "espncricinfo.com": "ESPNcricinfo scorecard",
     "cricketarchive.com": "CricketArchive scorecard",

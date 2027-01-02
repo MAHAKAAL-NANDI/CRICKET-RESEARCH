@@ -7,9 +7,11 @@ from pathlib import Path
 try:
     from scripts.validate_research_ready import validate_player_history_coverage
     from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+    from scripts.history_verification import verify_record
 except ImportError:
     from validate_research_ready import validate_player_history_coverage
     from history_provenance import canonicalize_history_record, is_complete_history_provenance
+    from history_verification import verify_record
 
 P = Path("data/research.json")
 
@@ -120,26 +122,30 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             if not is_t20:
                 continue
             rows = []
+            unverified = list(player.get("unverified_history_candidates") or [])
             player_checked_at = str(player.get("history_checked_at") or checked or "").strip()
             for source_row in player.get("recent_matches") or []:
                 record_format = canonical_t20_format(source_row.get("format"))
                 record_gender = canonical_gender(source_row.get("gender"))
                 if not record_format or record_gender != gender:
+                    unverified.append(source_row)
                     continue
                 row = canonicalize_history_record(source_row, player_checked_at)
-                if not is_complete_history_provenance(row):
-                    continue
-                if not isinstance(row.get("batting"), dict) or not row.get("batting"):
-                    continue
-                if not isinstance(row.get("bowling"), dict) or not row.get("bowling"):
-                    continue
-                if not str(row.get("opponent") or "").strip():
+                if (not is_complete_history_provenance(row)
+                        or not isinstance(row.get("batting"), dict) or not row.get("batting")
+                        or not isinstance(row.get("bowling"), dict) or not row.get("bowling")
+                        or not str(row.get("opponent") or "").strip()
+                        or not verify_record(row, player.get("name"))[0]):
+                    unverified.append(source_row)
                     continue
                 row["format"] = record_format
                 row["gender"] = record_gender
                 rows.append(row)
-                if len(rows) == 10:
-                    break
+            # Keep every rejected candidate for later recovery/debugging, but
+            # never expose or count it as a verified player-history appearance.
+            player["unverified_history_candidates"] = unverified
+            rows.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+            rows = rows[:10]
             player["recent_matches"] = rows
             player["history_target_records"] = 10
             player["history_required_records"] = 10

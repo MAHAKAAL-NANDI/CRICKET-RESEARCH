@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.history_verification import build_verification
 from scripts.update_player_history_ledger import (
     _is_identity_discovery_failure,
     refresh_player_history_ledger,
@@ -11,20 +12,25 @@ from scripts.update_player_history_ledger import (
 )
 
 
-def make_records(count):
-    return [
-        {
+def make_records(count, player_name="Player A"):
+    rows = []
+    for index in range(1, count + 1):
+        source = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={index}"
+        row = {
             "date": f"2026-12-{index:02d}", "match_date": f"2026-12-{index:02d}",
             "opponent": f"Opponent {index}", "format": "T20", "gender": "male",
-            "match_id": f"match-{index}",
-            "source": f"https://scorecards.example/match-{index}",
-            "source_url": f"https://scorecards.example/match-{index}",
-            "source_name": "Example scorecard source",
-            "fetched_at": "2026-12-29T00:00:00Z",
+            "match_id": f"ca_fixture_{index}",
+            "source": source, "source_url": source,
+            "source_name": "Cricket Australia official scorecard",
+            "fetched_at": "2026-12-29T00:00:00Z", "player_name": player_name,
             "batting": {"runs": index}, "bowling": {"status": "did_not_bowl"},
         }
-        for index in range(1, count + 1)
-    ]
+        row["verification"] = build_verification(
+            "cricket_australia", source, f'{{"fixtureId":{index},"player":"{player_name}"}}'.encode(),
+            "2026-12-29T00:00:00+00:00", row, player_name,
+        )
+        rows.append(row)
+    return rows
 
 
 class PlayerHistoryLedgerTests(unittest.TestCase):
@@ -176,11 +182,11 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         data = {
             "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
             "teams": [
-                {"name": "A", "players": [{"name": "Player A", "recent_matches": make_records(10),
+                {"name": "A", "players": [{"name": "Player A", "recent_matches": make_records(10, "Player A"),
                     "history_status": "complete_last_10", "history_recovery": {
                         "target_match_key": "A|B|2026-12-30", "status": "COMPLETE",
                         "verified_records": 10, "required_records": 10}}]},
-                {"name": "B", "players": [{"name": "Player B", "recent_matches": make_records(4),
+                {"name": "B", "players": [{"name": "Player B", "recent_matches": make_records(4, "Player B"),
                     "history_status": "partial_verified_history", "history_recovery": {
                         "target_match_key": "A|B|2026-12-30", "status": "RETRY_REQUIRED",
                         "verified_records": 4, "required_records": 10}}]},

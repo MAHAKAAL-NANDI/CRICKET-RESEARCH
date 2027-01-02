@@ -7,6 +7,10 @@ except ImportError:
     from player_name_aliases import canonical_player_name
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone,timedelta
+try:
+    from scripts.history_verification import build_verification, verify_record, verified_records
+except ImportError:
+    from history_verification import build_verification, verify_record, verified_records
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,12 +32,19 @@ def name(v):
     if isinstance(v,dict): return str(v.get("displayName") or v.get("name") or v.get("fullName") or "")
     return str(v or "")
 
-def get(path,params=None):
+def get_raw(path,params=None):
     q=dict(params or {}); q.update({"jsconfig":"eccn:true","format":"json"})
     url=BASE+path+"?"+urllib.parse.urlencode(q)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; NandiCricketResearch/1.0)","Accept":"application/json"})
-    with urllib.request.urlopen(req,timeout=40) as r: data=json.loads(r.read().decode("utf-8"))
+    with urllib.request.urlopen(req,timeout=40) as r:
+        raw=r.read()
+        final_url=r.geturl()
+    data=json.loads(raw.decode("utf-8"))
     if not isinstance(data,dict) or data.get("responseError"): raise RuntimeError("Cricket Australia API error: "+str(data.get("responseError") if isinstance(data,dict) else data)[:250])
+    return data,final_url,raw
+
+def get(path,params=None):
+    data,url,_=get_raw(path,params)
     return data,url
 
 def is_supported_mens_t20_competition(label):
@@ -119,7 +130,7 @@ def bowling(row, player_names):
     if not player or (wk is None and runs is None): return None,None
     return player,{"overs":str(first(row,["oversBowled","overs","over"]) or ""),"maidens":integer(first(row,["maidensBowled","maidens","medians"])) or 0,"runs":runs or 0,"wickets":wk or 0,"economy":first(row,["economy","economyRate","econ"])}
 
-def parse(f,card,wanted,target_date):
+def parse(f,card,wanted,target_date,raw_bytes=None,source_url=None,fetched_at=None):
     detail=card.get("fixture") or {}; innings=detail.get("innings") or []
     date=date_of(f); mid=str(f.get("id") or detail.get("id") or "")
     if not date or date>=target_date or not mid or not innings: return {}
@@ -157,7 +168,14 @@ def parse(f,card,wanted,target_date):
         if not opponent: continue
         if not e["batting"]: e["batting"]={"status":"did_not_bat"}
         if not e["bowling"]: e["bowling"]={"status":"did_not_bowl"}
-        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
+        row_source=str(source_url or (BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid)))
+        row_match_id="ca_fixture_"+mid
+        row={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":row_source,"match_id":row_match_id,"source_name":"Cricket Australia official scorecard","player_name":wanted[k],"batting":e["batting"],"bowling":e["bowling"]}
+        if isinstance(raw_bytes,(bytes,bytearray)) and raw_bytes and fetched_at:
+            row["verification"]=build_verification("cricket_australia",row_source,raw_bytes,fetched_at,row,wanted[k])
+            if not verify_record(row,wanted[k])[0]:
+                row.pop("verification",None)
+        out[k]=row
     return out
 
 def opponent_key(value):
@@ -176,7 +194,8 @@ def merge(player,incoming):
         day=str(fresh.get("date") or ""); opp=opponent_key(fresh.get("opponent"))
         old=next((r for r in rows
                   if str(r.get("date") or "")==day
-                  and opponent_key(r.get("opponent"))==opp),None)
+                  and opponent_key(r.get("opponent"))==opp
+                  and str(r.get("format") or "").upper()==str(fresh.get("format") or "").upper()),None)
         # Match identity must include the opponent. Two different fixtures can
         # occur on the same date; merging them by date alone contaminates the
         # player's scorecard and can falsely satisfy the ten-match history gate.
@@ -185,7 +204,16 @@ def merge(player,incoming):
         srcs=old.setdefault("sources",[])
         for src in (old.get("source"),fresh.get("source")):
             if src and src not in srcs: srcs.append(src)
-        for field in ("opponent","competition","venue","format","source","match_id","source_name"):
+        fresh_verified = verify_record(fresh, player.get("name"))[0]
+        old_verified = verify_record(old, player.get("name"))[0]
+        if fresh_verified and not old_verified:
+            # The old figures may be hand-entered or profile-derived. Replace
+            # them together with the evidence; never attach a scorecard hash to
+            # statistics parsed from a different source.
+            for field in ("source","match_id","player_name","verification","batting","bowling"):
+                if field in fresh:
+                    old[field] = fresh[field]
+        for field in ("opponent","competition","venue","format","source","match_id","source_name","verification","player_name"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
         for field in ("batting","bowling"):
             current,new=old.get(field) or {},fresh.get(field) or {}
@@ -204,9 +232,17 @@ def merge(player,incoming):
         key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),
              str(row.get("format") or "").upper())
         unique.setdefault(key,row)
-    player["recent_matches"]=sorted(
-        unique.values(), key=lambda r: str(r.get("date") or ""), reverse=True
-    )[:10]
+    values=list(unique.values())
+    verified=[
+        row for row in values
+        if verify_record(
+            row, row.get("player_name") or (row.get("verification") or {}).get("player_name")
+        )[0]
+    ]
+    unverified=[row for row in values if row not in verified]
+    verified.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+    unverified.sort(key=lambda row: str(row.get("date") or ""), reverse=True)
+    player["recent_matches"]=(verified+unverified)[:10]
 
 def annotate_coverage(data, checked_at):
     checked_sources=[]
@@ -220,14 +256,7 @@ def annotate_coverage(data, checked_at):
             # before calculating verified appearance counts.
             merge(player, [])
             rows=player.get("recent_matches") or []
-            verified=[]
-            for row in rows:
-                sources=list(row.get("sources") or [])
-                if row.get("source"): sources.append(row.get("source"))
-                sourced=bool(row.get("match_id")) and any(str(src).startswith("https://") for src in sources)
-                batting=row.get("batting"); bowling=row.get("bowling")
-                if sourced and isinstance(batting,dict) and batting and isinstance(bowling,dict) and bowling:
-                    verified.append(row)
+            verified=verified_records(rows,player.get("name"),target_gender="male")
             count=min(10,len(verified))
             player["history_target_records"]=10
             player["history_required_records"]=10
@@ -253,20 +282,13 @@ def history_coverage_satisfied(player):
     """Return true only for ten sourced appearances or an audited short career."""
     if player.get("history_status") == "complete_career_under_10":
         coverage=player.get("history_career_coverage") or {}
-        if coverage.get("coverage_complete") is True:
+        rows=player.get("recent_matches") or []
+        if coverage.get("coverage_complete") is True and len(verified_records(rows,player.get("name"),target_gender="male")) == len(rows):
             return True
     if player.get("history_status") == "no_prior_appearances_confirmed":
         if player.get("history_no_appearances_evidence"):
             return True
-    verified=0
-    for row in (player.get("recent_matches") or [])[:10]:
-        sources=list(row.get("sources") or [])
-        if row.get("source"): sources.append(row.get("source"))
-        if (row.get("match_id") and any(str(src).startswith("https://") for src in sources)
-                and isinstance(row.get("batting"),dict) and row.get("batting")
-                and isinstance(row.get("bowling"),dict) and row.get("bowling")):
-            verified += 1
-    return verified >= 10
+    return len(verified_records(player.get("recent_matches") or [],player.get("name"),target_gender="male")) >= 10
 
 
 def main():
@@ -292,12 +314,8 @@ def main():
     last_key=str(data.get("cricket_australia_player_history_target_key") or "")
     last_check=data.get("cricket_australia_player_history_checked_at")
     history_gaps=any(
-        sum(1 for row in (p.get("recent_matches") or [])[:10]
-            if p.get("name") and row.get("match_id")
-            and any(str(src).startswith("https://") for src in (list(row.get("sources") or [])+[row.get("source")]))
-            and isinstance(row.get("batting"),dict) and row.get("batting")
-            and isinstance(row.get("bowling"),dict) and row.get("bowling")) < 10
-        for team in data.get("teams",[])[:2] for p in team.get("players",[])
+        len(verified_records(p.get("recent_matches") or [],p.get("name"),target_gender="male")) < 10
+        for team in data.get("teams",[])[:2] for p in team.get("players",[]) if p.get("name")
     )
     if data.get("cricket_australia_player_history_version")==3 and last_key==target_key and last_check:
         try:
@@ -350,7 +368,9 @@ def main():
         reverse=True,
     )
     failures=[]; fixtures_checked=0
-    def fetch(f): return f,get("/views/scorecard",{"fixtureId":f.get("id")})[0]
+    def fetch(f):
+        card,url,raw=get_raw("/views/scorecard",{"fixtureId":f.get("id")})
+        return f,card,url,raw,datetime.now(timezone.utc).isoformat()
     for offset in range(0,len(fixtures_ordered),4):
         batch=fixtures_ordered[offset:offset+4]
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -358,9 +378,9 @@ def main():
             for future in as_completed(jobs):
                 fixture=jobs[future]
                 try:
-                    f,card=future.result()
+                    f,card,scorecard_url,raw_bytes,fetched_at=future.result()
                     fixtures_checked += 1
-                    for k,row in parse(f,card,wanted,target_date).items():
+                    for k,row in parse(f,card,wanted,target_date,raw_bytes,scorecard_url,fetched_at).items():
                         merge(players[k],[row])
                 except Exception as exc:
                     fixtures_checked += 1

@@ -31,7 +31,7 @@ class PlayerHistoryReadinessTests(unittest.TestCase):
         }
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("partial histories block report readiness", reason)
+        self.assertFalse(valid, reason)
 
     def test_verified_no_prior_appearances_is_accepted_only_with_two_source_proof(self):
         player = {

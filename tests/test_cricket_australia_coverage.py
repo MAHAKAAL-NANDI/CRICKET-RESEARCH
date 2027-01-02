@@ -1,5 +1,7 @@
 import unittest
 
+from scripts.history_verification import build_verification, verify_record, verify_record
+
 from scripts.fetch_cricket_australia_histories import (
     KNOWN_MENS_T20_COMPETITIONS,
     annotate_coverage,
@@ -11,15 +13,22 @@ from scripts.fetch_cricket_australia_histories import (
 
 
 def record(index):
-    return {
-        "date": f"2024-01-{index + 1:02d}",
-        "opponent": f"Opponent {index}",
-        "venue": f"Ground {index}",
-        "match_id": f"match-{index}",
-        "source": f"https://example.com/scorecard/{index}",
-        "batting": {"runs": 0},
-        "bowling": {"status": "did_not_bowl"},
+    day = f"2024-01-{index + 1:02d}"
+    source = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={index}"
+    row = {
+        "date": day, "match_date": day, "opponent": f"Opponent {index}",
+        "venue": f"Ground {index}", "format": "T20", "gender": "male",
+        "player_name": "Example Player", "match_id": f"ca_fixture_{index}",
+        "source": source, "source_url": source,
+        "source_name": "Cricket Australia official scorecard",
+        "fetched_at": "2026-12-25T00:00:00+00:00",
+        "batting": {"runs": 0}, "bowling": {"status": "did_not_bowl"},
     }
+    row["verification"] = build_verification(
+        "cricket_australia", source, f"scorecard-{index}".encode(),
+        row["fetched_at"], row, "Example Player",
+    )
+    return row
 
 
 class AnnotateCoverageTests(unittest.TestCase):
@@ -132,6 +141,21 @@ class AnnotateCoverageTests(unittest.TestCase):
             {row["format"] for row in player["recent_matches"]},
             {"T20", "T20I"},
         )
+
+    def test_ca_merge_prioritizes_verified_rows_before_ten_record_limit(self):
+        player = {"name": "Example Player", "recent_matches": [record(i) for i in range(10)]}
+        newer_unverified = [
+            {
+                "date": f"2026-12-{i + 1:02d}", "opponent": f"Unverified Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"unverified-{i}",
+                "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=90000",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            }
+            for i in range(10)
+        ]
+        merge(player, newer_unverified)
+        self.assertEqual(len(player["recent_matches"]), 10)
+        self.assertTrue(all(verify_record(row, "Example Player")[0] for row in player["recent_matches"]))
 
     def test_history_coverage_requires_ten_sourced_records(self):
         self.assertFalse(history_coverage_satisfied({"recent_matches": [record(i) for i in range(9)]}))

@@ -584,19 +584,51 @@ def _fetch_official_team_site_squad(url, target, team, opponent):
         raise SystemExit(f"Squad refresh: {team} source is not its approved official team-news page.")
 
     request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
-        "Accept": "text/html,application/xhtml+xml",
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-AU,en;q=0.9",
+        "Referer": "https://www.google.com/",
+        "Upgrade-Insecure-Requests": "1",
     })
+    transport_url = url
+    transport_provider = "direct official team website request"
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             if getattr(response, "status", 200) != 200:
                 raise RuntimeError(f"HTTP {response.status}")
             html = response.read().decode("utf-8", errors="replace")
-    except Exception as exc:
-        raise SystemExit(f"Squad refresh: official {team} article fetch failed: {exc}") from exc
+    except Exception as direct_error:
+        # Jina is transport only. Its declared source URL must be this exact
+        # official team article before any text can be parsed or accepted.
+        reader_url = "https://r.jina.ai/" + url
+        try:
+            reader_request = urllib.request.Request(
+                reader_url,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)",
+                         "Accept": "text/plain,*/*;q=0.8"},
+            )
+            with urllib.request.urlopen(reader_request, timeout=45) as response:
+                reader_text = response.read().decode("utf-8", errors="replace")
+            source_header = "\n".join(reader_text.splitlines()[:12])
+            if not re.search(
+                r"(?:URL Source|Final URL):\s*" + re.escape(url) + r"(?:\b|$)",
+                source_header, flags=re.I,
+            ):
+                raise RuntimeError("reader did not confirm the exact official article URL")
+            html = reader_text
+            transport_url = reader_url
+            transport_provider = "Jina Reader transport of the exact official team article"
+        except Exception as reader_error:
+            raise SystemExit(
+                f"Squad refresh: official {team} article fetch failed directly ({direct_error}) "
+                f"and through verified reader transport ({reader_error})."
+            ) from reader_error
 
     title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
-    title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
+    title = re.sub(r"\\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
     parser = OfficialTeamArticleTextParser()
     parser.feed(html)
     plain = " ".join(parser.parts)
@@ -661,6 +693,8 @@ def _fetch_official_team_site_squad(url, target, team, opponent):
         "team": team,
         "opponent": opponent,
         "source_url": url,
+        "transport_url": transport_url,
+        "transport_provider": transport_provider,
         "page_title": title,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "team_count": len(names),

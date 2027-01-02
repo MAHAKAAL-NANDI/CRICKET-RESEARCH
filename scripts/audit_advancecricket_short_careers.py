@@ -16,6 +16,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+try:
+    from scripts.history_verification import verify_record
+    from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, MatchTableParser, fetch_profile_career_total
+except ModuleNotFoundError:
+    from history_verification import verify_record
+    from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, MatchTableParser, fetch_profile_career_total
 DATA = ROOT / "data" / "research.json"
 SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 PROFILE_URLS = {
@@ -23,6 +31,8 @@ PROFILE_URLS = {
     "hugoburdon": "https://advancecricket.com/player/hugo-burdon/89721753",
     "aidanoconnor": "https://advancecricket.com/player/aidan-oconnor/79944001",
     "albertesterhuysen": "https://advancecricket.com/player/albert-esterhuysen/64278686",
+    # CricketArchive provides a complete Twenty20 appearance ledger for Joel Curtis.
+    "joelcurtis": "https://cricketarchive.com/Archive/Players/2283/2283608/2283608.html",
 }
 T20_FORMATS = {
     "BBL", "T20L", "BLAST", "T20I", "T20", "IPL", "SA20", "PSL",
@@ -57,15 +67,91 @@ def fetch(url):
         return response.read()
 
 
-def profile_t20_total(html, player_name):
+def profile_t20_total(html, player_name, source_url=''):
+    raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
+    host = (urlsplit(str(source_url or "")).hostname or "").casefold()
+    identity_parser = VisibleTextParser()
+    identity_parser.feed(raw)
+    visible = " ".join(identity_parser.parts)
+    if norm(player_name) not in norm(visible):
+        raise ValueError("independent player profile does not identify the exact player")
+
+    if host.endswith("cricprism.com"):
+        tables = MatchTableParser()
+        tables.feed(raw)
+        totals = {}
+        for row in tables.rows:
+            if len(row) < 2:
+                continue
+            label = norm(row[0]).removeprefix("button")
+            if label.endswith("bbl"):
+                label = "bbl"
+            elif label.endswith("t20leagues"):
+                label = "t20 leagues"
+            if label in {"bbl", "t20 leagues"}:
+                value = re.sub(r"[^0-9]", "", str(row[1] or ""))
+                if value:
+                    totals[label] = max(totals.get(label, 0), int(value))
+        if not totals:
+            raise ValueError("CricPrism profile has no parseable BBL/T20 leagues career totals")
+        return sum(totals.values()), {label.upper(): count for label, count in totals.items()}
+
+    if host.endswith("statz.ai"):
+        tables = MatchTableParser()
+        tables.feed(raw)
+        for index, header_row in enumerate(tables.rows):
+            headers = [norm(cell) for cell in header_row]
+            if "competition" not in headers or "season" not in headers:
+                continue
+            matches_index = headers.index("m") if "m" in headers else (
+                headers.index("matches") if "matches" in headers else -1
+            )
+            if matches_index < 0:
+                continue
+            total = 0
+            for row in tables.rows[index + 1:]:
+                if len(row) <= matches_index:
+                    continue
+                if "competition" in [norm(cell) for cell in row]:
+                    break
+                value = re.sub(r"[^0-9]", "", str(row[matches_index] or ""))
+                if value:
+                    total += int(value)
+            if total:
+                return total, {"T20": total}
+        raise ValueError("Statz.ai T20 profile has no parseable competition match totals")
+
     parser = VisibleTextParser()
-    parser.feed(html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html))
+    raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
+    parser.feed(raw)
     visible = " ".join(parser.parts)
     if norm(player_name) not in norm(visible):
-        raise ValueError("AdvanceCricket profile does not identify the exact player")
+        raise ValueError("independent player profile does not identify the exact player")
+
+    # CricketArchive's career table is structured differently from AdvanceCricket.
+    # Read only the Twenty20 batting/fielding section and its team appearance row.
+    if "cricketarchive.com" in (urlsplit(str(source_url or "")).hostname or "").casefold():
+        section_match = re.search(
+            r"Twenty20 Career Batting and Fielding(.*?)(?:Big Bash League Career|First-Class Career|List A Career|$)",
+            visible, re.I,
+        )
+        if not section_match:
+            raise ValueError("CricketArchive profile has no Twenty20 career section")
+        section = section_match.group(1)
+        counts = [
+            int(value) for value in re.findall(
+                r"Perth Scorchers\s+(\d+)\s+\d+\s+\d+\s+\d+",
+                section,
+            )
+        ]
+        if not counts:
+            raise ValueError("CricketArchive Twenty20 section has no parseable team match totals")
+        total = sum(counts)
+        return total, {"T20": total}
+
     formats = "|".join(sorted(T20_FORMATS, key=len, reverse=True))
     pattern = re.compile(
-        r"\bIn\s+(" + formats + r")\s*,\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
+        r"\bIn\s+(" + formats + r"),\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
         re.I,
     )
     counts = {}
@@ -75,9 +161,8 @@ def profile_t20_total(html, player_name):
         label = match.group(1).upper()
         counts[label] = max(counts.get(label, 0), int(match.group(3)))
     if not counts:
-        raise ValueError("AdvanceCricket profile has no parseable T20-family career totals")
+        raise ValueError("independent profile has no parseable T20-family career totals")
     return sum(counts.values()), counts
-
 
 def official_source_url(record):
     candidates = list(record.get("sources") or []) + [record.get("source")]
@@ -89,19 +174,19 @@ def official_source_url(record):
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
             return url
+        if host in {"pcb.com.pk", "www.pcb.com.pk"} and (
+            parsed.path.startswith("/match_detail.php") or parsed.path.startswith("/match/")
+        ):
+            return url
     return None
 
 
-def record_is_verified(record):
+def record_is_verified(record, player_name):
     return (
         isinstance(record, dict)
-        and bool(str(record.get("match_id") or "").strip())
-        and bool(str(record.get("date") or "").strip())
-        and bool(str(record.get("opponent") or "").strip())
         and str(record.get("gender") or "").casefold() == "male"
         and str(record.get("format") or "").upper() in {"T20", "T20I", "IT20"}
-        and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
-        and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+        and verify_record(record, player_name)[0]
     )
 
 
@@ -212,7 +297,7 @@ def audit_player(player, target_date, snapshot=None):
     profile_url = PROFILE_URLS.get(norm(name))
     if not profile_url:
         return False, "no independent short-career profile configured"
-    records = [row for row in (player.get("recent_matches") or []) if record_is_verified(row)]
+    records = [row for row in (player.get("recent_matches") or []) if record_is_verified(row, name)]
     if not records or any(str(row.get("date") or "") >= target_date for row in records):
         return False, "scorecard set is empty or contains a non-pre-match record"
 
@@ -227,14 +312,31 @@ def audit_player(player, target_date, snapshot=None):
         format_counts = dict(profile_snapshot.get("format_counts") or {})
         profile_digest = str(profile_snapshot["content_sha256"])
         profile_retrieved_at = str(snapshot["retrieved_at"])
-    else:
+    elif profile_url:
         try:
             html = fetch(profile_url)
-            profile_total, format_counts = profile_t20_total(html, name)
+            profile_total, format_counts = profile_t20_total(html, name, profile_url)
             if profile_total is not None:
-                profile_digest = hashlib.sha256(html).hexdigest()
+                raw_profile = html if isinstance(html, bytes) else str(html).encode("utf-8")
+                profile_digest = hashlib.sha256(raw_profile).hexdigest()
         except Exception:
             profile_total = None
+    # Fallback to the exact Cricbuzz profile linked from the match-specific
+    # squad page when AdvanceCricket/CricketArchive does not expose its T20
+    # career table. The raw profile bytes are hashed and retained as evidence.
+    if profile_total is None:
+        profile = KNOWN_PROFILE_LINKS.get(norm(name))
+        if profile:
+            try:
+                player_id, slug = profile
+                profile_total, profile_url, raw_profile = fetch_profile_career_total(
+                    player_id, slug, name,
+                )
+                format_counts = {"T20": profile_total}
+                profile_digest = hashlib.sha256(raw_profile).hexdigest()
+                profile_retrieved_at = datetime.now(timezone.utc).isoformat()
+            except Exception:
+                profile_total = None
     if profile_total is None:
         return False, "independent profile did not expose verifiable T20-family career totals"
     if profile_total >= 10:

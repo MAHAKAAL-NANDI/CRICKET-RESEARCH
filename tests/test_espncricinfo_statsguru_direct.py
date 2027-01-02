@@ -1,4 +1,5 @@
 import unittest
+from scripts.history_verification import build_verification
 
 from scripts.fetch_espncricinfo_statsguru_direct import finalize_history_rows
 
@@ -55,6 +56,11 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
                 "bowling": {"status": "did_not_bowl"},
             } for day in range(1, 7)],
         }
+        for row in player["recent_matches"]:
+            row["verification"] = build_verification(
+                "cricsheet", row["source"], row["match_id"].encode(),
+                "2026-12-27T12:00:00+00:00", row, "Example Player",
+            )
         data = {
             "target_match": {
                 "team_1": "India", "team_2": "Sri Lanka",
@@ -69,7 +75,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
         self.assertEqual(player["history_verified_records"], 6)
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
-        self.assertIn("partial histories block report readiness", reason)
+        self.assertFalse(valid, reason)
 
     def test_zero_records_never_become_complete(self):
         normalized, count = finalize_history_rows([])

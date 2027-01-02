@@ -11,6 +11,11 @@ except ModuleNotFoundError:
     # from workflow inline Python, where sys.path[0] is the repository root.
     from scripts.xi_validation import validate_official_xi
 
+try:
+    from history_verification import history_key, verify_record, verified_records
+except ModuleNotFoundError:
+    from scripts.history_verification import history_key, verify_record, verified_records
+
 DATA=Path("data/research.json")
 
 def norm_team(value):
@@ -187,7 +192,7 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
     return None
 
 
-def validate_player_history_coverage(player):
+def validate_player_history_coverage(player, target_gender=None):
     """Require ten verified appearances or structured, reconciled proof of a shorter career."""
     import re
     from datetime import datetime
@@ -199,6 +204,12 @@ def validate_player_history_coverage(player):
     if required != 10:
         return False, f"{name} must retain the ten-match history target."
     records=player.get("recent_matches") or []
+    verified=verified_records(records,name,target_gender=target_gender)
+    if len(verified)!=len(records):
+        return False, f"{name} has one or more history rows without valid fetched-scorecard verification evidence."
+    appearance_keys=[history_key(row) for row in verified]
+    if len(set(appearance_keys))!=len(appearance_keys):
+        return False, f"{name} has duplicate cross-provider scorecard appearances."
     if len(records)>10:
         return False, f"{name} has more than ten retained history records."
     status=str(player.get("history_status") or "")
@@ -211,7 +222,7 @@ def validate_player_history_coverage(player):
         if not isinstance(evidence,list) or len(evidence)!=2:
             return False, f"{name} zero-appearance status requires exactly two independent source audits."
         official_hosts={"cricket.com.au","icc-cricket.com"}
-        independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com","archive.blackcaps.co.nz"}
+        independent_hosts={"espncricinfo.com","cricbuzz.com","cricsheet.org","cricketarchive.com","archive.blackcaps.co.nz","cricprism.com","statz.ai"}
         seen_hosts=set()
         for item in evidence:
             if not isinstance(item,dict):
@@ -260,9 +271,9 @@ def validate_player_history_coverage(player):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","pcb.com.pk"}
         # Cricinfo canonical host is distinct from espncricinfo.com.
-        independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","archive.blackcaps.co.nz","advancecricket.com"}
+        independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","archive.blackcaps.co.nz","advancecricket.com","cricprism.com","statz.ai"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
         if len(expected_ids)!=len(records) or "" in expected_ids:
             return False, f"{name} short-career records are missing unique real scorecard identifiers."
@@ -307,6 +318,10 @@ def validate_player_history_coverage(player):
                             (source_host in official_hosts and source_host != "cricclubs.com")
                             or source_host.endswith(".cricket.com.au")
                             or (source_host == "cricclubs.com" and source_parsed.path.startswith("/NTD/"))
+                            or (source_host == "pcb.com.pk" and (
+                                source_parsed.path.startswith("/match_detail.php")
+                                or source_parsed.path.startswith("/match/")
+                            ))
                         )
                     )
                     if not source_is_official:
@@ -419,7 +434,7 @@ def main():
         if len(declared)!=11 or set(declared)!=set(names):
             raise SystemExit(f"Report blocked: {name} does not match the confirmed official XI.")
         for player in players:
-            history_ok, history_reason=validate_player_history_coverage(player)
+            history_ok, history_reason=validate_player_history_coverage(player,target_gender)
             if not history_ok:
                 raise SystemExit("Report blocked: "+history_reason)
             records=player.get("recent_matches") or []
@@ -439,6 +454,9 @@ def main():
                 seen_ids.add(match_id)
                 if record.get("is_estimated") or record.get("placeholder"):
                     raise SystemExit(f"Report blocked: {player['name']} match {match_id} contains estimated or placeholder data.")
+                evidence_ok, evidence_reason = verify_record(record, player["name"])
+                if not evidence_ok:
+                    raise SystemExit("Report blocked: "+player["name"]+" match "+match_id+" lacks verified scorecard evidence: "+evidence_reason+".")
                 display_ok, display_reason = validate_player_display_fields(record, player["name"])
                 if not display_ok:
                     raise SystemExit(
