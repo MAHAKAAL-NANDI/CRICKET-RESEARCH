@@ -16,6 +16,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+try:
+    from scripts.history_verification import verify_record
+except ModuleNotFoundError:
+    from history_verification import verify_record
 DATA = ROOT / "data" / "research.json"
 SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 PROFILE_URLS = {
@@ -23,6 +29,8 @@ PROFILE_URLS = {
     "hugoburdon": "https://advancecricket.com/player/hugo-burdon/89721753",
     "aidanoconnor": "https://advancecricket.com/player/aidan-oconnor/79944001",
     "albertesterhuysen": "https://advancecricket.com/player/albert-esterhuysen/64278686",
+    # CricketArchive provides a complete Twenty20 appearance ledger for Joel Curtis.
+    "joelcurtis": "https://cricketarchive.com/Archive/Players/2283/2283608/2283608.html",
 }
 T20_FORMATS = {
     "BBL", "T20L", "BLAST", "T20I", "T20", "IPL", "SA20", "PSL",
@@ -59,13 +67,36 @@ def fetch(url):
 
 def profile_t20_total(html, player_name):
     parser = VisibleTextParser()
-    parser.feed(html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html))
+    raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
+    parser.feed(raw)
     visible = " ".join(parser.parts)
     if norm(player_name) not in norm(visible):
-        raise ValueError("AdvanceCricket profile does not identify the exact player")
+        raise ValueError("independent player profile does not identify the exact player")
+
+    # CricketArchive's career table is structured differently from AdvanceCricket.
+    # Read only the Twenty20 batting/fielding section and its team appearance row.
+    if "cricketarchive.com" in (urlsplit(str(html if isinstance(html, str) else "")).hostname or "").casefold():
+        section_match = re.search(
+            r"Twenty20 Career Batting and Fielding(.*?)(?:Big Bash League Career|First-Class Career|List A Career|$)",
+            visible, re.I,
+        )
+        if not section_match:
+            raise ValueError("CricketArchive profile has no Twenty20 career section")
+        section = section_match.group(1)
+        counts = [
+            int(value) for value in re.findall(
+                r"(?:Perth Scorchers|[A-Z][A-Za-z .&'-]+?)\\s+(\\d+)\\s+\\d+\\s+\\d+\\s+\\d+",
+                section,
+            )
+        ]
+        if not counts:
+            raise ValueError("CricketArchive Twenty20 section has no parseable team match totals")
+        total = sum(counts)
+        return total, {"T20": total}
+
     formats = "|".join(sorted(T20_FORMATS, key=len, reverse=True))
     pattern = re.compile(
-        r"\bIn\s+(" + formats + r")\s*,\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
+        r"\\bIn\\s+(" + formats + r"),\\s*(.*?)\\s+has\\s+played\\s+(\\d+)\\s+matches\\b",
         re.I,
     )
     counts = {}
@@ -75,9 +106,8 @@ def profile_t20_total(html, player_name):
         label = match.group(1).upper()
         counts[label] = max(counts.get(label, 0), int(match.group(3)))
     if not counts:
-        raise ValueError("AdvanceCricket profile has no parseable T20-family career totals")
+        raise ValueError("independent profile has no parseable T20-family career totals")
     return sum(counts.values()), counts
-
 
 def official_source_url(record):
     candidates = list(record.get("sources") or []) + [record.get("source")]
@@ -89,19 +119,17 @@ def official_source_url(record):
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
             return url
+        if host in {"cricbuzz.com", "www.cricbuzz.com", "espncricinfo.com", "www.espncricinfo.com"}:
+            return url
     return None
 
 
-def record_is_verified(record):
+def record_is_verified(record, player_name):
     return (
         isinstance(record, dict)
-        and bool(str(record.get("match_id") or "").strip())
-        and bool(str(record.get("date") or "").strip())
-        and bool(str(record.get("opponent") or "").strip())
         and str(record.get("gender") or "").casefold() == "male"
         and str(record.get("format") or "").upper() in {"T20", "T20I", "IT20"}
-        and isinstance(record.get("batting"), dict) and bool(record.get("batting"))
-        and isinstance(record.get("bowling"), dict) and bool(record.get("bowling"))
+        and verify_record(record, player_name)[0]
     )
 
 
@@ -212,7 +240,7 @@ def audit_player(player, target_date, snapshot=None):
     profile_url = PROFILE_URLS.get(norm(name))
     if not profile_url:
         return False, "no independent short-career profile configured"
-    records = [row for row in (player.get("recent_matches") or []) if record_is_verified(row)]
+    records = [row for row in (player.get("recent_matches") or []) if record_is_verified(row, name)]
     if not records or any(str(row.get("date") or "") >= target_date for row in records):
         return False, "scorecard set is empty or contains a non-pre-match record"
 
