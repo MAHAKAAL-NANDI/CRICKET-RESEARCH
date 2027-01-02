@@ -33,6 +33,57 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         self.assertEqual(total, 3)
         self.assertEqual(formats, {"BBL": 3})
 
+    def test_cricketarchive_profile_total_parses_joel_curtis_t20_career(self):
+        html = """
+        <h1>Joel Curtis</h1>
+        <h2>Twenty20 Career Batting and Fielding (2025/26-2026/27)</h2>
+        <table><tr><td>Perth Scorchers</td><td>7</td><td>5</td><td>0</td><td>35</td></tr></table>
+        <h2>Big Bash League Career Batting and Fielding</h2>
+        """
+        total, formats = profile_t20_total(
+            html, "Joel Curtis",
+            "https://cricketarchive.com/Archive/Players/2283/2283608/2283608.html",
+        )
+        self.assertEqual(total, 7)
+        self.assertEqual(formats, {"T20": 7})
+
+    def test_joel_curtis_short_career_audit_accepts_verified_cricbuzz_scorecards(self):
+        name = "Joel Curtis"
+        profile_url = "https://cricketarchive.com/Archive/Players/2283/2283608/2283608.html"
+        profile_html = """
+        <h1>Joel Curtis</h1>
+        <h2>Twenty20 Career Batting and Fielding (2025/26-2026/27)</h2>
+        <table><tr><td>Perth Scorchers</td><td>7</td><td>5</td><td>0</td><td>35</td></tr></table>
+        <h2>Big Bash League Career Batting and Fielding</h2>
+        """
+        player = {"name": name, "recent_matches": []}
+        for i in range(7):
+            match_id = f"cricbuzz_scorecard:{90001 + i}"
+            source = f"https://www.cricbuzz.com/api/mcenter/scorecard/{90001 + i}"
+            page = f"https://www.cricbuzz.com/live-cricket-scorecard/{90001 + i}/team-a-v-team-b"
+            row = {
+                "date": f"2026-12-{20 + i:02d}", "opponent": "Team B",
+                "format": "T20", "gender": "male", "match_id": match_id,
+                "source": source, "source_url": page, "sources": [page],
+                "batting": {"runs": 7}, "bowling": {"status": "did_not_bowl"},
+            }
+            attach_scorecard_evidence(
+                row, name, "cricbuzz", f"scorecard-{90001 + i}".encode(),
+            )
+            player["recent_matches"].append(row)
+
+        def fake_fetch(url):
+            if url == profile_url:
+                return profile_html.encode()
+            return f"<html>{name} official scorecard</html>".encode()
+
+        with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=fake_fetch):
+            changed, message = audit_player(player, "2027-01-02")
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 7)
+        self.assertTrue(validate_player_history_coverage(player)[0])
+
     def test_profile_total_normalizes_curly_apostrophes(self):
         html = "<p>Aidan O’Connor is a player. In BBL, Aidan O’Connor has played 3 matches.</p>"
         total, formats = profile_t20_total(html, "Aidan O'Connor")
