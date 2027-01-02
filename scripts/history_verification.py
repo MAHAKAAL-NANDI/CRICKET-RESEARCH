@@ -1,5 +1,7 @@
 """Shared verification and cross-provider reconciliation for player scorecards."""
 from datetime import datetime, timezone
+import base64
+import binascii
 import hashlib
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -46,6 +48,7 @@ def build_verification(provider, source_url, content_bytes, retrieved_at, record
         "provider": str(provider or "").casefold(),
         "source_url": str(source_url or "").strip(),
         "content_sha256": hashlib.sha256(bytes(content_bytes)).hexdigest(),
+        "content_base64": base64.b64encode(bytes(content_bytes)).decode("ascii"),
         "retrieved_at": str(retrieved_at or ""),
         "match_id": str(record.get("match_id") or "").strip(),
         "player_name": str(player_name or "").strip(),
@@ -77,6 +80,15 @@ def verify_record(record, player_name=None):
     digest = str(evidence.get("content_sha256") or "").casefold()
     if not re.fullmatch(r"[a-f0-9]{64}", digest):
         return False, "missing valid fetched-content SHA-256"
+    encoded = evidence.get("content_base64")
+    if not isinstance(encoded, str) or not encoded:
+        return False, "missing retained fetched scorecard bytes"
+    try:
+        raw_bytes = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        return False, "retained fetched scorecard bytes are not valid base64"
+    if not raw_bytes or hashlib.sha256(raw_bytes).hexdigest() != digest:
+        return False, "fetched-content SHA-256 does not match retained scorecard bytes"
     if not _aware_timestamp(evidence.get("retrieved_at")):
         return False, "missing valid retrieval timestamp"
     expected = {
