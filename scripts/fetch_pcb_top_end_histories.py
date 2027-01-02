@@ -176,6 +176,8 @@ def parse_scorecard(html, url, wanted, target_date):
                     venue = row[idx + 1].strip()
 
     if not match_date or match_date >= target_date or len(innings) != 2:
+        if "bryce jackson" in wanted:
+            print(f"PCB parse diagnostic: date={match_date!r} target={target_date!r} innings={len(innings)} teams={[item.get('team') for item in innings]}")
         return {}
     team_names = [entry["team"] for entry in innings]
     if not all(team_names) or norm(team_names[0]) == norm(team_names[1]):
@@ -193,6 +195,8 @@ def parse_scorecard(html, url, wanted, target_date):
             if key in wanted:
                 player_teams.setdefault(key, set()).add(bowling_team)
     found = {}
+    if not player_teams and "bryce jackson" in wanted:
+        print(f"PCB parse diagnostic: no target player rows; batting/bowling keys={[(item['team'], list(item['batting']), list(item['bowling'])) for item in innings]}")
     for key, teams in player_teams.items():
         if len(teams) != 1:
             continue
