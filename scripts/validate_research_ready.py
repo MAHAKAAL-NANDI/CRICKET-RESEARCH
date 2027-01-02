@@ -271,7 +271,7 @@ def validate_player_history_coverage(player, target_gender=None):
         evidence=coverage.get("evidence")
         if not isinstance(evidence,list) or len(evidence)<2:
             return False, f"{name} short-career coverage requires structured official and independent evidence."
-        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com"}
+        official_hosts={"cricket.com.au","apiv2.cricket.com.au","icc-cricket.com","cricclubs.com","pcb.com.pk"}
         # Cricinfo canonical host is distinct from espncricinfo.com.
         independent_hosts={"espncricinfo.com","cricinfo.com","cricsheet.org","cricbuzz.com","cricketarchive.com","archive.blackcaps.co.nz","advancecricket.com"}
         expected_ids={str(row.get("match_id") or "").strip() for row in records if isinstance(row,dict)}
@@ -318,6 +318,10 @@ def validate_player_history_coverage(player, target_gender=None):
                             (source_host in official_hosts and source_host != "cricclubs.com")
                             or source_host.endswith(".cricket.com.au")
                             or (source_host == "cricclubs.com" and source_parsed.path.startswith("/NTD/"))
+                            or (source_host == "pcb.com.pk" and (
+                                source_parsed.path.startswith("/match_detail.php")
+                                or source_parsed.path.startswith("/match/")
+                            ))
                         )
                     )
                     if not source_is_official:
