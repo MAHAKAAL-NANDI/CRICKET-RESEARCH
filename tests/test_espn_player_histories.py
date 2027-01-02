@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime
 
 from scripts.fetch_espn_player_histories import (
     FORMAT_ALIASES,
@@ -71,6 +72,11 @@ class ESPNPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["batting"]["runs"], 17)
         self.assertEqual(record["bowling"]["wickets"], 2)
         self.assertEqual(record["gender"], "male")
+        self.assertEqual(record["source_url"], record["source"])
+        self.assertEqual(record["match_date"], record["date"])
+        self.assertEqual(record["source_name"], "ESPNcricinfo scorecard")
+        fetched_at = datetime.fromisoformat(record["fetched_at"].replace("Z", "+00:00"))
+        self.assertIsNotNone(fetched_at.tzinfo)
 
     def test_profile_match_is_kept_when_player_did_not_bat_or_bowl(self):
         row = {
