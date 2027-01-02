@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
+from scripts.validate_research_ready import validate_player_history_coverage
 
 from scripts.fetch_espn_player_histories import (
     DATA, FORMAT_ALIASES, PROFILE_IDS, fetch, norm, rows_from_html, to_record,
@@ -663,7 +664,10 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     player["history_verified_records"] = verified_count
     if verified_count == 10:
         player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
+    elif not (
+        player.get("history_status") == "complete_career_under_10"
+        and validate_player_history_coverage(player)[0] is True
+    ):
         player["history_status"] = "partial_verified_history"
     player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
     checked = list(player.get("history_sources_checked") or [])
@@ -818,7 +822,10 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     player["history_verified_records"] = verified_count
     if verified_count == 10:
         player["history_status"] = "complete_last_10"
-    elif player.get("history_status") != "complete_career_under_10":
+    elif not (
+        player.get("history_status") == "complete_career_under_10"
+        and validate_player_history_coverage(player)[0] is True
+    ):
         player["history_status"] = "partial_verified_history"
     player["history_checked_at"] = datetime.now(timezone.utc).isoformat()
     checked = list(player.get("history_sources_checked") or [])
@@ -829,14 +836,11 @@ def collect_player_history(player, target_date, *, target_gender="male", searche
     return len(fresh)
 
 
-def collection_failure_reason(final_count, source_errors, history_status=None):
-    """Only fail this player when verified coverage is still incomplete.
-
-    One source may fail (e.g. ESPN HTTP 403) while another source supplies the
-    required ten verified scorecards. Source errors remain logged, but they must
-    not override successful evidence coverage and block the report.
-    """
-    if int(final_count or 0) >= 10 or history_status == "complete_career_under_10":
+def collection_failure_reason(final_count, source_errors, history_status=None, short_career_valid=False):
+    """Fail closed unless ten verified rows or a fully validated short-career audit exists."""
+    if int(final_count or 0) >= 10:
+        return None
+    if history_status == "complete_career_under_10" and short_career_valid is True:
         return None
     if source_errors:
         return " | ".join(str(error) for error in source_errors)
@@ -859,9 +863,9 @@ def main(searcher=None, fetcher=None):
     for team in data.get("teams") or []:
         for player in team.get("players") or []:
             records = player.get("recent_matches") or []
-            coverage = player.get("history_career_coverage") or {}
+            short_career_valid, _ = validate_player_history_coverage(player)
             if (player.get("history_status") == "complete_career_under_10"
-                    and coverage.get("coverage_complete") is True):
+                    and short_career_valid is True):
                 continue
             if verified_t20_history_count(records, target_date, target_gender) >= 10:
                 continue
@@ -890,8 +894,9 @@ def main(searcher=None, fetcher=None):
             if count:
                 updated += 1
                 print(f"Google player history: {name} added {count} scorecards; retained {final_count}/10.")
+            short_career_valid, _ = validate_player_history_coverage(player)
             failure_reason = collection_failure_reason(
-                final_count, source_errors, player.get("history_status")
+                final_count, source_errors, player.get("history_status"), short_career_valid,
             )
             if failure_reason:
                 failures[name] = failure_reason
