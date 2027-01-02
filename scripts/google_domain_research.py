@@ -284,6 +284,30 @@ def fetch_page(url: str, domain: str, timeout=6) -> dict:
             "truncated": len(text) > MAX_PAGE_CHARS}
 
 
+def evidence_conflicts(evidence):
+    """Report same-section/same-URL content disagreements without choosing a winner."""
+    versions = {}
+    for row in evidence:
+        if not isinstance(row, dict) or not row.get("content_sha256"):
+            continue
+        key = (str(row.get("section") or ""), str(row.get("url") or ""))
+        versions.setdefault(key, {}).setdefault(str(row["content_sha256"]), []).append(
+            str(row.get("domain") or "")
+        )
+    conflicts = []
+    for (section, url), hashes in versions.items():
+        if len(hashes) > 1:
+            conflicts.append({
+                "section": section, "url": url,
+                "content_versions": [
+                    {"content_sha256": digest, "domains": sorted(set(domains))}
+                    for digest, domains in sorted(hashes.items())
+                ],
+                "resolution": "unresolved_no_evidence_promoted",
+            })
+    return conflicts
+
+
 def _load_cache(path: Path):
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -379,6 +403,7 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
                     "max_domains": MAX_DOMAINS, "domains_checked": domains_checked + [
                         {"domain": domain, "ordinal": ordinal, "status": "in_progress"}],
                     "evidence": evidence, "incomplete_sections": missing_sections(research),
+                    "conflicts": evidence_conflicts(evidence),
                     "report_data_promoted": False, "checked_at": now_iso(),
                 }
                 atomic_json(research_path, research)
@@ -398,6 +423,7 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
         "max_domains": MAX_DOMAINS, "domains_checked": domains_checked,
         "evidence": evidence, "incomplete_sections": result["incomplete_sections"],
         "required_sections_complete": result["required_sections_complete"],
+        "conflicts": evidence_conflicts(evidence),
         "report_data_promoted": False, "checked_at": now_iso(),
     }
     research["google_missing_data_register"] = register
