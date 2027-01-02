@@ -20,8 +20,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 try:
     from scripts.history_verification import verify_record
+    from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, fetch_profile_career_total
 except ModuleNotFoundError:
     from history_verification import verify_record
+    from fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, fetch_profile_career_total
 DATA = ROOT / "data" / "research.json"
 SNAPSHOT_PATH = ROOT / "data" / "evidence" / "perth-scorchers-sydney-thunder-2026-12-30-player-history-snapshots.json"
 PROFILE_URLS = {
@@ -121,6 +123,11 @@ def official_source_url(record):
             return url
         if host in {"pcb.com.pk", "www.pcb.com.pk"} and (
             parsed.path.startswith("/match_detail.php") or parsed.path.startswith("/match/")
+        ):
+            return url
+        if host in {"cricbuzz.com", "www.cricbuzz.com"} and (
+            parsed.path.startswith("/api/mcenter/scorecard/")
+            or parsed.path.startswith("/live-cricket-scorecard/")
         ):
             return url
     return None
@@ -257,14 +264,31 @@ def audit_player(player, target_date, snapshot=None):
         format_counts = dict(profile_snapshot.get("format_counts") or {})
         profile_digest = str(profile_snapshot["content_sha256"])
         profile_retrieved_at = str(snapshot["retrieved_at"])
-    else:
+    elif profile_url:
         try:
             html = fetch(profile_url)
             profile_total, format_counts = profile_t20_total(html, name, profile_url)
             if profile_total is not None:
-                profile_digest = hashlib.sha256(html).hexdigest()
+                raw_profile = html if isinstance(html, bytes) else str(html).encode("utf-8")
+                profile_digest = hashlib.sha256(raw_profile).hexdigest()
         except Exception:
             profile_total = None
+    # Fallback to the exact Cricbuzz profile linked from the match-specific
+    # squad page when AdvanceCricket/CricketArchive does not expose its T20
+    # career table. The raw profile bytes are hashed and retained as evidence.
+    if profile_total is None:
+        profile = KNOWN_PROFILE_LINKS.get(norm(name))
+        if profile:
+            try:
+                player_id, slug = profile
+                profile_total, profile_url, raw_profile = fetch_profile_career_total(
+                    player_id, slug, name,
+                )
+                format_counts = {"T20": profile_total}
+                profile_digest = hashlib.sha256(raw_profile).hexdigest()
+                profile_retrieved_at = datetime.now(timezone.utc).isoformat()
+            except Exception:
+                profile_total = None
     if profile_total is None:
         return False, "independent profile did not expose verifiable T20-family career totals"
     if profile_total >= 10:
