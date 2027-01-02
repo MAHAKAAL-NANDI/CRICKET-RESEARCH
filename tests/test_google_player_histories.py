@@ -223,6 +223,27 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(profile["player_id"], slug.rsplit("-", 1)[-1])
         self.assertTrue(any(slug in url for url in fetched))
 
+    def test_google_redirects_and_protocol_relative_result_links_are_normalized(self):
+        profile_parser = GooglePlayerProfileParser()
+        profile_parser.feed(
+            '<a href="https://www.google.com/url?url=http%3A%2F%2Fwww.espncricinfo.com%2Fcricketers%2Fsample-player-12345">Sample Player</a>'
+        )
+        self.assertEqual(len(profile_parser.profiles), 1)
+        self.assertEqual(
+            profile_parser.profiles[0]["url"],
+            "https://www.espncricinfo.com/cricketers/sample-player-12345",
+        )
+
+        performance_parser = GoogleCricbuzzPerformanceParser()
+        performance_parser.feed(
+            '<a href="/url?q=https%3A%2F%2Fwww.cricbuzz.com%2Fplayer-match-performance%2Fmatch%2F159243%2Fplayer%2F18415%2Fbatting">Cricbuzz</a>'
+            '<a href="//www.cricbuzz.com/player-match-performance/match/159244/player/18415/bowling">Cricbuzz</a>'
+        )
+        self.assertEqual(
+            [row["match_id"] for row in performance_parser.matches],
+            ["159243", "159244"],
+        )
+
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
         google_html = (
