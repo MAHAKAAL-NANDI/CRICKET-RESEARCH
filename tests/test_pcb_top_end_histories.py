@@ -1,5 +1,6 @@
 import unittest
 
+from scripts.history_verification import build_verification, verify_record
 from scripts.fetch_pcb_top_end_histories import merge_player, parse_scorecard
 
 
@@ -46,6 +47,42 @@ class PcbTopEndHistoryTests(unittest.TestCase):
         rows = parse_scorecard(SCORECARD, "https://www.pcb.com.pk/match/35669.html",
                                {"bryce jackson"}, "2024-08-15")
         self.assertEqual(rows, {})
+
+    def test_verified_pcb_scorecard_upgrades_legacy_match_identity_as_one_bundle(self):
+        player = {
+            "name": "Albert Esterhuysen",
+            "recent_matches": [{
+                "date": "2025-08-15", "opponent": "Adelaide Strikers",
+                "format": "T20", "gender": "male", "match_id": "legacy-row",
+                "source": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
+                "source_url": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
+                "source_name": "Pakistan Cricket Board official scorecard",
+                "batting": {"status": "did_not_bat"},
+                "bowling": {"wickets": 1, "runs": 18, "overs": "4.0"},
+            }],
+        }
+        fresh = {
+            "date": "2025-08-15", "match_date": "2025-08-15",
+            "opponent": "Adelaide Strikers", "format": "T20", "gender": "male",
+            "match_id": "pcb_top_end_36199",
+            "source": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
+            "source_url": "https://www.pcb.com.pk/match_detail.php?match_id=36199",
+            "source_name": "Pakistan Cricket Board official scorecard",
+            "player_name": "Albert Esterhuysen",
+            "fetched_at": "2026-12-29T10:00:00+00:00",
+            "content_sha256": "test",
+            "batting": {"status": "did_not_bat"},
+            "bowling": {"wickets": 1, "runs": 18, "overs": "4.0"},
+        }
+        raw = b"official PCB scorecard for Albert Esterhuysen"
+        fresh["verification"] = build_verification(
+            "pcb", fresh["source"], raw, fresh["fetched_at"], fresh,
+            "Albert Esterhuysen",
+        )
+        merge_player(player, [fresh])
+        self.assertEqual(len(player["recent_matches"]), 1)
+        self.assertEqual(player["recent_matches"][0]["match_id"], "pcb_top_end_36199")
+        self.assertTrue(verify_record(player["recent_matches"][0], "Albert Esterhuysen")[0])
 
     def test_merges_same_match_without_duplicate_and_keeps_source(self):
         player = {"recent_matches": [{
