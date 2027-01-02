@@ -556,6 +556,117 @@ def _fetch_cricket_australia_published_squads(url, target, expected):
     }
 
 
+
+class OfficialTeamArticleTextParser(HTMLParser):
+    """Extract readable text from official club squad articles."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        value = " ".join(str(data or "").split())
+        if value:
+            self.parts.append(value)
+
+
+def _fetch_official_team_site_squad(url, target, team, opponent):
+    """Fetch one team's own official squad article and bind it to this fixture."""
+    from urllib.parse import urlparse
+
+    parsed = urlparse(str(url or "").strip())
+    host = (parsed.hostname or "").casefold()
+    allowed_hosts = {
+        "Sydney Thunder": {"sydneythunder.com.au", "www.sydneythunder.com.au"},
+        "Perth Scorchers": {"perthscorchers.com.au", "www.perthscorchers.com.au"},
+    }
+    if (parsed.scheme != "https" or host not in allowed_hosts.get(team, set())
+            or not (parsed.path or "").startswith("/news/")):
+        raise SystemExit(f"Squad refresh: {team} source is not its approved official team-news page.")
+
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; CricketResearchBot/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if getattr(response, "status", 200) != 200:
+                raise RuntimeError(f"HTTP {response.status}")
+            html = response.read().decode("utf-8", errors="replace")
+    except Exception as exc:
+        raise SystemExit(f"Squad refresh: official {team} article fetch failed: {exc}") from exc
+
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+    title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", title_match.group(1)))).strip() if title_match else ""
+    parser = OfficialTeamArticleTextParser()
+    parser.feed(html)
+    plain = " ".join(parser.parts)
+    page_norm = norm(plain)
+    if norm(team) not in page_norm or norm(opponent) not in page_norm:
+        raise SystemExit(f"Squad refresh: official {team} article does not identify both fixture teams.")
+
+    try:
+        target_date = datetime.strptime(str(target.get("date") or ""), "%Y-%m-%d")
+    except ValueError as exc:
+        raise SystemExit("Squad refresh: configured fixture date is invalid.") from exc
+    day = str(target_date.day)
+    month = target_date.strftime("%B")
+    date_matches = (
+        norm(f"{day} {month}") in page_norm
+        or norm(f"{month} {day}") in page_norm
+        or norm(f"{day} {month[:3]}") in page_norm
+        or norm(f"{month[:3]} {day}") in page_norm
+    )
+    if not date_matches:
+        raise SystemExit(f"Squad refresh: official {team} article does not identify the configured match date.")
+
+    if "sydney" not in page_norm or not (
+        "engiestadium" in page_norm or "sydneyshowgroundstadium" in page_norm
+    ):
+        raise SystemExit(f"Squad refresh: official {team} article does not identify ENGIE Stadium in Sydney.")
+
+    if norm(team) == norm("Sydney Thunder"):
+        marker = re.search(
+            r"Sydney Thunder\s+squad\s+v\s+Perth Scorchers\s*:?(.*?)(?:\bINS\s*:|\bOUTS\s*:)",
+            plain, flags=re.I | re.S,
+        )
+        if not marker:
+            raise SystemExit("Squad refresh: Sydney Thunder article has no exact Thunder-v-Scorchers squad block.")
+        names = [
+            re.sub(r"\s+", " ", match.group(1)).strip()
+            for match in re.finditer(
+                r"([A-Z][A-Za-z.'’ -]{1,60}?)\s*(?:\(C\)\s*)?\(\d+\)",
+                marker.group(1),
+            )
+        ]
+    else:
+        marker = re.search(
+            r"Perth Scorchers\s+\d+\s*-\s*player\s+squad\s+for\s+the\s+clash\s+with\s+Sydney Thunder\s*:\s*(.*?)(?:\bIN\s*:|\bOUT\s*:)",
+            plain, flags=re.I | re.S,
+        )
+        if not marker:
+            raise SystemExit("Squad refresh: Perth Scorchers article has no exact Thunder-match squad block.")
+        names = []
+        for raw in marker.group(1).split(","):
+            name = re.sub(r"\([^)]*\)", "", raw).replace("©", "").strip()
+            name = re.sub(r"\s+", " ", name)
+            if name:
+                names.append(name)
+
+    names = [re.sub(r"\s+", " ", name).strip() for name in names if name]
+    if len(names) < 11 or len(names) > 30 or len({norm(name) for name in names}) != len(names):
+        raise SystemExit(f"Squad refresh: official {team} squad is incomplete or contains duplicate names.")
+
+    return names, {
+        "provider": "Official team website",
+        "team": team,
+        "opponent": opponent,
+        "source_url": url,
+        "page_title": title,
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "team_count": len(names),
+    }
+
+
 def fetch_live_published_squads(url, target, expected):
     """Try configured and explicitly listed live sources for this exact fixture.
 
@@ -683,8 +794,6 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     team_sources = {team: str(squad_sources.get(team) or source).strip() for team in expected}
     if any(not value.startswith("https://") for value in team_sources.values()):
         raise SystemExit("Fixture squad loader: each team squad source must be HTTPS.")
-    if any(value != source for value in team_sources.values()):
-        raise SystemExit("Fixture squad loader: per-team source URLs must agree with the single configured match-squads page.")
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
     target_for_squad = dict(target)
@@ -692,15 +801,44 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         target.get("squad_fallback_sources") or fixture.get("squad_fallback_sources") or []
     )
     try:
-        live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
-        live_evidence["live_refresh_verified"] = True
-        live_evidence["snapshot_verified"] = False
+        if len(set(team_sources.values())) > 1:
+            # Use the official team publisher for each roster independently.
+            # A single match-preview article can contain editorial squad errors
+            # for one side, so never silently substitute one team's roster for
+            # the other team's own published list.
+            live_squads = {}
+            team_evidence = {}
+            for team in expected:
+                opponent = expected[1] if team == expected[0] else expected[0]
+                names, evidence = _fetch_official_team_site_squad(
+                    team_sources[team], target_for_squad, team, opponent
+                )
+                live_squads[team] = names
+                team_evidence[team] = evidence
+            live_evidence = {
+                "provider": "Official team websites",
+                "source_urls": team_sources,
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+                "team_counts": {team: len(names) for team, names in live_squads.items()},
+                "team_evidence": team_evidence,
+                "live_refresh_verified": True,
+                "snapshot_verified": False,
+            }
+        else:
+            live_squads, live_evidence = fetch_live_published_squads(source, target_for_squad, expected)
+            live_evidence["live_refresh_verified"] = True
+            live_evidence["snapshot_verified"] = False
     except SystemExit as live_error:
         # The explicit snapshot fallback is restricted to the pre-research
-        # published-squad staging pass. Post-XI filtering never substitutes a
-        # cached squad snapshot for a live, exact-fixture refresh.
+        # published-squad staging pass. Separate team-site sources must each
+        # succeed independently; a combined snapshot cannot prove both sides.
         if not preserve_published_squads:
             raise
+        if len(set(team_sources.values())) > 1:
+            raise SystemExit(
+                "Squad refresh: at least one independent official team squad source failed; "
+                "refusing to substitute a combined or stale roster. " + str(live_error)
+            ) from live_error
         live_squads, live_evidence = load_verified_fixture_squad_snapshot(
             fixture, target, expected, live_error
         )
