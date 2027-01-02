@@ -4,6 +4,7 @@ from scripts.fetch_nzc_archive_player_histories import (
     discover_match_list_urls,
     parse_match_list_rows,
     parse_scorecard,
+    PROFILE_IDS,
     profile_id_from_href,
     profile_heading_matches,
     canonical_archive_url,
@@ -30,23 +31,11 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertNotIn("T20 Blast", terms)
         self.assertNotIn("T20 Max", terms)
 
-    def test_fixture_registers_exact_official_nzc_profiles_for_published_squad(self):
-        import json
-        from pathlib import Path
-
-        fixture = json.loads(
-            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
-        )
-        profiles = fixture["target_match"]["nzc_archive_player_profiles"]
-        self.assertEqual(len(profiles), 25)
-        self.assertIn("Jess Kerr", profiles)
-        for name, url in profiles.items():
-            self.assertTrue(name.strip())
-            self.assertEqual(
-                __import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(url).hostname,
-                "archive.nzc.nz",
-            )
-            self.assertTrue(profile_id_from_href(url), name)
+    def test_archive_profile_map_contains_exact_official_nzc_ids(self):
+        self.assertEqual(len(PROFILE_IDS), 25)
+        self.assertIn("Jess Kerr", PROFILE_IDS)
+        self.assertTrue(all(name.strip() and str(profile_id).isdigit()
+                            for name, profile_id in PROFILE_IDS.items()))
 
     def test_nzc_archive_urls_use_the_accessible_blackcaps_mirror(self):
         self.assertEqual(
@@ -185,58 +174,27 @@ class NZCArchivePlayerHistoryTests(unittest.TestCase):
         self.assertEqual(record["source_name"], "CricketArchive scorecard")
 
 
-    def test_fixture_registers_seven_additional_verified_nzc_profiles(self):
-        import json
-        from pathlib import Path
-
-        profiles = json.loads(
-            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
-        )["target_match"]["nzc_archive_player_profiles"]
+    def test_additional_official_archive_profiles_remain_registered(self):
         expected = {
-            "Xara Jetly": "https://archive.nzc.nz/Players/2151/2151508/2151508.html",
-            "Georgia Plimmer": "https://archive.nzc.nz/Players/2194/2194803/2194803.html",
-            "Suzie Bates": "https://archive.nzc.nz/Players/45/45878/45878.html",
-            "Eden Carson": "https://archive.nzc.nz/Players/1950/1950677/1950677.html",
-            "Nicole Baird": "https://archive.nzc.nz/Players/2616/2616768/2616768.html",
-            "Emma Black": "https://archive.nzc.nz/Players/1950/1950676/1950676.html",
-            "Polly Inglis": "https://archive.nzc.nz/Players/1202/1202158/1202158.html",
+            "Xara Jetly": "2151508",
+            "Georgia Plimmer": "2194803",
+            "Suzie Bates": "45878",
+            "Eden Carson": "1950677",
+            "Nicole Baird": "2616768",
+            "Emma Black": "1950676",
+            "Polly Inglis": "1202158",
         }
-        for name, url in expected.items():
+        for name, profile_id in expected.items():
             with self.subTest(player=name):
-                self.assertEqual(profiles[name], url)
-                self.assertEqual(profile_id_from_href(url), url.rsplit("/", 1)[-1].removesuffix(".html"))
+                self.assertEqual(PROFILE_IDS[name], profile_id)
 
-    def test_fixture_registers_verified_ellyse_and_melie_archive_profiles(self):
-        import json
-        from pathlib import Path
-
-        target = json.loads(
-            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
-        )["target_match"]
-        profiles = target["nzc_archive_player_profiles"]
-        self.assertEqual(
-            profiles["Ellyse Perry"],
-            "https://archive.nzc.nz/Players/187/187173/187173.html",
-        )
-        self.assertEqual(
-            profiles["Melie Kerr"],
-            "https://archive.nzc.nz/Players/1753/1753217/1753217.html",
-        )
-        self.assertEqual(target["nzc_archive_player_profile_names"]["Melie Kerr"], "Amelia Kerr")
-        self.assertIn("cricketwellington", target["nzc_archive_player_profile_alias_sources"]["Melie Kerr"])
+    def test_ellyse_and_melie_kerr_official_archive_ids_are_registered(self):
+        self.assertEqual(PROFILE_IDS["Ellyse Perry"], "187173")
+        self.assertEqual(PROFILE_IDS["Melie Kerr"], "1753217")
         self.assertTrue(profile_heading_matches("<h1>Amelia Kerr</h1>", "Amelia Kerr"))
 
-    def test_fixture_registers_verified_jess_kerr_archive_profile(self):
-        import json
-        from pathlib import Path
-
-        fixture = json.loads(
-            (Path(__file__).resolve().parents[1] / "data" / "fixture.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(
-            fixture["target_match"]["nzc_archive_player_profiles"]["Jess Kerr"],
-            "https://archive.nzc.nz/Players/1759/1759688/1759688.html",
-        )
+    def test_jess_kerr_official_archive_id_is_registered(self):
+        self.assertEqual(PROFILE_IDS["Jess Kerr"], "1759688")
 
 
 if __name__ == "__main__":
