@@ -26,7 +26,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.history_verification import build_verification, verified_records
+try:
+    from scripts.history_verification import build_verification, verified_records
+except ModuleNotFoundError:
+    from history_verification import build_verification, verified_records
 
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
