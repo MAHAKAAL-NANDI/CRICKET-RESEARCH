@@ -11,6 +11,7 @@ PROVIDER_HOSTS = {
     "cricclubs": {"cricclubs.com"},
     "cricsheet": {"cricsheet.org", "www.cricsheet.org"},
     "cricbuzz": {"cricbuzz.com", "www.cricbuzz.com", "m.cricbuzz.com"},
+    "pcb": {"pcb.com.pk", "www.pcb.com.pk"},
     "espncricinfo": {"espncricinfo.com", "www.espncricinfo.com", "cricinfo.com", "www.cricinfo.com"},
 }
 
