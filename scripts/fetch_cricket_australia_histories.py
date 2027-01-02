@@ -8,9 +8,9 @@ except ImportError:
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime,timezone,timedelta
 try:
-    from scripts.history_verification import verify_record, verified_records
+    from scripts.history_verification import build_verification, verify_record, verified_records
 except ImportError:
-    from history_verification import verify_record, verified_records
+    from history_verification import build_verification, verify_record, verified_records
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -172,7 +172,7 @@ def parse(f,card,wanted,target_date,raw_bytes=None,source_url=None,fetched_at=No
         row_match_id="ca_fixture_"+mid
         row={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":row_source,"match_id":row_match_id,"source_name":"Cricket Australia official scorecard","player_name":wanted[k],"batting":e["batting"],"bowling":e["bowling"]}
         if isinstance(raw_bytes,(bytes,bytearray)) and raw_bytes and fetched_at:
-            row["verification"]={"provider":"cricket_australia","source_url":row_source,"content_sha256":hashlib.sha256(bytes(raw_bytes)).hexdigest(),"retrieved_at":fetched_at,"match_id":row_match_id,"player_name":wanted[k],"opponent":opponent,"date":date,"format":"T20"}
+            row["verification"]=build_verification("cricket_australia",row_source,raw_bytes,fetched_at,row,wanted[k])
             if not verify_record(row,wanted[k])[0]:
                 row.pop("verification",None)
         out[k]=row
@@ -203,7 +203,7 @@ def merge(player,incoming):
         srcs=old.setdefault("sources",[])
         for src in (old.get("source"),fresh.get("source")):
             if src and src not in srcs: srcs.append(src)
-        for field in ("opponent","competition","venue","format","source","match_id","source_name"):
+        for field in ("opponent","competition","venue","format","source","match_id","source_name","verification"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
         for field in ("batting","bowling"):
             current,new=old.get(field) or {},fresh.get(field) or {}
