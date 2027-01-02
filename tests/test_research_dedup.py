@@ -380,8 +380,8 @@ class CricsheetRefreshRunTests(unittest.TestCase):
         with zipfile.ZipFile(buffer,"w") as archive:
             archive.writestr("m1.json",json.dumps(_tied_match()))
         data={
-            "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","format":"T20",
-                            "venue":"Dubai International Cricket Stadium"},
+            "target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","time":"20:00 IST",
+                            "format":"T20","venue":"Dubai International Cricket Stadium"},
             "teams":[],"h2h_last_5":[_h2h_row(STALE)],
             "cricsheet_history_version":16,"cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",
             "cricsheet_history_xi_verified":False,
@@ -390,8 +390,10 @@ class CricsheetRefreshRunTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/"research.json"
+            fixture_path=Path(folder)/"fixture.json"
             path.write_text(json.dumps(data),encoding="utf-8")
-            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), patch.object(collector,"fetch_register_rows",return_value=[]), patch.object(collector,"fetch_archive",return_value=buffer.getvalue()) as fetch, patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":force}):
+            fixture_path.write_text(json.dumps({"target_match":data["target_match"]}),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"FIXTURE",fixture_path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), patch.object(collector,"fetch_register_rows",return_value=[]), patch.object(collector,"fetch_archive",return_value=buffer.getvalue()) as fetch, patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":force}):
                 collector.main()
             return fetch.called, json.loads(path.read_text(encoding="utf-8"))
 
@@ -453,8 +455,10 @@ class CricsheetDownloadFailureTests(unittest.TestCase):
         import fetch_cricsheet_histories as collector
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/"research.json"
+            fixture_path=Path(folder)/"fixture.json"
             path.write_text(json.dumps(data),encoding="utf-8")
-            with patch.object(collector,"DATA",path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), \
+            fixture_path.write_text(json.dumps({"target_match":data["target_match"]}),encoding="utf-8")
+            with patch.object(collector,"DATA",path), patch.object(collector,"FIXTURE",fixture_path), patch.object(collector,"ARCHIVES",list(collector.ARCHIVES)), \
                  patch.object(collector,"fetch_register_rows",return_value=[]), \
                  patch.object(collector,"fetch_archive",**fetch_behaviour) as fetch, \
                  patch.dict(os.environ,{"FORCE_HISTORY_REFRESH":""}), redirect_stdout(io.StringIO()):
