@@ -364,6 +364,11 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         )
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["rileykingsell"], ("1431003", "riley-kingsell"))
         self.assertTrue(all(cricbuzz._verified_history_record(row, "male", "2027-01-03") for row in youth))
+        from history_provenance import canonicalize_history_record, is_complete_history_provenance
+        self.assertTrue(all(
+            is_complete_history_provenance(canonicalize_history_record(row))
+            for row in youth
+        ))
         existing = []
         for index, day in enumerate([
             "2026-12-02", "2026-11-15", "2026-10-24", "2026-10-12",
