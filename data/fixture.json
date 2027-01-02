@@ -6,28 +6,59 @@
     "time": "13:45 IST",
     "local_time": "19:15 AEDT",
     "timezone": "Asia/Kolkata",
+    "local_timezone": "Australia/Sydney",
     "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney",
     "format": "T20",
     "gender": "men",
     "competition": "KFC Big Bash League 2026-27 (BBL|16)",
     "match_number": "21st Match",
+    "cricket_australia_match_id": "40739",
+    "squad_source_url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
     "sources": [
       "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+      "https://www.sydneythunder.com.au/news/4629908/thunders-squad-confirmed-for-welcome-match",
       "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-      "https://www.cricket.com.au/matches/series/CA%3A4691"
-    ],
-    "local_timezone": "Australia/Sydney",
-    "squad_source_url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner"
+      "https://www.cricket.com.au/matches/CA%3A40739/sydney-thunder-men-perth-scorchers-men-kfc-bbl-16"
+    ]
   },
-  "sources": [
-    "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-    "https://www.cricket.com.au/matches/series/CA%3A4691"
-  ],
-  "squad_source_status": "published_squads_available",
+  "squad_source_status": "published_squads_verified",
   "squad_source": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
   "squad_sources": {
-    "Sydney Thunder": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+    "Sydney Thunder": "https://www.sydneythunder.com.au/news/4629908/thunders-squad-confirmed-for-welcome-match",
     "Perth Scorchers": "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption"
+  },
+  "squads": {
+    "Sydney Thunder": [
+      "David Warner",
+      "Wes Agar",
+      "Tom Andrews",
+      "Cameron Bancroft",
+      "James Bazley",
+      "Sam Billings",
+      "Trent Boult",
+      "Hugo Burdon",
+      "Lockie Ferguson",
+      "Matthew Gilkes",
+      "Chris Green",
+      "Aidan O'Connor",
+      "Daniel Sams",
+      "Tanveer Sangha"
+    ],
+    "Perth Scorchers": [
+      "Ashton Turner",
+      "Ashton Agar",
+      "Mahli Beardman",
+      "Cooper Connolly",
+      "Zak Crawley",
+      "Joel Curtis",
+      "Aneurin Donald",
+      "Albert Esterhuysen",
+      "Aaron Hardie",
+      "Calvin Harrison",
+      "Will Malajczuk",
+      "Mitch Marsh",
+      "Lance Morris",
+      "Joel Paris"
+    ]
   }
 }
