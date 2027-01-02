@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.history_provenance import canonicalize_history_record, is_complete_history_provenance
-from scripts.history_verification import build_verification
+from scripts.history_verification import build_verification, verified_records
 from scripts.validate_research_ready import validate_player_history_coverage
 
 from scripts.fetch_espn_player_histories import (
@@ -534,28 +534,12 @@ def canonical_gender(value):
     return ""
 
 
-def verified_t20_history_count(records, target_date, target_gender):
-    """Count unique, sourced, pre-fixture T20-family rows that pass the history gate."""
-    seen = set()
-    for row in records or []:
-        if not isinstance(row, dict):
-            continue
-        match_id = str(row.get("match_id") or "").strip()
-        date = str(row.get("date") or "").strip()
-        source = str(row.get("source_url") or row.get("source") or "").strip()
-        if (not match_id or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
-                or date >= str(target_date) or not source.startswith("https://")):
-            continue
-        if canonical_t20_format(row.get("format")) not in {"T20", "T20I", "IT20"}:
-            continue
-        if canonical_gender(row.get("gender")) != target_gender:
-            continue
-        if not (isinstance(row.get("batting"), dict) and row.get("batting")
-                and isinstance(row.get("bowling"), dict) and row.get("bowling")):
-            continue
-        seen.add(match_id)
-    return len(seen)
-
+def verified_t20_history_count(records, target_date, target_gender, player_name=None):
+    """Count only rows passing shared fetched-byte verification and T20 gates."""
+    return len(verified_records(
+        records or [], player_name, before_date=target_date,
+        target_gender=target_gender,
+    ))
 
 def merge_history_records(existing, incoming, verified_at=None):
     """Merge only scorecard rows with complete, canonical provenance and figures."""
@@ -669,7 +653,7 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     )
     player["recent_matches"] = ordered
     player["history_required_records"] = 10
-    verified_count = verified_t20_history_count(ordered, target_date, target_gender)
+    verified_count = verified_t20_history_count(ordered, target_date, target_gender, name)
     player["history_verified_records"] = verified_count
     if verified_count == 10:
         player["history_status"] = "complete_last_10"
@@ -923,7 +907,7 @@ def main(searcher=None, fetcher=None):
             if (player.get("history_status") == "complete_career_under_10"
                     and short_career_valid is True):
                 continue
-            if verified_t20_history_count(records, target_date, target_gender) >= 10:
+            if verified_t20_history_count(records, target_date, target_gender, name) >= 10:
                 continue
             name = str(player.get("name") or "Unknown")
             source_errors = []
@@ -936,7 +920,7 @@ def main(searcher=None, fetcher=None):
                 )
             except Exception as exc:
                 source_errors.append("Cricbuzz: " + str(exc))
-            current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender)
+            current_count = verified_t20_history_count(player.get("recent_matches") or [], target_date, target_gender, name)
             if current_count < 10:
                 try:
                     espn_count = collect_player_history(
