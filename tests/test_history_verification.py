@@ -37,6 +37,16 @@ class HistoryVerificationTests(unittest.TestCase):
         self.assertEqual(row["verification"]["content_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertTrue(verify_record(row, "Test Player")[0])
 
+    def test_tampered_retained_bytes_fail_hash_verification(self):
+        row = make_row()
+        row["verification"]["content_base64"] = "eyJ0YW1wZXJlZCI6dHJ1ZX0="
+        self.assertFalse(verify_record(row, "Test Player")[0])
+
+    def test_missing_retained_bytes_fail_closed(self):
+        row = make_row()
+        row["verification"].pop("content_base64")
+        self.assertFalse(verify_record(row, "Test Player")[0])
+
     def test_missing_evidence_is_unverified(self):
         row = make_row()
         row.pop("verification")
