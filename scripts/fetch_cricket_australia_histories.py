@@ -71,8 +71,13 @@ def competitions(payload):
         label=row.get("name") or row.get("competitionName") or ""
         game_type=row.get("gameType") or {}
         formats=row.get("formats") or []
-        format_names=[str(game_type.get("name") or "")]
-        format_names.extend(str(item.get("displayName") or item.get("associatedMatchType") or item.get("seriesFormatName") or "") for item in formats)
+        game_type_name = game_type.get("name") if isinstance(game_type, dict) else game_type
+        format_names=[str(game_type_name or "")]
+        for item in formats:
+            if isinstance(item, dict):
+                format_names.append(str(item.get("displayName") or item.get("associatedMatchType") or item.get("seriesFormatName") or ""))
+            else:
+                format_names.append(str(item or ""))
         supported_formats = sorted({canonical_match_format(item) for item in format_names} - {""})
         if (cid and supported_formats and row.get("isWomensCompetition") is not True
                 and is_supported_mens_t20_competition(label)):
