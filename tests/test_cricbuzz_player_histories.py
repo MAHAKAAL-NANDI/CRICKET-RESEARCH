@@ -246,7 +246,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertIn("needs.detect-changed-slots.outputs.slot2 == 'true'", workflow)
 
     def test_profile_history_falls_back_to_www_and_fetches_verified_scorecard(self):
-        scorecard_url = "https://www.cricbuzz.com/live-cricket-scorecard/159243/calvin-harrison"
+        scorecard_url = "/live-cricket-scorecard/159243/calvin-harrison"
         batting = f"""
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
         <tr><td><a href="{scorecard_url}">22(15)</a></td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
@@ -368,7 +368,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             cricbuzz.fetch = original
 
     def test_profile_records_preserve_womens_target_gender(self):
-        scorecard_url = "https://www.cricbuzz.com/live-cricket-scorecard/159243/sample-player"
+        scorecard_url = "/live-cricket-scorecard/159243/sample-player"
         batting = f"""
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
         <tr><td><a href="{scorecard_url}">20(15)</a></td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
