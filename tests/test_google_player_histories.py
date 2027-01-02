@@ -1,5 +1,6 @@
 import unittest
 import json
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, merge_history_records, collection_failure_reason,
-    google_search_fetch,
+    google_search_fetch, main as google_main,
 )
 from scripts.history_verification import build_verification, verify_record
 
@@ -42,6 +43,47 @@ def parsed_espn_scorecard(match_id="98765", gender="male", fmt="T20"):
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_main_checks_each_players_verified_history_using_its_own_name(self):
+        records = []
+        for index in range(1, 11):
+            row = {
+                "date": f"2026-12-{index:02d}",
+                "match_date": f"2026-12-{index:02d}",
+                "opponent": f"Opponent {index}",
+                "format": "T20",
+                "gender": "male",
+                "match_id": f"cricbuzz_scorecard:{index}",
+                "source": f"https://www.cricbuzz.com/api/mcenter/scorecard/{index}",
+                "source_url": f"https://www.cricbuzz.com/api/mcenter/scorecard/{index}",
+                "source_name": "Cricbuzz scorecard",
+                "fetched_at": "2026-12-29T10:00:00+00:00",
+                "batting": {"runs": index},
+                "bowling": {"status": "did_not_bowl"},
+            }
+            row["verification"] = build_verification(
+                "cricbuzz", row["source"], f'{{"scorecard":{index}}}'.encode(),
+                row["fetched_at"], row, "Ready Player",
+            )
+            records.append(row)
+        data = {
+            "target_match": {
+                "team_1": "Team A", "team_2": "Team B",
+                "date": "2026-12-30", "format": "T20", "gender": "male",
+            },
+            "teams": [{"name": "Team A", "players": [{
+                "name": "Ready Player", "history_status": "partial_verified_history",
+                "recent_matches": records,
+            }]}],
+        }
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "research.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch("scripts.fetch_google_player_histories.DATA", path):
+                self.assertEqual(google_main(), 0)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["google_player_history_failures"], {})
+        self.assertEqual(saved["teams"][0]["players"][0]["history_verified_records"], 10)
+
     def test_google_429_uses_bounded_retry_after_then_recovers(self):
         calls = []
         waits = []
