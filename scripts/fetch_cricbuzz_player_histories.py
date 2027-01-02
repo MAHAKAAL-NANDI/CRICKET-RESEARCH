@@ -20,8 +20,14 @@ DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
-HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "YTEST": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "YODI": "ODI", "ODM": "ODI", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
-HISTORY_FORMATS = {"TEST", "ODI", "T20", "T20I", "IT20"}
+HISTORY_FORMAT_ALIASES = {
+    "FC": "TEST", "FIRST CLASS": "TEST", "YTEST": "TEST", "TEST": "TEST",
+    "WTEST": "WTEST", "LIST A": "ODI", "ONE DAY": "ODI", "YODI": "ODI",
+    "ODM": "ODI", "ODI": "ODI", "WODI": "WODI",
+    "T20": "T20", "T20I": "T20I", "IT20": "IT20",
+    "WT20": "WT20", "WT20I": "WT20I", "W-T20": "W-T20", "W-T20I": "W-T20I",
+}
+HISTORY_FORMATS = {"TEST", "ODI", "T20", "T20I", "IT20", "WTEST", "WODI", "WT20", "WT20I", "W-T20", "W-T20I"}
 KNOWN_EYESCORES_T20_RECORDS = {
     "seshnienaidu": [
         {
