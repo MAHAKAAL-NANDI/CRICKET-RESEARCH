@@ -330,6 +330,13 @@ def run_sequential_domain_research(*, research: dict, searcher=google_search, pa
             for row in evidence if isinstance(row, dict)}
     register = research.get("google_missing_data_register") or {}
     domains_checked = []
+    research["google_domain_research"] = {
+        "policy": "google_search_sequential_50_domain_discovery_only",
+        "max_domains": MAX_DOMAINS, "domains_checked": [],
+        "evidence": evidence, "incomplete_sections": missing_sections(research),
+        "conflicts": evidence_conflicts(evidence),
+        "report_data_promoted": False, "checked_at": now_iso(),
+    }
     started = clock()
     for ordinal, domain in enumerate(domains, 1):
         if clock() - started >= budget_seconds:
