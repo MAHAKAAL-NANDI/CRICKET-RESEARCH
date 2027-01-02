@@ -593,7 +593,21 @@ def merge_history_records(existing, incoming, verified_at=None):
                     if value not in (None, "") and old_stats.get(stat) in (None, ""):
                         old_stats[stat] = value
             current[field] = old_stats
-    return sorted(merged.values(), key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)[:10]
+    # Prefer byte-verified scorecards before applying the ten-record report
+    # window. Otherwise ten newer legacy/profile rows can crowd out verified
+    # Google discoveries and keep the player's history falsely incomplete.
+    values = list(merged.values())
+    verified = [
+        row for row in values
+        if verify_record(
+            row,
+            row.get("player_name") or (row.get("verification") or {}).get("player_name"),
+        )[0]
+    ]
+    unverified = [row for row in values if row not in verified]
+    verified.sort(key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)
+    unverified.sort(key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)
+    return (verified + unverified)[:10]
 
 
 def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", target_match=None, searcher=None, fetcher=None):
