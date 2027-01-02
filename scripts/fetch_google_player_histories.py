@@ -640,6 +640,41 @@ def merge_history_records(existing, incoming, verified_at=None):
     return (verified + unverified)[:10]
 
 
+def cricbuzz_profile_scorecard_candidates(player_name, target_date, target_gender="male", fetcher=None):
+    """Use a verified Cricbuzz profile's all-matches tables when Google is blocked."""
+    from scripts.fetch_cricbuzz_player_histories import KNOWN_PROFILE_LINKS, make_profile_records
+
+    known = KNOWN_PROFILE_LINKS.get(norm(player_name))
+    if not known:
+        return []
+    player_id, slug = known
+    profile_rows = make_profile_records(
+        player_id, slug, player_name, target_date, [],
+        target_gender=target_gender, fetcher=fetcher,
+    )
+    candidates = []
+    seen = set()
+    for row in profile_rows:
+        scorecard_url = str(row.get("scorecard_url") or "").strip()
+        if not scorecard_url:
+            continue
+        path = urllib.parse.urlsplit(scorecard_url).path
+        match = re.search(r"/(?:live-cricket-scorecard|scorecard)/(\\d+)(?:/|$)", path)
+        if not match:
+            continue
+        match_id = match.group(1)
+        if match_id in seen:
+            continue
+        seen.add(match_id)
+        candidates.append({
+            "match_id": match_id,
+            "player_id": str(player_id),
+            "scorecard_url": scorecard_url,
+            "discovery_source": "Cricbuzz verified player profile match history",
+        })
+    return candidates
+
+
 def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", target_match=None, searcher=None, fetcher=None):
     name = str(player.get("name") or "").strip()
     if not name:
@@ -660,9 +695,22 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         discovered = []
         errors.append("Google discovery: " + str(exc)[:300])
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
-    candidates = merge_known_scorecard_candidates(name, discovered, target_date)
-    print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
-          f"{len(candidates) - len(discovered)} verified fallback IDs.")
+    profile_candidates = []
+    if player_id:
+        try:
+            profile_candidates = cricbuzz_profile_scorecard_candidates(
+                name, target_date, target_gender, fetcher=fetcher,
+            )
+        except Exception as exc:
+            errors.append("Cricbuzz profile-history fallback: " + str(exc)[:300])
+            print(f"Cricbuzz profile-history fallback unavailable for {name}: {str(exc)[:180]}")
+    all_discovered = list(discovered or []) + profile_candidates
+    candidates = merge_known_scorecard_candidates(name, all_discovered, target_date)
+    print(
+        f"Google/Cricbuzz scorecard discovery for {name}: "
+        f"{len(discovered)} Google IDs + {len(profile_candidates)} profile-history IDs + "
+        f"{len(candidates) - len(all_discovered)} fixture fallback IDs."
+    )
     fresh = []
     for candidate in candidates:
         match_id = candidate["match_id"]
