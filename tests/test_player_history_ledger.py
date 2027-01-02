@@ -195,6 +195,35 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
                 self.assertFalse(ok, field)
                 self.assertIn(field + " mismatch", reason)
 
+    def test_writer_and_validator_share_six_field_fixture_binding(self):
+        data = {
+            "target_match": {
+                "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+                "date": "2027-01-03", "venue": "Manuka Oval",
+                "time": "13:45 IST", "format": "T20",
+            },
+            "teams": [
+                {"name": team, "players": [{
+                    "name": f"{team} Player",
+                    "recent_matches": make_records(10),
+                    "history_status": "complete_last_10",
+                    "history_required_records": 10,
+                }]}
+                for team in ("Sydney Sixers", "Adelaide Strikers")
+            ],
+        }
+        refresh_player_history_ledger(data, "2027-01-02T00:00:00Z")
+        valid, reason = validate_player_history_ledger(data)
+        self.assertTrue(valid, reason)
+
+        for field in ledger_module.FIXTURE_FIELDS:
+            with self.subTest(mutated_field=field):
+                changed = json.loads(json.dumps(data))
+                changed["target_match"][field] = "mutated fixture value"
+                valid, reason = validate_player_history_ledger(changed)
+                self.assertFalse(valid)
+                self.assertIn("different fixture or is missing", reason)
+
     def test_wellington_to_sydney_fixture_swap_fails_closed_without_rewriting_research_file(self):
         stale_research = {
             "target_match": {
