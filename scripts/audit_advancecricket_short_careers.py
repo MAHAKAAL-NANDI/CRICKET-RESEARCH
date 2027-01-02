@@ -65,7 +65,7 @@ def fetch(url):
         return response.read()
 
 
-def profile_t20_total(html, player_name):
+def profile_t20_total(html, player_name, source_url=''):
     parser = VisibleTextParser()
     raw = html.decode("utf-8", "replace") if isinstance(html, bytes) else str(html)
     parser.feed(raw)
@@ -75,7 +75,7 @@ def profile_t20_total(html, player_name):
 
     # CricketArchive's career table is structured differently from AdvanceCricket.
     # Read only the Twenty20 batting/fielding section and its team appearance row.
-    if "cricketarchive.com" in (urlsplit(str(html if isinstance(html, str) else "")).hostname or "").casefold():
+    if "cricketarchive.com" in (urlsplit(str(source_url or "")).hostname or "").casefold():
         section_match = re.search(
             r"Twenty20 Career Batting and Fielding(.*?)(?:Big Bash League Career|First-Class Career|List A Career|$)",
             visible, re.I,
@@ -85,7 +85,7 @@ def profile_t20_total(html, player_name):
         section = section_match.group(1)
         counts = [
             int(value) for value in re.findall(
-                r"(?:Perth Scorchers|[A-Z][A-Za-z .&'-]+?)\\s+(\\d+)\\s+\\d+\\s+\\d+\\s+\\d+",
+                r"Perth Scorchers\s+(\d+)\s+\d+\s+\d+\s+\d+",
                 section,
             )
         ]
@@ -96,7 +96,7 @@ def profile_t20_total(html, player_name):
 
     formats = "|".join(sorted(T20_FORMATS, key=len, reverse=True))
     pattern = re.compile(
-        r"\\bIn\\s+(" + formats + r"),\\s*(.*?)\\s+has\\s+played\\s+(\\d+)\\s+matches\\b",
+        r"\bIn\s+(" + formats + r"),\s*(.*?)\s+has\s+played\s+(\d+)\s+matches\b",
         re.I,
     )
     counts = {}
@@ -258,7 +258,7 @@ def audit_player(player, target_date, snapshot=None):
     else:
         try:
             html = fetch(profile_url)
-            profile_total, format_counts = profile_t20_total(html, name)
+            profile_total, format_counts = profile_t20_total(html, name, profile_url)
             if profile_total is not None:
                 profile_digest = hashlib.sha256(html).hexdigest()
         except Exception:
