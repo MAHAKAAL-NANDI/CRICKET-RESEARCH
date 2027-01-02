@@ -69,6 +69,22 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(rows[0]["batting"]["balls"], 19)
         self.assertEqual(rows[0]["competition"], "India tour of New Zealand 2026")
 
+    def test_batting_history_parser_retains_individual_scorecard_link(self):
+        html = """
+        <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
+        <tr>
+          <td><a href="/live-cricket-scorecard/167550/syt-vs-prs-17th-match">22(15)</a></td>
+          <td>Perth Scorchers</td><td>T20</td><td>Sydney</td><td>30 Dec 26</td>
+          <td>146.6</td><td>2</td><td>1</td>
+        </tr></table>
+        """
+        rows = parse_rows(html, "batting", "2027-01-02")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(
+            rows[0]["scorecard_url"],
+            "https://www.cricbuzz.com/live-cricket-scorecard/167550/syt-vs-prs-17th-match",
+        )
+
     def test_dnb_and_bowling_figures_are_preserved(self):
         batting = """
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
