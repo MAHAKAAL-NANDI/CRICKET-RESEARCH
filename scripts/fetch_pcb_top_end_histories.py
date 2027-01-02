@@ -262,41 +262,51 @@ def candidate_urls():
 
 
 def merge_player(player, incoming):
+    """Merge PCB rows without separating a match ID from its own evidence."""
     rows = list(player.get("recent_matches") or [])
+    by_key = {
+        (str(row.get("date") or ""), norm(row.get("opponent")), str(row.get("format") or "").upper()): row
+        for row in rows
+    }
+    player_name = str(player.get("name") or "")
     for fresh in incoming:
-        day = str(fresh.get("date") or "")
-        opponent = norm(fresh.get("opponent"))
-        old = next((row for row in rows
-                    if str(row.get("date") or "") == day
-                    and norm(row.get("opponent")) == opponent), None)
+        key = (str(fresh.get("date") or ""), norm(fresh.get("opponent")), str(fresh.get("format") or "").upper())
+        old = by_key.get(key)
         if old is None:
-            rows.append(fresh)
+            by_key[key] = fresh
             continue
+        old_player = old.get("player_name") or (old.get("verification") or {}).get("player_name") or player_name
+        fresh_player = fresh.get("player_name") or (fresh.get("verification") or {}).get("player_name") or player_name
+        old_valid = bool(old.get("verification")) and verify_record(old, old_player)[0]
+        fresh_valid = bool(fresh.get("verification")) and verify_record(fresh, fresh_player)[0]
+        if fresh_valid and not old_valid:
+            for field in (
+                "match_id", "player_name", "source", "source_url", "source_name",
+                "source_match_id", "content_sha256", "fetched_at", "match_date",
+                "verification",
+            ):
+                if fresh.get(field) not in (None, ""):
+                    old[field] = fresh[field]
         sources = old.setdefault("sources", [])
-        for source in (old.get("source"), fresh.get("source")):
+        for source in (old.get("source"), old.get("source_url"), fresh.get("source"), fresh.get("source_url")):
             if source and source not in sources:
                 sources.append(source)
-        for field in ("competition", "venue", "format", "gender", "source_name", "match_id"):
+        for field in ("competition", "venue", "format", "gender", "result"):
             if not old.get(field) and fresh.get(field):
                 old[field] = fresh[field]
         for field in ("batting", "bowling"):
-            current = old.get(field) or {}
+            current = dict(old.get(field) or {})
             new = fresh.get(field) or {}
             if current.get("status") and new and not new.get("status"):
-                old[field] = dict(new)
+                current = dict(new)
             else:
-                current = dict(current)
-                for key, value in new.items():
-                    if value not in (None, "") and current.get(key) in (None, ""):
-                        current[key] = value
-                old[field] = current
-    unique = {}
-    for row in rows:
-        key = (str(row.get("date") or ""), norm(row.get("opponent")))
-        unique.setdefault(key, row)
+                for stat, value in new.items():
+                    if value not in (None, "") and current.get(stat) in (None, ""):
+                        current[stat] = value
+            old[field] = current
     player["recent_matches"] = sorted(
-        unique.values(), key=lambda row: str(row.get("date") or ""), reverse=True
-    )[:10]
+        by_key.values(), key=lambda row: str(row.get("date") or ""), reverse=True
+    )
 
 
 def main():
@@ -335,8 +345,22 @@ def main():
                     continue
                 checked_urls += 1
                 successful_scorecards.add(match_id)
+                raw_bytes = html.encode("utf-8") if isinstance(html, str) else bytes(html)
+                fetched_at = datetime.now(timezone.utc).isoformat()
                 for key, record in parse_scorecard(html, url, wanted, target_date).items():
-                    found[key].append(record)
+                    player_name = str(players[key].get("name") or key)
+                    record["player_name"] = player_name
+                    record["match_date"] = record["date"]
+                    record["fetched_at"] = fetched_at
+                    record["content_sha256"] = hashlib.sha256(raw_bytes).hexdigest()
+                    record["verification"] = build_verification(
+                        "pcb", url, raw_bytes, fetched_at, record, player_name,
+                    )
+                    valid, reason = verify_record(record, player_name)
+                    if valid:
+                        found[key].append(record)
+                    else:
+                        failures.append(f"match {match_id}: {player_name} evidence rejected: {reason}")
                 break
             except Exception as exc:
                 route_errors.append(url + ": " + str(exc)[:120])
