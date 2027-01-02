@@ -67,6 +67,8 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["3196"], "Sheffield Shield 2025-26")
         self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["2686"], "One-Day Cup 2024-25")
         self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["3194"], "One-Day Cup 2025-26")
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["4688"], "One-Day Cup 2026-27")
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["4689"], "Sheffield Shield 2026-27")
 
     def test_full_and_nickname_variants_resolve_to_published_squad_names(self):
         from scripts.player_name_aliases import canonical_player_name
