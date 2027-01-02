@@ -9,6 +9,7 @@ import json
 import hashlib
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -29,6 +30,34 @@ from scripts.fetch_espn_player_histories import (
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
 GOOGLE_URL = "https://www.google.com/search?"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
+
+
+def google_search_fetch(url, fetcher=None, sleep=None, max_attempts=3):
+    """Retry transient Google 429 responses a bounded number of times.
+
+    A persistent block is raised after the bounded attempts so callers record
+    the failure instead of hammering Google across every query.
+    """
+    fetcher = fetcher or fetch
+    sleeper = sleep or time.sleep
+    attempts = max(1, int(max_attempts))
+    for attempt in range(attempts):
+        try:
+            return fetcher(url)
+        except Exception as exc:
+            code = getattr(exc, "code", None) or getattr(
+                getattr(exc, "response", None), "status_code", None
+            )
+            if code != 429 or attempt + 1 >= attempts:
+                raise
+            headers = getattr(exc, "headers", None)
+            retry_after = headers.get("Retry-After") if headers is not None else None
+            try:
+                delay = min(30, max(1, int(retry_after)))
+            except (TypeError, ValueError):
+                delay = min(8, 2 ** (attempt + 1))
+            sleeper(delay)
+
 
 # Verified current-squad fallback candidates. Google discovery still runs first;
 # each ID is only a candidate: live Cricbuzz scorecard JSON must independently
@@ -203,7 +232,37 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
             self.matches.append(item)
 
 
-def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None):
+def competition_search_terms(target_match=None, target_gender="male"):
+    target_match = target_match or {}
+    gender = str(target_gender or "").casefold()
+    terms = [str(target_match.get("competition") or "").strip()]
+    if gender == "female":
+        terms.extend([
+            "Women's Super Smash",
+            "Super Smash Women",
+            "Women's Big Bash League",
+            "Women's T20 World Cup",
+            "Women's Premier League",
+            "Women's T20 Challenge",
+        ])
+    else:
+        terms.extend(["Big Bash League", "T20 Blast", "T20 Max"])
+    terms.extend([
+        str(target_match.get("team_1") or "").strip(),
+        str(target_match.get("team_2") or "").strip(),
+    ])
+    unique = []
+    seen = set()
+    for term in terms:
+        key = norm(term)
+        if term and key and key not in seen:
+            seen.add(key)
+            unique.append(term)
+    return unique
+
+
+
+def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, searcher=None, *, target_match=None, target_gender="male"):
     """Search Cricbuzz player-performance pages one query at a time, newest years first."""
     name = str(player_name or "").strip()
     if not name:
@@ -212,23 +271,35 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         target_year = int(str(target_date)[:4])
     except (TypeError, ValueError):
         target_year = datetime.now(timezone.utc).year
-    queries = [
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "Big Bash League"',
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Blast"',
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Max"',
-        f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20',
-        # Broader scorecard pages are useful when Google does not index the
-        # player-performance endpoint. The scorecard API still verifies identity.
-        f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
-        f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
-        f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
-        # Google indexes Cricbuzz scorecards under multiple URL families. Search
-        # match-facts and live-score pages too; all candidate IDs are still
-        # accepted only after the scorecard API verifies exact player identity.
-        f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
-        f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
-        f'site:cricbuzz.com "{name}" "T20 scorecard" match',
-    ]
+    gender = canonical_gender(target_gender) or "male"
+    if gender == "female":
+        # Use the fixture's competition and both teams, plus women's T20
+        # competitions. Never send women's players through men's-only league
+        # queries; the scorecard API remains the final identity/format gate.
+        queries = [
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{term}"'
+            for term in competition_search_terms(target_match, "female")
+        ]
+        queries.extend([
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20 women',
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20 women',
+            f'site:cricbuzz.com/live-cricket-score/ "{name}" T20 women',
+            f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 women scorecard',
+            f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 women scorecard',
+        ])
+    else:
+        queries = [
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "Big Bash League"',
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Blast"',
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" "T20 Max"',
+            f'site:cricbuzz.com/player-match-performance/match/ "{name}" T20',
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20',
+            f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" "Big Bash League"',
+            f'site:cricbuzz.com/live-cricket-score/ "{name}" T20',
+            f'site:cricbuzz.com/cricket-match-facts/ "{name}" T20 scorecard',
+            f'site:cricbuzz.com/live-cricket-scores/ "{name}" T20 scorecard',
+            f'site:cricbuzz.com "{name}" "T20 scorecard" match',
+        ]
     if player_id:
         queries.append(
             f'site:cricbuzz.com/player-match-performance/match/ "{name}" "{player_id}" T20'
@@ -244,7 +315,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
             f'site:cricbuzz.com/live-cricket-scorecard/ "{name}" T20 {year}'
         )
 
-    search = searcher or fetch
+    search = searcher or google_search_fetch
     unique = {}
     failures = []
     for query in queries:
@@ -531,7 +602,7 @@ def merge_history_records(existing, incoming, verified_at=None):
     return sorted(merged.values(), key=lambda row: str(row.get("match_date") or row.get("date") or ""), reverse=True)[:10]
 
 
-def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", searcher=None, fetcher=None):
+def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="male", target_match=None, searcher=None, fetcher=None):
     name = str(player.get("name") or "").strip()
     if not name:
         return 0
@@ -541,16 +612,20 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
         player_id = str(known[0]) if known else None
     except Exception:
         player_id = None
+    errors = []
     try:
-        discovered = google_cricbuzz_match_candidates(name, target_date, player_id, searcher=searcher)
+        discovered = google_cricbuzz_match_candidates(
+            name, target_date, player_id, searcher=searcher,
+            target_match=target_match, target_gender=target_gender,
+        )
     except Exception as exc:
         discovered = []
+        errors.append("Google discovery: " + str(exc)[:300])
         print(f"Google discovery unavailable for {name}; trying verified fallback IDs: {str(exc)[:180]}")
     candidates = merge_known_scorecard_candidates(name, discovered, target_date)
     print(f"Google Cricbuzz scorecard discovery for {name}: {len(discovered)} Google IDs + "
           f"{len(candidates) - len(discovered)} verified fallback IDs.")
     fresh = []
-    errors = []
     for candidate in candidates:
         match_id = candidate["match_id"]
         try:
@@ -571,8 +646,10 @@ def collect_google_cricbuzz_scorecards(player, target_date, *, target_gender="ma
     if not fresh:
         if errors:
             raise RuntimeError("Google Cricbuzz scorecard retrieval failed: " + " | ".join(errors[:3]))
-        print(f"Google Cricbuzz scorecard discovery for {name}: 0 verified T20 scorecards from {len(candidates)} candidates.")
-        return 0
+        raise RuntimeError(
+            f"Google Cricbuzz discovery returned {len(candidates)} candidates for {name}, "
+            "but none passed exact player-identity, completed-result, and T20-family verification."
+        )
     print(f"Google Cricbuzz scorecard discovery for {name}: accepted {len(fresh)} scorecards; rejected {len(candidates) - len(fresh)} candidates.")
 
     checked_at = datetime.now(timezone.utc).isoformat()
@@ -794,7 +871,7 @@ def main(searcher=None, fetcher=None):
             espn_count = 0
             try:
                 cricbuzz_count = collect_google_cricbuzz_scorecards(
-                    player, target_date, target_gender=target_gender,
+                    player, target_date, target_gender=target_gender, target_match=target,
                     searcher=searcher, fetcher=fetcher,
                 )
             except Exception as exc:
