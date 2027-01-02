@@ -96,6 +96,19 @@ class T20HistoryGenderTests(unittest.TestCase):
     def test_explicit_fixture_gender_overrides_names(self):
         self.assertEqual(target_gender({"team_1": "India", "team_2": "Sri Lanka", "gender": "female"}), "female")
 
+    def test_t10_cross_format_history_is_preserved(self):
+        player = self.player("T10 Player", "male")
+        for row in player["recent_matches"]:
+            row["format"] = "T10"
+        data = {"target_match": {"team_1": "Sydney Sixers", "team_2": "Brisbane Heat",
+                                 "date": "2026-12-26", "format": "T20"},
+                "official_playing_xi": {"status": "pending"},
+                "teams": [{"name": "Sydney Sixers", "players": [player]},
+                          {"name": "Brisbane Heat", "players": []}]}
+        normalize_histories(data)
+        self.assertEqual(len(player["recent_matches"]), 10)
+        self.assertTrue(all(row["format"] == "T10" for row in player["recent_matches"]))
+
     def test_mens_t20_keeps_it20_records(self):
         player = self.player("IT20 Player", "male")
         for row in player["recent_matches"]:
