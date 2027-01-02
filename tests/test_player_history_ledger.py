@@ -1,9 +1,13 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts import update_player_history_ledger as ledger_module
 from scripts.update_player_history_ledger import refresh_player_history_ledger, validate_player_history_ledger
 
 
@@ -140,15 +144,15 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
             "teams": [
                 {"name": "A", "players": [{"name": "Player A", "recent_matches": make_records(10),
                     "history_status": "complete_last_10", "history_recovery": {
-                        "target_match_key": "A|B|2026-12-30", "status": "COMPLETE",
+                        "target_match_key": "a|b|2026-12-30|||", "status": "COMPLETE",
                         "verified_records": 10, "required_records": 10}}]},
                 {"name": "B", "players": [{"name": "Player B", "recent_matches": make_records(4),
                     "history_status": "partial_verified_history", "history_recovery": {
-                        "target_match_key": "A|B|2026-12-30", "status": "RETRY_REQUIRED",
+                        "target_match_key": "a|b|2026-12-30|||", "status": "RETRY_REQUIRED",
                         "verified_records": 4, "required_records": 10}}]},
             ],
             "player_history_ledger": {
-                "target_match_key": "A|B|2026-12-30", "published_squad_player_count": 2,
+                "target_match_key": "a|b|2026-12-30|||", "published_squad_player_count": 2,
                 "status_counts": {"COMPLETE": 1, "AUDITED_SHORT_CAREER": 0,
                     "INCOMPLETE": 0, "RETRY_REQUIRED": 1, "IDENTITY_UNVERIFIED": 0},
                 "complete": False,
@@ -168,6 +172,56 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(data["teams"][0]["players"][0]["history_recovery"]["status"], "INCOMPLETE")
         self.assertFalse(data["player_history_ledger"]["complete"])
 
+
+    def test_fixture_binding_covers_all_six_identity_fields(self):
+        active = {
+            "target_match": {
+                "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+                "date": "2027-01-03", "venue": "Manuka Oval",
+                "time": "13:45 IST", "format": "T20",
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            fixture_path = Path(directory) / "fixture.json"
+            fixture_path.write_text(json.dumps(active), encoding="utf-8")
+            self.assertEqual(ledger_module.fixture_key(active).split("|"), [
+                "sydney sixers", "adelaide strikers", "2027-01-03",
+                "manuka oval", "13:45 ist", "t20",
+            ])
+            for field in ledger_module.FIXTURE_FIELDS:
+                changed = json.loads(json.dumps(active))
+                changed["target_match"][field] = "different value"
+                ok, reason = ledger_module.validate_active_fixture_binding(changed, fixture_path)
+                self.assertFalse(ok, field)
+                self.assertIn(field + " mismatch", reason)
+
+    def test_wellington_to_sydney_fixture_swap_fails_closed_without_rewriting_research_file(self):
+        stale_research = {
+            "target_match": {
+                "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                "date": "2027-01-02", "venue": "Cello Basin Reserve, Wellington",
+                "time": "05:00 IST", "format": "T20",
+            },
+            "teams": [{"name": "Wellington Blaze", "players": [{"name": "Old player"}]}],
+        }
+        active_fixture = {
+            "target_match": {
+                "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+                "date": "2027-01-03", "venue": "Corroboree Group Manuka Oval, Canberra",
+                "time": "13:45 IST", "format": "T20",
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            research_path = Path(directory) / "research.json"
+            fixture_path = Path(directory) / "fixture.json"
+            original = json.dumps(stale_research, indent=2).encode("utf-8")
+            research_path.write_bytes(original)
+            fixture_path.write_text(json.dumps(active_fixture), encoding="utf-8")
+            with patch.object(ledger_module, "DATA", research_path), patch.object(ledger_module, "FIXTURE", fixture_path):
+                with self.assertRaisesRegex(SystemExit, "team_1 mismatch"):
+                    ledger_module.main()
+            self.assertEqual(research_path.read_bytes(), original)
+            self.assertFalse(list(Path(directory).glob("*.tmp")))
 
 if __name__ == "__main__":
     unittest.main()
