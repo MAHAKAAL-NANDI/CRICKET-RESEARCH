@@ -28,7 +28,7 @@ HISTORY_FORMAT_ALIASES = {
     "WTEST": "WTEST",
     "LIST A": "LIST A", "ONE DAY CUP": "LIST A",
     "ODI": "ODI", "ONE DAY INTERNATIONAL": "ODI", "YODI": "ODI", "YOUTH ODI": "ODI",
-    "ODM": "ODI", "WODI": "WODI",
+    "WODI": "WODI",
     "T20": "T20", "T20I": "T20I", "IT20": "IT20",
     "WT20": "WT20", "WT20I": "WT20I", "W-T20": "W-T20", "W-T20I": "W-T20I",
 }
@@ -558,12 +558,15 @@ def _verified_history_record(record, target_gender=None, before_date=None):
     sources = list(record.get("sources") or []) + [record.get("source_url") or record.get("source")]
     source_urls = [source for source in sources if isinstance(source, str) and source.startswith("https://")]
     # Player-profile tables are discovery leads, not independently verified
-    # match scorecards. Only direct match-scorecard URLs can establish a row.
+    # match scorecards. A direct scorecard URL must support the row.
     if (str(record.get("source_name") or "").casefold() == "cricbuzz player profile match-history"
-            or str(record.get("match_id") or "").startswith("cricbuzz-profile:")
-            or any("/profiles/" in url and "/all-matches/" in url for url in source_urls)):
+            or str(record.get("match_id") or "").startswith("cricbuzz-profile:")):
         return False
-    if not str(record.get("match_id") or "").strip() or not source_urls:
+    direct_scorecard_urls = [
+        url for url in source_urls
+        if not ("/profiles/" in url and "/all-matches/" in url)
+    ]
+    if not str(record.get("match_id") or "").strip() or not direct_scorecard_urls:
         return False
     return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
             and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
