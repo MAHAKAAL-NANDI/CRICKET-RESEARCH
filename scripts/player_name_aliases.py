@@ -22,6 +22,12 @@ ALIASES = {
     "oliver patterson": "oliver patterson",
     # Published squad short name; provider profiles use the full first name.
     "mitch perry": "mitchell perry",
+    # Cricket Australia full-name / club-news display variants for the BBL|16 squads.
+    "corey james rocchiccioli": "corey rocchiccioli",
+    "bryce alic jackson": "bryce jackson",
+    "lachie bangs": "lachlan bangs",
+    "lachlan bangs": "lachlan bangs",
+    "mitchell perry": "mitchell perry",
 }
 
 
