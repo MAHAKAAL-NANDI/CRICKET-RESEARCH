@@ -724,7 +724,7 @@ def load_fixture_squad_evidence_snapshot(fixture, target, expected, live_error):
         "provider": "Fixture source-attributed squad evidence",
         "source_url": str(fixture.get("squad_source") or ""),
         "team_sources": dict(sources),
-        "fixture_evidence_verified": True,
+        "fixture_evidence_attributed": True,
         "live_refresh_verified": False,
         "snapshot_verified": False,
         "live_fetch_error": str(live_error),
