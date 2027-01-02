@@ -83,6 +83,99 @@ class GoogleITBridgeTests(unittest.TestCase):
             self.assertEqual(saved["venue_last_10_matches"], [])
             self.assertFalse(saved["google_panel_scorecard_import"]["same_ground"]["verified"])
 
+    def test_venue_identity_can_be_derived_from_two_exact_validated_scorecards(self):
+        first = raw_record(
+            match_id="98765", venue_id="291", venue_slug="manuka-oval-canberra",
+            venue_name="Manuka Oval, Canberra",
+        )
+        second_url = "https://www.espncricinfo.com/series/example/match/98766/example-two/full-scorecard"
+        second = raw_record(
+            match_id="98766", source_url=second_url, source=second_url,
+            venue_id="291", venue_slug="manuka-oval-canberra",
+            venue_name="Manuka Oval, Canberra",
+        )
+        self.assertEqual(
+            bridge._derive_venue_identity_from_scorecards(
+                [first, second], "Corroboree Group Manuka Oval, Canberra"
+            ),
+            {"venue_id": "291", "venue_slug": "manuka-oval-canberra"},
+        )
+        self.assertIsNone(
+            bridge._derive_venue_identity_from_scorecards([first], "Manuka Oval, Canberra")
+        )
+        self.assertIsNone(
+            bridge._derive_venue_identity_from_scorecards(
+                [first, dict(second, venue_id="292")], "Manuka Oval, Canberra"
+            )
+        )
+        self.assertIsNone(
+            bridge._derive_venue_identity_from_scorecards(
+                [first, dict(second, venue_name="Junction Oval, Melbourne")],
+                "Manuka Oval, Canberra",
+            )
+        )
+
+    def test_bridge_persists_venue_identity_from_validated_scorecards_when_fixture_omits_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "fixture.json"
+            research = root / "research.json"
+            target = {k: TARGET[k] for k in ("team_1", "team_2", "date", "venue")}
+            target["venue"] = "Corroboree Group Manuka Oval, Canberra"
+            target["format"] = "T20"
+            fixture.write_text(json.dumps({"target_match": target}))
+            research.write_text(json.dumps({
+                "target_match": target,
+                "venue_last_10_matches": [],
+                "h2h_last_5": [],
+                "team_last_5": {"Side A": [], "Side B": []},
+            }))
+            second_url = "https://www.espncricinfo.com/series/example/match/98766/example-two/full-scorecard"
+            first = raw_record(
+                match_id="98765", venue_id="291", venue_slug="manuka-oval-canberra",
+                venue_name="Manuka Oval, Canberra",
+            )
+            second = raw_record(
+                match_id="98766", source_url=second_url, source=second_url,
+                venue_id="291", venue_slug="manuka-oval-canberra",
+                venue_name="Manuka Oval, Canberra", match_date="2026-12-19",
+            )
+            summaries = []
+            for row in (first, second):
+                summaries.append({
+                    "date": row["match_date"], "teams": "Side A vs Side B",
+                    "score": "150/5 vs 140/8", "result": row["match_result"],
+                    "venue_id": row["venue_id"], "venue_slug": row["venue_slug"],
+                    "venue": row["venue_name"], "format": "T20", "gender": "male",
+                    "source": row["source_url"], "source_url": row["source_url"],
+                    "match_id": row["match_id"], "validation_status": "verified",
+                })
+            first_result = {
+                "scorecard_records": [first, second], "records": [],
+                "qualifying_records": [], "candidate_url_count": 2,
+                "retrieved_scorecard_count": 2, "ground_stats": None,
+                "status": "invalid_venue_identity",
+            }
+            second_result = {
+                "scorecard_records": [first, second], "records": summaries,
+                "qualifying_records": summaries, "candidate_url_count": 2,
+                "retrieved_scorecard_count": 2, "ground_stats": None,
+                "status": "incomplete_sample",
+            }
+            with patch.object(bridge, "discover_scorecard_urls", return_value=[URL, second_url]), patch.object(
+                bridge, "collect_from_discovered_urls",
+                side_effect=[first_result, second_result],
+            ):
+                result = bridge.run_bridge(fixture, research, root / "cache.sqlite")
+            saved_fixture = json.loads(fixture.read_text())
+            saved_research = json.loads(research.read_text())
+            self.assertEqual(result["status"], "ok")
+            self.assertEqual(saved_fixture["target_match"]["venue_id"], "291")
+            self.assertEqual(saved_fixture["target_match"]["venue_slug"], "manuka-oval-canberra")
+            self.assertEqual(saved_research["target_match"]["venue_id"], "291")
+            self.assertEqual(saved_research["google_scorecard_import"]["venue_identity_status"], "verified")
+            self.assertEqual(len(saved_research["venue_last_10_matches"]), 2)
+
     def test_malformed_venue_identity_is_rejected(self):
         self.assertEqual(bridge._venue_identity({"target_match": {"venue_id": "abc", "venue_slug": "Bad Slug"}})[1], "invalid_venue_identity")
 
@@ -196,6 +289,28 @@ class GoogleITBridgeTests(unittest.TestCase):
         self.assertTrue(result["verified"])
         self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
         self.assertEqual(research["same_ground_last_5"]["by_team"]["Side A"][0]["opponent"], "Side B")
+
+    def test_statz_canonical_ground_index_can_audit_espn_venue_identity(self):
+        record = raw_record(
+            venue_id="291", venue_slug="manuka-oval-canberra",
+            venue_name="Manuka Oval, Canberra",
+        )
+        research = {
+            "same_ground_last_5": {
+                "coverage_complete": True,
+                "coverage_source_url": "https://statz.ai/cricket/grounds/manuka-oval/t20",
+                "coverage_by_team": {"Side A": 1, "Side B": 1},
+                "by_team": {"Side A": [], "Side B": []},
+            }
+        }
+        result = bridge._merge_google_same_ground(
+            research, [record],
+            {"team_1": "Side A", "team_2": "Side B",
+             "venue": "Corroboree Group Manuka Oval, Canberra"},
+            {"venue_id": "291", "venue_slug": "manuka-oval-canberra"},
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["coverage_by_team"], {"Side A": 1, "Side B": 1})
 
     def test_google_search_results_cannot_claim_exhaustive_same_ground_coverage(self):
         record = raw_record()

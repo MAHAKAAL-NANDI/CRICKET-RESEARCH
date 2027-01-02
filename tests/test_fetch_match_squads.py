@@ -489,17 +489,47 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(player["role_category"], "Batsman")
         self.assertIsNone(player["role_source_url"])
 
-    def test_active_fixture_per_team_sources_match_single_squad_page(self):
+    def test_active_fixture_mixed_sources_are_attributed_without_claiming_live_verification(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-        source = fixture.get("squad_source")
-        expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
-        self.assertTrue(source.startswith("https://scoring.nzc.nz/match/"))
-        self.assertEqual(fixture["target_match"]["nzc_match_id"], source.rsplit("/", 1)[-1])
-        self.assertEqual(
-            {team: fixture.get("squad_sources", {}).get(team) for team in expected},
-            {team: source for team in expected},
+        target = fixture["target_match"]
+        expected = [target["team_1"], target["team_2"]]
+        squads, evidence = loader.load_fixture_squad_evidence_snapshot(
+            fixture, target, expected, SystemExit("simulated live source unavailability")
         )
+        self.assertEqual([len(squads[team]) for team in expected], [18, 14])
+        self.assertTrue(evidence["fixture_evidence_attributed"])
+        self.assertFalse(evidence["live_refresh_verified"])
+        self.assertFalse(evidence["snapshot_verified"])
+        self.assertEqual(evidence["team_sources"], fixture["squad_sources"])
+
+    def test_active_fixture_has_valid_per_team_squad_sources_and_evidence(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
+        sources = fixture.get("squad_sources", {})
+        evidence = fixture.get("squad_evidence", {})
+        squads = fixture.get("squads", {})
+
+        self.assertEqual(set(sources), set(expected))
+        self.assertEqual(set(evidence), set(expected))
+        self.assertEqual(set(squads), set(expected))
+        self.assertIn(fixture.get("squad_source"), set(sources.values()))
+        self.assertTrue(fixture.get("squad_source_status"))
+
+        for team in expected:
+            source = sources[team]
+            team_evidence = evidence[team]
+            self.assertTrue(source.startswith("https://"))
+            self.assertEqual(team_evidence.get("source_url"), source)
+            self.assertTrue(team_evidence.get("source_type"))
+            self.assertGreaterEqual(len(squads[team]), 11)
+            self.assertEqual(len(squads[team]), len({name.casefold() for name in squads[team]}))
+            self.assertEqual(team_evidence.get("player_count"), len(squads[team]))
+            self.assertIn(
+                team_evidence.get("official_club_confirmation"),
+                {"published", "not_found_as_of_2027-01-02"},
+            )
 
 
 if __name__ == "__main__":

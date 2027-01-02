@@ -5,7 +5,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from fetch_cricsheet_histories import merge_same_ground_coverage
+from fetch_cricsheet_histories import (
+    merge_same_ground_coverage, parse_statz_ground_team_counts,
+    parse_ground_appearance,
+)
 
 
 def row(team, opponent, date, match_id):
@@ -48,6 +51,55 @@ class SameGroundCoverageMergeTests(unittest.TestCase):
         self.assertEqual(len(result["by_team"]["B"]), 3)
         self.assertEqual(result["by_team"]["B"][0]["match_id"], "b-new")
         self.assertEqual(result["coverage_by_team"], {"A": 5, "B": 3})
+
+    def test_statz_t20_venue_index_parses_team_appearance_counts(self):
+        html = """
+        <table>
+          <tr><th>Side</th><th>P</th><th>W</th><th>L</th></tr>
+          <tr><td>Sydney Sixers recent sample</td><td>3</td><td>2</td><td>1</td></tr>
+          <tr><td>Adelaide Strikers recent sample</td><td>3</td><td>1</td><td>2</td></tr>
+        </table>
+        <table>
+          <tr><th>Side</th><th>P</th><th>W</th><th>L</th></tr>
+          <tr><td>Sydney Sixers Avg 153, Josh Philippe 193 runs</td><td>4</td><td>3</td><td>1</td></tr>
+          <tr><td>Adelaide Strikers Avg 177, Matthew Short 166 runs</td><td>4</td><td>2</td><td>1</td></tr>
+        </table>
+        """
+        self.assertEqual(
+            parse_statz_ground_team_counts(html, ["Sydney Sixers", "Adelaide Strikers"]),
+            {"Sydney Sixers": 4, "Adelaide Strikers": 4},
+        )
+
+    def test_ground_appearance_audit_counts_dls_and_no_result_before_exclusion(self):
+        base = {
+            "info": {
+                "dates": ["2021-01-13"], "gender": "male", "match_type": "T20",
+                "venue": "Manuka Oval, Canberra",
+                "teams": ["Sydney Thunder", "Sydney Sixers"],
+                "outcome": {"winner": "Sydney Sixers", "method": "D/L method"},
+            },
+            "innings": [],
+        }
+        dls = parse_ground_appearance(
+            base, "12345.json", "2027-01-03",
+            "Corroboree Group Manuka Oval, Canberra",
+        )
+        self.assertFalse(dls["eligible"])
+        self.assertEqual(dls["exclusion_reason"], "DLS")
+        no_result_payload = {
+            "info": {
+                **base["info"], "dates": ["2019-12-21"],
+                "teams": ["Sydney Thunder", "Adelaide Strikers"],
+                "outcome": {"result": "no result"},
+            },
+            "innings": [],
+        }
+        no_result = parse_ground_appearance(
+            no_result_payload, "12346.json", "2027-01-03",
+            "Corroboree Group Manuka Oval, Canberra",
+        )
+        self.assertFalse(no_result["eligible"])
+        self.assertEqual(no_result["exclusion_reason"], "no_result_or_abandoned")
 
     def test_does_not_mark_rows_verified_without_exhaustive_source_audit(self):
         existing = {

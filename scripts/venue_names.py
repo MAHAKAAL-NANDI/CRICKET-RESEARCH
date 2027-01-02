@@ -6,6 +6,10 @@ ALIASES = {
     "engie stadium": "sydney showground stadium",
     "optus stadium": "perth stadium",
     "scg": "sydney cricket ground",
+    # Current Manuka Oval sponsor aliases all identify the same Canberra ground.
+    "corroboree group oval manuka": "manuka oval",
+    "corroboree group manuka oval": "manuka oval",
+    "manuka oval canberra": "manuka oval",
     "sydney cricket ground sydney": "sydney cricket ground",
     "sydney cricket ground sydney australia": "sydney cricket ground",
     "eden park outer oval": "kennards hire community oval",

@@ -1,33 +1,91 @@
 {
   "target_match": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Perth Scorchers",
-    "date": "2027-01-02",
+    "team_1": "Sydney Sixers",
+    "team_2": "Adelaide Strikers",
+    "date": "2027-01-03",
     "time": "13:45 IST",
     "local_time": "19:15 AEDT",
     "timezone": "Asia/Kolkata",
-    "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney",
+    "venue": "Corroboree Group Manuka Oval, Canberra",
     "format": "T20",
     "gender": "men",
     "competition": "KFC Big Bash League 2026-27 (BBL|16)",
-    "match_number": "21st Match",
+    "match_number": "22nd Match",
+    "cricbuzz_match_id": "167581",
+    "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27",
     "sources": [
-      "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-      "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-      "https://www.cricket.com.au/matches/series/CA%3A4691"
+      "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
+      "https://www.adelaidestrikers.com.au/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash",
+      "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27"
     ],
     "local_timezone": "Australia/Sydney",
-    "squad_source_url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner"
+    "squad_source_url": "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27"
   },
   "sources": [
-    "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-    "https://www.cricket.com.au/matches/series/CA%3A4691"
+    "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
+    "https://www.adelaidestrikers.com.au/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash",
+    "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27"
   ],
-  "squad_source_status": "published_squads_available",
-  "squad_source": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+  "squads": {
+    "Sydney Sixers": [
+      "Oliver Davies",
+      "Riley Kingsell",
+      "Lachlan Shaw",
+      "Steven Smith",
+      "Josh Philippe",
+      "Joel Davies",
+      "Jack Edwards",
+      "Hayden Kerr",
+      "Chris Jordan",
+      "Sean Abbott",
+      "Ben Dwarshuis",
+      "Corey Rocchiccioli",
+      "Bryce Jackson",
+      "Tim Seifert",
+      "Jake Scott",
+      "Jordan Silk",
+      "Jafer Chohan",
+      "Fergus O'Neill"
+    ],
+    "Adelaide Strikers": [
+      "Lachlan Bangs",
+      "Mark Chapman",
+      "Mackenzie Harvey",
+      "Nathan McAndrew",
+      "Harry Nielsen",
+      "Mitch Perry",
+      "Lloyd Pope",
+      "Haris Rauf",
+      "Jason Sangha",
+      "Liam Scott",
+      "Matt Short",
+      "Ben Stokes",
+      "Henry Thornton",
+      "Jerrssis Wadia"
+    ]
+  },
+  "squad_source_status": "published_squads_available_with_mixed_source_verification",
+  "squad_source": "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27",
   "squad_sources": {
-    "Sydney Thunder": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "Perth Scorchers": "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption"
+    "Sydney Sixers": "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27",
+    "Adelaide Strikers": "https://www.adelaidestrikers.com.au/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash"
+  },
+  "squad_evidence": {
+    "Sydney Sixers": {
+      "source_type": "third_party_match_centre_squad_pool",
+      "source_name": "Cricbuzz",
+      "source_url": "https://www.cricbuzz.com/cricket-match-facts/167581/sys-vs-ads-22nd-match-big-bash-league-2026-27",
+      "player_count": 18,
+      "official_club_confirmation": "not_found_as_of_2027-01-02",
+      "note": "Exact-fixture match-centre squad pool; third-party evidence only, not an official club match-squad announcement."
+    },
+    "Adelaide Strikers": {
+      "source_type": "official_club_match_squad",
+      "source_name": "Adelaide Strikers",
+      "source_url": "https://www.adelaidestrikers.com.au/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash",
+      "player_count": 14,
+      "official_club_confirmation": "published",
+      "note": "Official 14-player squad announcement explicitly names Sydney Sixers v Adelaide Strikers at Manuka Oval."
+    }
   }
 }

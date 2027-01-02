@@ -19,12 +19,33 @@ except ModuleNotFoundError:
     from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
     from scripts.history_provenance import is_complete_history_provenance
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+FIXTURE = ROOT / "data" / "fixture.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
     "no_prior_appearances_confirmed",
 }
+
+
+def validate_fixture_match_binding(data, fixture_path=None):
+    """Prevent a stale research/player ledger from being used for another fixture.
+
+    Resolve the default path at call time so tests and callers can inject their
+    own fixture without the function retaining the import-time repository path.
+    """
+    fixture_path = Path(fixture_path) if fixture_path is not None else FIXTURE
+    fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
+    expected = fixture_data.get("target_match") or {}
+    actual = data.get("target_match") or {}
+    required_fields = ("team_1", "team_2", "date", "time", "venue", "format")
+    for field in required_fields:
+        expected_value = " ".join(str(expected.get(field) or "").casefold().split())
+        actual_value = " ".join(str(actual.get(field) or "").casefold().split())
+        if not expected_value or not actual_value or expected_value != actual_value:
+            return False, f"player histories are bound to a stale or different fixture ({field} mismatch)."
+    return True, ""
 
 
 def valid_https(url):
@@ -112,13 +133,16 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if verified_count is not None and verified_count != len(records):
         raise SystemExit(f"Squad preview blocked: {name} history_verified_records does not match retained records.")
 
-    if target_format in {"T20", "T20I", "IT20"} and target_gender == "male":
-        accepted_formats = {"T20", "T20I", "IT20"}
+    if target_gender == "male":
+        # Histories are the latest ten actual senior matches across formats,
+        # not just T20 appearances; every row must still carry explicit male provenance.
+        accepted_formats = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20"}
         target_aliases = {"T20", "T20I", "IT20"}
     elif target_gender == "female":
-        accepted_formats = {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
-        # Generic T20/T20I labels require an explicit matching gender tag.
-        target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I"}
+        accepted_formats = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
+        # Only women's-prefixed formats carry gender inherently; generic T20I
+        # or cross-format Test/ODI history needs an explicit matching tag.
+        target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
     else:
         accepted_formats = {target_format}
         target_aliases = {target_format}
@@ -256,6 +280,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    fixture_ok, fixture_reason = validate_fixture_match_binding(data, FIXTURE)
+    if not fixture_ok:
+        raise SystemExit("Squad preview blocked: " + fixture_reason)
     try:
         # Direct workflow invocation: python scripts/validate_squad_preview.py
         from update_player_history_ledger import validate_player_history_ledger

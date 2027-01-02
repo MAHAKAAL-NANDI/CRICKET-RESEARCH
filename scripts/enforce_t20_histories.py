@@ -60,27 +60,42 @@ def clear_history(player):
     player.pop("history_coverage_note", None)
 
 
-def canonical_t20_format(value):
-    """Normalize explicit T20-family labels, including league-qualified variants."""
+def canonical_history_format(value):
+    """Normalize men's and women's T20, ODI/List A and Test/first-class labels."""
     import re
     normalized = " ".join(str(value or "").strip().upper().replace("’", "'").split())
     normalized = re.sub(r"^(?:WOMEN'?S?|MEN'?S?|FEMALE|MALE)\s+", "", normalized)
     compact = re.sub(r"[^A-Z0-9]", "", normalized)
+    if compact.startswith("WT20I"):
+        return "WT20I"
+    if compact.startswith("WT20"):
+        return "WT20"
+    if compact.startswith("WODI"):
+        return "WODI"
+    if compact.startswith("WTEST"):
+        return "WTEST"
+    if compact.startswith("T10"):
+        return "T10"
     if compact.startswith("T20I"):
         return "T20I"
     if compact.startswith("IT20"):
         return "IT20"
     if compact.startswith("T20"):
         return "T20"
-    if compact.startswith("WT20I"):
-        return "WT20I"
-    if compact.startswith("WT20"):
-        return "WT20"
-    if compact.startswith("W-T20I"):
-        return "W-T20I"
-    if compact.startswith("W-T20"):
-        return "W-T20"
+    if compact.startswith(("FIRSTCLASS", "SHEFFIELDSHIELD", "FC")):
+        return "FC"
+    if compact.startswith(("LISTA", "ONEDAYCUP")):
+        return "LIST A"
+    if compact.startswith(("TEST", "YTEST")):
+        return "TEST"
+    if compact.startswith(("ODI", "YODI")):
+        return "ODI"
     return ""
+
+
+def canonical_t20_format(value):
+    """Backward-compatible name for the broader history-format normalizer."""
+    return canonical_history_format(value)
 
 
 def canonical_gender(value):
@@ -95,8 +110,8 @@ def canonical_gender(value):
 
 
 def is_t20_family_format(value):
-    """Recognize explicit T20-family labels and common league-qualified variants."""
-    return bool(canonical_t20_format(value))
+    """Recognize only T20-family labels, not the broader career-history formats."""
+    return canonical_t20_format(value) in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
 
 
 def normalize_histories(data, mark=False, checked=None, full_published_squads=False):
@@ -117,12 +132,12 @@ def normalize_histories(data, mark=False, checked=None, full_published_squads=Fa
             if xi_names is not None and (not allowed or player_name not in allowed):
                 clear_history(player)
                 continue
-            if not is_t20:
-                continue
+            # Player history is the latest ten verified senior matches across
+            # formats; the target fixture's format does not restrict career history.
             rows = []
             player_checked_at = str(player.get("history_checked_at") or checked or "").strip()
             for source_row in player.get("recent_matches") or []:
-                record_format = canonical_t20_format(source_row.get("format"))
+                record_format = canonical_history_format(source_row.get("format"))
                 record_gender = canonical_gender(source_row.get("gender"))
                 if not record_format or record_gender != gender:
                     continue

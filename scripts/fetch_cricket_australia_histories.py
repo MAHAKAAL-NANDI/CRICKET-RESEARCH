@@ -20,6 +20,17 @@ KNOWN_MENS_T20_COMPETITIONS={
     "4691":"KFC Big Bash League 2026-27 (BBL|16)",
     "4708":"Study NT Top End T20 Series 2026",
 }
+# Official Cricket Australia historical domestic competition IDs. The live
+# catalogue omits completed seasons, so these must be queried explicitly to
+# recover players' latest senior List A and first-class matches.
+KNOWN_MENS_MULTI_FORMAT_COMPETITIONS={
+    "2688":"Sheffield Shield 2024-25",
+    "3196":"Sheffield Shield 2025-26",
+    "2686":"One-Day Cup 2024-25",
+    "3194":"One-Day Cup 2025-26",
+    "4688":"One-Day Cup 2026-27",
+    "4689":"Sheffield Shield 2026-27",
+}
 
 def norm(v):
     return " ".join(re.sub(r"[^a-z0-9]+"," ",str(v or "").casefold()).split())
@@ -37,18 +48,44 @@ def get(path,params=None):
     return data,url
 
 def is_supported_mens_t20_competition(label):
-    """Accept explicitly named men's T20 competitions, not just Australian leagues.
-
-    The official catalogue supplies the T20 format separately. This label
-    filter excludes known women's and non-T20 Hundred competitions while
-    allowing men's franchise, domestic and international T20 series.
-    """
+    """Compatibility filter: reject women's and Hundred competitions."""
     value=str(label or "").strip()
-    if not value:
-        return False
-    if re.search(r"women|woman|female|wbb(l)?|hundred",value,re.I):
-        return False
-    return True
+    return bool(value) and not re.search(r"women|woman|female|wbb(l)?|hundred",value,re.I)
+
+
+def canonical_match_format(value):
+    """Normalize only explicit match formats; preserve FC and List A separately."""
+    if isinstance(value, dict):
+        value = first(value, ["name", "displayName", "associatedMatchType", "seriesFormatName"])
+    raw = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+    if not raw or "hundred" in raw:
+        return ""
+    if re.search(r"\b(t20i|twenty20 international|international t20)\b", raw):
+        return "T20I"
+    if re.search(r"\bit20\b", raw):
+        return "IT20"
+    if re.search(r"\b(first class|sheffield shield|fc)\b", raw):
+        return "FC"
+    if re.search(r"\b(list a|one day cup)\b", raw):
+        return "LIST A"
+    if re.search(r"\b(odi|one day international)\b", raw):
+        return "ODI"
+    if re.search(r"\b(t20|twenty20)\b", raw):
+        return "T20"
+    if re.search(r"\btest\b", raw):
+        return "TEST"
+    return ""
+
+
+def source_format_label(value):
+    if isinstance(value, dict):
+        value = first(value, ["name", "displayName", "associatedMatchType", "seriesFormatName"])
+    return str(value or "").strip()
+
+
+def age_group_label(*values):
+    joined = " ".join(source_format_label(value) for value in values).casefold()
+    return "U19" if re.search(r"\b(?:u\s*19|under\s*19)\b", joined) else ""
 
 
 def competitions(payload):
@@ -62,12 +99,18 @@ def competitions(payload):
         label=row.get("name") or row.get("competitionName") or ""
         game_type=row.get("gameType") or {}
         formats=row.get("formats") or []
-        format_names=[str(game_type.get("name") or "")]
-        format_names.extend(str(item.get("displayName") or item.get("associatedMatchType") or item.get("seriesFormatName") or "") for item in formats)
-        is_t20=any("t20" in item.casefold() for item in format_names)
-        if (cid and is_t20 and row.get("isWomensCompetition") is not True
+        game_type_name = game_type.get("name") if isinstance(game_type, dict) else game_type
+        format_names=[str(game_type_name or "")]
+        for item in formats:
+            if isinstance(item, dict):
+                format_names.append(str(item.get("displayName") or item.get("associatedMatchType") or item.get("seriesFormatName") or ""))
+            else:
+                format_names.append(str(item or ""))
+        supported_formats = sorted({canonical_match_format(item) for item in format_names} - {""})
+        if (cid and supported_formats and row.get("isWomensCompetition") is not True
                 and is_supported_mens_t20_competition(label)):
-            found[str(cid)]={"id":cid,"name":str(label),"startDateTime":row.get("startDateTime"),"endDateTime":row.get("endDateTime")}
+            found[str(cid)]={"id":cid,"name":str(label),"formats":supported_formats,
+                             "startDateTime":row.get("startDateTime"),"endDateTime":row.get("endDateTime")}
     return list(found.values())
 
 
@@ -120,10 +163,26 @@ def bowling(row, player_names):
     return player,{"overs":str(first(row,["oversBowled","overs","over"]) or ""),"maidens":integer(first(row,["maidensBowled","maidens","medians"])) or 0,"runs":runs or 0,"wickets":wk or 0,"economy":first(row,["economy","economyRate","econ"])}
 
 def parse(f,card,wanted,target_date):
-    detail=card.get("fixture") or {}; innings=detail.get("innings") or []
-    date=date_of(f); mid=str(f.get("id") or detail.get("id") or "")
-    if not date or date>=target_date or not mid or not innings: return {}
+    detail=card.get("fixture") or {}
+    innings=detail.get("innings") or []
+    requested_id=str(f.get("id") or "")
+    returned_id=str(first(detail, ["id", "fixtureId", "matchId"]) or "")
+    if returned_id and requested_id and returned_id != requested_id:
+        return {}
+    date=date_of(f) or date_of(detail)
+    mid=requested_id or returned_id
+    if not date or date>=target_date or not mid or not innings:
+        return {}
     match_fixture={**f,**detail}
+    raw_format_value=first(detail, ["gameType", "gameTypeName", "format", "matchType"])
+    format_source="scorecard" if raw_format_value not in (None, "") else "fixture"
+    if raw_format_value in (None, ""):
+        raw_format_value=first(f, ["gameType", "gameTypeName", "format", "matchType"])
+    raw_format=source_format_label(raw_format_value)
+    match_format=canonical_match_format(raw_format_value)
+    if not match_format:
+        return {}
+    age_group=age_group_label(raw_format_value, match_fixture.get("competition"), match_fixture.get("competitionName"))
     names={}
     for side in ("home","away"):
         tid=match_fixture.get(side+"TeamId"); nm=name(match_fixture.get(side+"Team")) or match_fixture.get(side+"TeamName") or match_fixture.get(side+"TeamShortName")
@@ -157,7 +216,7 @@ def parse(f,card,wanted,target_date):
         if not opponent: continue
         if not e["batting"]: e["batting"]={"status":"did_not_bat"}
         if not e["bowling"]: e["bowling"]={"status":"did_not_bowl"}
-        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":"T20","gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
+        out[k]={"date":date,"opponent":opponent,"competition":name(match_fixture.get("competition")) or str(match_fixture.get("competitionName") or "Big Bash League"),"venue":name(match_fixture.get("venueName") or match_fixture.get("venue")),"format":match_format,"source_format_label":raw_format,"format_source":format_source,"age_group":age_group,"gender":"male","source":BASE+"/views/scorecard?fixtureId="+urllib.parse.quote(mid),"match_id":"ca_fixture_"+mid,"source_name":"Cricket Australia official scorecard","batting":e["batting"],"bowling":e["bowling"]}
     return out
 
 def opponent_key(value):
@@ -185,7 +244,7 @@ def merge(player,incoming):
         srcs=old.setdefault("sources",[])
         for src in (old.get("source"),fresh.get("source")):
             if src and src not in srcs: srcs.append(src)
-        for field in ("opponent","competition","venue","format","source","match_id","source_name"):
+        for field in ("opponent","competition","venue","format","source_format_label","format_source","age_group","source","match_id","source_name"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
         for field in ("batting","bowling"):
             current,new=old.get(field) or {},fresh.get(field) or {}
@@ -202,7 +261,7 @@ def merge(player,incoming):
         # collapse valid T20/T20I appearances merely because venue labels or
         # provider match IDs differ. Format is part of the appearance identity.
         key=(str(row.get("date") or ""),opponent_key(row.get("opponent")),
-             str(row.get("format") or "").upper())
+             str(row.get("format") or "").upper(), str(row.get("age_group") or "").upper())
         unique.setdefault(key,row)
     player["recent_matches"]=sorted(
         unique.values(), key=lambda r: str(r.get("date") or ""), reverse=True
@@ -314,12 +373,13 @@ def main():
                 players[key]=p
     if not wanted: raise SystemExit("No squad players.")
     # The /fixtures?year=... parameter is not a reliable historical filter.
-    # Use Cricket Australia's full competition catalogue, then query each
-    # discovered men's T20 competition by its official competition ID.
+    # Scan official men's T20, List A/ODI and first-class competitions so
+    # player history means latest ten actual matches across formats.
     catalogue,catalogue_url=get("/competitions",{})
     discovered=competitions(catalogue)
     competition_ids={str(item["id"]):str(item["name"]) for item in discovered}
     competition_ids.update(KNOWN_MENS_T20_COMPETITIONS)
+    competition_ids.update(KNOWN_MENS_MULTI_FORMAT_COMPETITIONS)
     comp_ids=sorted(competition_ids)
     if not comp_ids:
         raise SystemExit("Cricket Australia competition catalogue exposed no supported men's Big Bash/T20 Max T20 competitions.")
@@ -330,13 +390,14 @@ def main():
             fid=str(f.get("id") or ""); day=date_of(f)
             tour=str((f.get("tour") or {}).get("name") or "")
             label=" ".join([tour,str(f.get("competitionName") or ""),str((f.get("competition") or {}).get("name") or ""),competition_ids.get(comp_id,"")])
-            fmt=str(f.get("gameType") or "")
+            # Missing fixture-list format is not a reason to drop the row:
+            # inspect the authoritative scorecard detail before deciding.
             if (fid and day and day<target_date and is_supported_mens_t20_competition(label)
-                    and "t20" in fmt.casefold() and f.get("isWomensMatch") is not True):
+                    and f.get("isWomensMatch") is not True):
                 fixtures[fid]=f
-    if not fixtures: raise SystemExit("No completed men's Big Bash scorecards before target date.")
+    if not fixtures: raise SystemExit("No completed men's T20, List A or first-class scorecards before target date.")
     # Scan newest scorecards first in small concurrent batches. Stop as soon as
-    # every squad member has ten independently sourced T20 appearances (or an
+    # every squad member has ten independently sourced appearances across formats (or an
     # already-audited short/zero-career conclusion). The old implementation
     # submitted every historical fixture at once, causing avoidable long runs.
     fixtures_ordered=sorted(
@@ -372,7 +433,7 @@ def main():
     data.setdefault("sections_refresh_source",{})["player_history"]={"primary":"Cricsheet match archives","supplement":"Cricket Australia official match-centre scorecards","checked_at":checked,"competition_ids":comp_ids,"competition_catalogue_source":catalogue_url,"competition_names":competition_ids,"competition_metadata":discovered,"tours_source":None,"scorecard_source":BASE+"/views/scorecard?fixtureId={fixtureId}","fixtures_available":len(fixtures),"fixtures_checked":fixtures_checked,"scorecards_failed":len(failures),"provider_version":2}
     DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     for n,count in counts.items(): print(str(n)+": "+str(count)+" Cricket Australia records in retained history.")
-    print("Cricket Australia scorecards checked: "+str(len(fixtures))+"; failures: "+str(len(failures))+".")
+    print("Cricket Australia men's multi-format scorecards checked: "+str(len(fixtures))+"; failures: "+str(len(failures))+".")
     if failures: print("First failures: "+" | ".join(failures[:5]))
     if not any(counts.values()): raise SystemExit("No exact-name players found in Cricket Australia scorecards; no source improvement verified.")
     return 0

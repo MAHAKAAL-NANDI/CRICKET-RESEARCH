@@ -26,6 +26,18 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
         )
 
 
+    def test_collector_checks_active_six_field_fixture_before_count_based_selection(self):
+        collector = (ROOT / "scripts" / "fetch_cricsheet_histories.py").read_text(encoding="utf-8")
+        self.assertIn("validate_active_fixture_binding(data, FIXTURE)", collector)
+        self.assertIn("target_key=fixture_key(data)", collector)
+        self.assertIn('data.get("cricsheet_history_version") == 17', collector)
+        self.assertIn('data["cricsheet_history_version"] = 17', collector)
+        self.assertLess(
+            collector.index("validate_active_fixture_binding(data, FIXTURE)"),
+            collector.index("players_to_resolve = official_xi_players"),
+            "Stale fixture data must be rejected before cached history counts can skip collection.",
+        )
+
     def test_published_squad_history_refresh_is_not_blocked_on_official_xi(self):
         collector = (ROOT / "scripts" / "fetch_cricsheet_histories.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github" / "workflows" / "build-report.yml").read_text(encoding="utf-8")

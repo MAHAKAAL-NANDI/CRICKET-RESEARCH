@@ -239,5 +239,16 @@ class FenStatsVenueTests(unittest.TestCase):
         self.assertTrue(MODULE.innings_within_t20_limit("160/5 (20.0) vs 159/7 (19.5)"))
 
 
+    def test_manuka_oval_uses_fenstats_canberra_slug(self):
+        self.assertEqual(
+            MODULE.venue_url("Corroboree Group Manuka Oval, Canberra"),
+            "https://fenstats.in/venue/manuka-oval-canberra",
+        )
+        self.assertEqual(
+            MODULE.canonical_ground("Corroboree Group Oval Manuka, Canberra"),
+            "manuka oval",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

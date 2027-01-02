@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.update_player_history_ledger import fixture_key
+
 SPEC = importlib.util.spec_from_file_location(
     "validate_squad_preview", Path(__file__).resolve().parents[1] / "scripts" / "validate_squad_preview.py"
 )
@@ -106,7 +108,7 @@ class SquadPreviewValidationTests(unittest.TestCase):
         # Build the fixture-bound recovery ledger that production writes before
         # either report validator is allowed to run.
         target = data.get("target_match") or {}
-        key = "|".join(str(target.get(field) or "") for field in ("team_1", "team_2", "date"))
+        key = fixture_key(data)
         counts = {"COMPLETE": 0, "AUDITED_SHORT_CAREER": 0, "INCOMPLETE": 0,
                   "RETRY_REQUIRED": 0, "IDENTITY_UNVERIFIED": 0}
         total = 0
@@ -139,8 +141,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "research.json"
+            fixture_path = Path(tmp) / "fixture.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(MODULE, "DATA", path):
+            fixture_path.write_text(json.dumps({"target_match": target}), encoding="utf-8")
+            with patch.object(MODULE, "DATA", path), patch.object(MODULE, "FIXTURE", fixture_path):
                 MODULE.main()
 
     def test_rejects_player_history_missing_row_level_provenance(self):
@@ -159,13 +163,45 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.validate(data)
 
-    def test_rejects_non_t20_player_history_for_t20_fixture(self):
+    def test_rejects_player_histories_bound_to_a_different_fixture(self):
+        data = self.sample()
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture_path = Path(tmp) / "fixture.json"
+            fixture_path.write_text(json.dumps({
+                "target_match": {
+                    "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                    "date": "2027-01-02", "time": "05:00 IST",
+                    "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+                }
+            }), encoding="utf-8")
+            valid, reason = MODULE.validate_fixture_match_binding(data, fixture_path)
+        self.assertFalse(valid)
+        self.assertIn("stale or different fixture", reason)
+
+    def test_rejects_unsupported_player_history_format(self):
         data = self.sample()
         record = data["teams"][1]["players"][0]["recent_matches"][0]
         record["format"] = "ODM"
         record["gender"] = "male"
         with self.assertRaises(SystemExit):
             self.validate(data)
+
+    def test_accepts_test_and_one_day_history_for_t20_fixture(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"][0]["format"] = "TEST"
+                player["recent_matches"][1]["format"] = "ODI"
+        self.validate(data)
+
+    def test_accepts_first_class_list_a_and_t10_history_for_t20_fixture(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"][0]["format"] = "FC"
+                player["recent_matches"][1]["format"] = "LIST A"
+                player["recent_matches"][2]["format"] = "T10"
+        self.validate(data)
 
     def test_rejects_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
@@ -428,6 +464,19 @@ class SquadPreviewValidationTests(unittest.TestCase):
         same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
         with self.assertRaises(SystemExit):
             self.validate(data)
+
+    def test_accepts_audited_complete_same_ground_history_with_only_three_eligible_matches(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["coverage_complete"] = True
+        same["coverage_source_url"] = "https://statz.ai/cricket/grounds/manuka-oval/t20"
+        same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
+        same["coverage_index"] = {
+            "complete": True,
+            "team_appearances_before_fixture": {"Team A": 5, "Team B": 3},
+        }
+        same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
+        self.validate(data)
 
     def test_rejects_missing_same_ground_panel_for_either_team(self):
         data = self.sample()

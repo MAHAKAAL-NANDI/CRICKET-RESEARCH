@@ -20,7 +20,19 @@ DATA = ROOT / "data" / "research.json"
 UA = "Mozilla/5.0 (compatible; NandiCricketResearch/1.0)"
 SOURCE_LABEL = "Cricbuzz player profile all-matches pages"
 T20_FORMATS = {"T20", "T20I", "IT20"}
-HISTORY_FORMAT_ALIASES = {"FC": "TEST", "FIRST CLASS": "TEST", "TEST": "TEST", "LIST A": "ODI", "ONE DAY": "ODI", "ODM": "ODM", "ODI": "ODI", "T20": "T20", "T20I": "T20I", "IT20": "IT20"}
+HISTORY_FORMAT_ALIASES = {
+    # Preserve first-class/List A as distinct from Test/ODI. Generic "One Day"
+    # is intentionally not mapped because it does not prove List A or ODI.
+    "FC": "FC", "FIRST CLASS": "FC", "SHEFFIELD SHIELD": "FC",
+    "TEST": "TEST", "YTEST": "TEST", "YOUTH TEST": "TEST",
+    "WTEST": "WTEST",
+    "LIST A": "LIST A", "ONE DAY CUP": "LIST A",
+    "ODI": "ODI", "ONE DAY INTERNATIONAL": "ODI", "YODI": "ODI", "YOUTH ODI": "ODI",
+    "WODI": "WODI",
+    "T10": "T10", "T20": "T20", "T20I": "T20I", "IT20": "IT20",
+    "WT20": "WT20", "WT20I": "WT20I", "W-T20": "W-T20", "W-T20I": "W-T20I",
+}
+HISTORY_FORMATS = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20", "WTEST", "WODI", "WT20", "WT20I", "W-T20", "W-T20I"}
 KNOWN_EYESCORES_T20_RECORDS = {
     "seshnienaidu": [
         {
@@ -412,6 +424,10 @@ def make_profile_records(player_id, slug, player_name, before_date, match_rows, 
         row.update({
             "gender": target_gender,
             "source": batting_url,
+            "source_url": batting_url,
+            "source_name": "Cricbuzz player profile match-history",
+            "match_date": row["date"],
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "match_id": "cricbuzz-profile:" + str(player_id) + ":" + ":".join(key[:3]),
             "sources": [batting_url, bowling_url],
         })
@@ -461,6 +477,63 @@ def merge_t20_records(fresh, existing, target_gender=None, before_date=None):
     return sorted(merged.values(), key=lambda r: str(r.get("date") or ""), reverse=True)[:10]
 
 
+def _verified_history_record(record, target_gender=None, before_date=None):
+    """Accept sourced men's Test, List A/ODI and T20-family appearances."""
+    if not isinstance(record, dict):
+        return False
+    record_format = str(record.get("format") or "").upper()
+    if record_format not in HISTORY_FORMATS:
+        return False
+    if target_gender == "male" and record_format.startswith(("W", "W-")):
+        return False
+    date = str(record.get("date") or "")
+    if not date or (before_date and date >= before_date):
+        return False
+    if target_gender:
+        gender = str(record.get("gender") or "").casefold()
+        if gender not in ({"female", "f", "women", "w"} if target_gender == "female" else {"male", "m", "men"}):
+            return False
+    sources = list(record.get("sources") or []) + [record.get("source_url") or record.get("source")]
+    source_urls = [source for source in sources if isinstance(source, str) and source.startswith("https://")]
+    # Player-profile tables are discovery leads, not independently verified
+    # match scorecards. A direct scorecard URL must support the row.
+    if (str(record.get("source_name") or "").casefold() == "cricbuzz player profile match-history"
+            or str(record.get("match_id") or "").startswith("cricbuzz-profile:")):
+        return False
+    direct_scorecard_urls = [
+        url for url in source_urls
+        if not ("/profiles/" in url and "/all-matches/" in url)
+    ]
+    if not str(record.get("match_id") or "").strip() or not direct_scorecard_urls:
+        return False
+    return (isinstance(record.get("batting"), dict) and bool(record.get("batting"))
+            and isinstance(record.get("bowling"), dict) and bool(record.get("bowling")))
+
+
+def verified_history_count(records, target_date, target_gender):
+    unique = {}
+    for record in records or []:
+        if not _verified_history_record(record, target_gender, target_date):
+            continue
+        key = (str(record.get("date") or ""), norm(record.get("opponent")),
+               str(record.get("format") or "").upper())
+        unique[key] = record
+    return len(unique)
+
+
+def merge_history_records(fresh, existing, target_gender=None, before_date=None):
+    """Merge latest actual matches across formats, preferring existing scorecards."""
+    merged = {}
+    for record in list(fresh or []) + list(existing or []):
+        if not _verified_history_record(record, target_gender, before_date):
+            continue
+        key = (str(record.get("date") or ""), norm(record.get("opponent")),
+               str(record.get("format") or "").upper())
+        if key not in merged or record in (existing or []):
+            merged[key] = record
+    return sorted(merged.values(), key=lambda row: str(row.get("date") or ""), reverse=True)[:10]
+
+
 def record_key(record):
     return (
         str(record.get("date") or ""),
@@ -479,6 +552,33 @@ def collection_player_names(team, xi_verified, xi_teams, full_published_squads=F
         profile_norm(player.get("name")): str(player.get("name") or "").strip()
         for player in (team.get("players") or []) if player.get("name")
     }
+
+
+def fixture_bound_cricbuzz_urls(data, fixture_path=None):
+    """Recover Cricbuzz URLs from data/fixture.json only for the exact active fixture."""
+    path = Path(fixture_path) if fixture_path else ROOT / "data" / "fixture.json"
+    try:
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return "", ""
+    candidate = fixture.get("target_match") or {}
+    active = data.get("target_match") or {}
+    identity_fields = ("team_1", "team_2", "date")
+    if any(
+        str(candidate.get(field) or "").strip().casefold()
+        != str(active.get(field) or "").strip().casefold()
+        for field in identity_fields
+    ):
+        return "", ""
+    # A match ID is an additional guard when both sides provide one.
+    active_id = str(active.get("cricbuzz_match_id") or "").strip()
+    fixture_id = str(candidate.get("cricbuzz_match_id") or "").strip()
+    if active_id and fixture_id and active_id != fixture_id:
+        return "", ""
+    return (
+        str(candidate.get("cricbuzz_squad_url") or "").strip(),
+        str(candidate.get("cricbuzz_match_url") or "").strip(),
+    )
 
 
 def main():
@@ -507,6 +607,10 @@ def main():
         return 0
     scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
     squad_url = str(match.get("cricbuzz_squad_url") or "").strip()
+    if not squad_url or not scorecard_url:
+        fixture_squad_url, fixture_scorecard_url = fixture_bound_cricbuzz_urls(data)
+        squad_url = squad_url or fixture_squad_url
+        scorecard_url = scorecard_url or fixture_scorecard_url
     if not squad_url:
         fixture_sources = match.get("sources") or []
         if isinstance(fixture_sources, str):
@@ -554,9 +658,10 @@ def main():
             if (player.get("history_status") == "no_prior_appearances_confirmed"
                     and player.get("history_no_appearances_evidence")):
                 continue
-            if verified_t20_history_count(existing, before_date, target_gender) >= 10:
+            if verified_history_count(existing, before_date, target_gender) >= 10:
                 continue
-            extra_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
+            eyescores_records = KNOWN_EYESCORES_T20_RECORDS.get(profile_norm(name), [])
+            extra_records = eyescores_records
             profile = profiles.get(profile_norm(name))
             fresh = []
             if profile:
@@ -572,28 +677,30 @@ def main():
                 missing_profiles.append(name)
                 continue
             fresh.extend(extra_records)
-            ordered = merge_t20_records(fresh, existing, target_gender, before_date)
+            ordered = merge_history_records(fresh, existing, target_gender, before_date)
             player["recent_matches"] = ordered
             checked = datetime.now(timezone.utc).isoformat()
             player["history_checked_at"] = checked
             sources = list(player.get("history_sources_checked") or [])
             if SOURCE_LABEL not in sources:
                 sources.append(SOURCE_LABEL)
-            if extra_records and "Eyescores verified domestic T20 scorecards" not in sources:
+            if eyescores_records and "Eyescores verified domestic T20 scorecards" not in sources:
                 sources.append("Eyescores verified domestic T20 scorecards")
             player["history_sources_checked"] = sources
-            player["history_status"] = "complete_last_10" if len(ordered) >= 10 else (
+            verified_count = verified_history_count(ordered, before_date, target_gender)
+            player["history_verified_records"] = verified_count
+            player["history_status"] = "complete_last_10" if verified_count >= 10 else (
                 "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
             )
             player["history_required_records"] = 10
-            if len(ordered) < 10:
+            if verified_count < 10:
                 failures += 1
             player["history_coverage_note"] = (
-                f"{len(ordered)} verified T20-family scorecards found; no records were padded."
-                if len(ordered) < 10 else "Latest ten verified T20-family scorecards."
+                f"{verified_count} verified matches across formats found; no records were padded."
+                if verified_count < 10 else "Latest ten verified matches across formats."
             )
             changed += 1
-            print(f"{name}: {len(ordered)} Cricbuzz/combined T20 records.")
+            print(f"{name}: {verified_count}/10 verified Cricbuzz/combined matches across formats.")
     if missing_profiles:
         failures += len(set(missing_profiles))
         print("Cricbuzz profile link not found for: " + ", ".join(sorted(set(missing_profiles))))

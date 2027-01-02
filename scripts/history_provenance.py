@@ -11,6 +11,7 @@ SOURCE_NAMES_BY_HOST = {
     "cricketarchive.com": "CricketArchive scorecard",
     "bigballsdata.com": "BigBallsData scorecard",
     "opencricket.org": "OpenCricket scorecard",
+    "cricketworld.com": "CricketWorld scorecard",
 }
 
 
@@ -26,6 +27,9 @@ def source_name_for_url(source_url):
         host = host[2:]
     if host == "apiv2.cricket.com.au":
         return SOURCE_NAMES_BY_HOST["apiv2.cricket.com.au"]
+    path = urlsplit(str(source_url or "")).path
+    if host == "cricbuzz.com" and "/profiles/" in path and "/all-matches/" in path:
+        return "Cricbuzz player profile match-history"
     return SOURCE_NAMES_BY_HOST.get(host)
 
 

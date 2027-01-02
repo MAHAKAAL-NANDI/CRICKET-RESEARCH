@@ -11,6 +11,7 @@ on:
       - fix/cricbuzz-scorecard-fallback
       - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
+      - feat/sydney-sixers-adelaide-strikers-2027-01-03
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -123,8 +124,14 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - id: select
-        name: Select fixture slots that have not reached kickoff
-        run: python scripts/select_research_slots.py --slot "${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+        name: Select the requested fixture slot or upcoming fixtures
+        run: |
+          if [ "$GITHUB_REF_NAME" = "feat/sydney-sixers-adelaide-strikers-2027-01-03" ] && [ -z "${{ inputs.slot }}" ]; then
+            python scripts/select_research_slots.py --slot "1" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/select_research_slots.py --slot "${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
 
   research:
     needs: select_slots
@@ -152,6 +159,7 @@ jobs:
       - name: Validate manual squad-preview workflow YAML
         run: |
           ruby -e 'require "yaml"; %w[.github/workflows/send-squad-preview.yml .github/workflows/cricbuzz-dismissal-monitor.yml].each { |path| YAML.load_file(path, aliases: true); puts "#{path} YAML syntax is valid." }'
+      # Includes player-history tests for verified U19 scorecards and profile-table exclusion.
       - name: Run repository tests
         run: python -m unittest discover -s tests -v
       - name: Stage this match slot

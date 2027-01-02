@@ -52,13 +52,19 @@ PROFILE_IDS = {
     "liamblackford": ("1295849", "liam-blackford"),
 }
 FORMAT_ALIASES = {
-    "FC": "TEST", "TEST": "TEST", "TEST #": "TEST",
-    "LIST A": "ODI", "ODI": "ODI", "YODI": "ODI",
+    # Keep competition formats distinct: First Class is not necessarily Test,
+    # and List A is not necessarily ODI. The raw label is normalized only
+    # when the source explicitly identifies the format.
+    "FC": "FC", "FIRST CLASS": "FC", "FIRST-CLASS": "FC",
+    "SHEFFIELD SHIELD": "FC",
+    "TEST": "TEST", "TEST #": "TEST", "YTEST": "TEST", "YOUTH TEST": "TEST",
+    "LIST A": "LIST A", "ONE DAY CUP": "LIST A",
+    "ODI": "ODI", "YODI": "ODI", "ONE DAY INTERNATIONAL": "ODI",
+    "T10": "T10",
     "T20": "T20", "T20I": "T20I",
     # ESPNcricinfo uses OTHERT20 for domestic/other men's T20 competitions
     # such as the Top End T20. These are still T20-family appearances.
     "OTHERT20": "T20", "OTHER T20": "T20",
-    "YTEST": "TEST",
 }
 
 

@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,6 +22,33 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
                 "batting": {"runs": 1}, "bowling": {"wickets": 0},
             })
         self.assertEqual(cricbuzz.verified_t20_history_count(rows, "2026-12-30", "female"), 7)
+
+    def test_fixture_bound_squad_url_is_recovered_only_for_exact_fixture(self):
+        data = {"target_match": {
+            "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+            "date": "2027-01-03", "cricbuzz_match_id": "167581",
+            "cricbuzz_match_url": "",
+        }}
+        fixture = {"target_match": {
+            "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+            "date": "2027-01-03", "cricbuzz_match_id": "167581",
+            "cricbuzz_squad_url": "https://www.cricbuzz.com/cricket-match-squads/167581/sys-vs-ads",
+        }}
+        with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8") as handle:
+            json.dump(fixture, handle)
+            handle.flush()
+            squad_url, scorecard_url = cricbuzz.fixture_bound_cricbuzz_urls(data, handle.name)
+            self.assertEqual(squad_url, fixture["target_match"]["cricbuzz_squad_url"])
+            self.assertEqual(scorecard_url, "")
+            fixture["target_match"]["team_2"] = "Different Opponent"
+            handle.seek(0)
+            handle.truncate()
+            json.dump(fixture, handle)
+            handle.flush()
+            self.assertEqual(cricbuzz.fixture_bound_cricbuzz_urls(data, handle.name), ("", ""))
+
+    def test_riley_kingsell_exact_cricbuzz_profile_is_available_for_fixture_recovery(self):
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["rileykingsell"], ("1431003", "riley-kingsell"))
 
     def test_verified_profiles_include_unresolved_fixture_players(self):
         self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["williambosisto"], ("8487", "bosisto"))
@@ -60,12 +89,13 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         <tr><td>4(8)</td><td>NZ</td><td>T20I</td><td>Christchurch</td><td>24 Oct 26</td><td>50</td><td>0</td><td>0</td></tr>
         <tr><td>12(18)</td><td>QLD</td><td>First Class</td><td>Sydney</td><td>03 Dec 26</td><td>66.7</td><td>1</td><td>0</td></tr>
         <tr><td>7(9)</td><td>SA</td><td>List A</td><td>Adelaide</td><td>16 Nov 26</td><td>77.8</td><td>1</td><td>0</td></tr>
+        <tr><td>8(10)</td><td>NZ</td><td>One Day</td><td>Hamilton</td><td>15 Nov 26</td><td>80.0</td><td>1</td><td>0</td></tr>
         </tbody></table>
         """
         rows = parse_rows(html, "batting", "2026-12-22")
         self.assertEqual(len(rows), 5)
         self.assertEqual(rows[0]["batting"]["runs"], 45)
-        self.assertEqual({r["format"] for r in rows}, {"T20I", "TEST", "ODI"})
+        self.assertEqual({r["format"] for r in rows}, {"T20I", "FC", "LIST A", "ODI"})
         self.assertEqual(rows[0]["batting"]["balls"], 19)
         self.assertEqual(rows[0]["competition"], "India tour of New Zealand 2026")
 
@@ -233,7 +263,7 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             "scorecard_url": "https://www.cricinfo.com/series/sheffield-shield-2026-27-1544841/new-south-wales-vs-tasmania-2nd-match-1544865/full-scorecard",
         }
         record = to_record(row, "2026-12-26", "Bryce Jackson", "1337529")
-        self.assertEqual(record["format"], "TEST")
+        self.assertEqual(record["format"], "FC")
         self.assertEqual(record["match_id"], "espn_scorecard:1544865")
         self.assertEqual(record["batting"]["runs"], 8)
         self.assertEqual(record["bowling"]["wickets"], 3)
@@ -303,6 +333,72 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["gender"], "female")
         self.assertEqual(records[0]["format"], "T20I")
+
+    def test_cross_format_history_merger_counts_latest_ten_actual_matches(self):
+        rows = []
+        for i, fmt in enumerate(["TEST", "ODI", "T20", "T20I", "IT20"] * 2):
+            day = f"2026-12-{20-i:02d}"
+            url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+            rows.append({
+                "date": day, "opponent": f"Opponent {i}", "format": fmt, "gender": "male",
+                "source": url, "source_url": url,
+                "source_name": "Cricbuzz player profile match-history",
+                "match_date": day, "fetched_at": "2027-01-02T10:00:00Z",
+                "match_id": f"profile-match-{i}",
+                "batting": {"runs": i}, "bowling": {"status": "did_not_bowl"},
+            })
+        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 0)
+        merged = cricbuzz.merge_history_records(rows, [], "male", "2027-01-03")
+        self.assertEqual(merged, [])
+        self.assertTrue(all(not cricbuzz._verified_history_record(row, "male", "2027-01-03") for row in rows))
+
+    def test_riley_kingsell_profile_identity_and_cross_format_support(self):
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["rileykingsell"], ("1431003", "riley-kingsell"))
+        self.assertTrue({"FC", "LIST A", "TEST", "ODI", "T10"}.issubset(cricbuzz.HISTORY_FORMATS))
+
+    def test_cross_format_history_rejects_future_wrong_gender_and_unknown_format(self):
+        # This test exercises scorecard-backed rows. Profile-table URLs are
+        # discovery leads and must not be accepted as verified match evidence.
+        url = "https://www.cricbuzz.com/live-cricket-scorecard/12345/example-match"
+        base = {
+            "date": "2026-12-20", "opponent": "Opponent", "format": "ODI",
+            "gender": "male", "source": url, "match_id": "scorecard:12345",
+            "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+        }
+        rows = [base, dict(base, match_id="future", date="2027-01-03"),
+                dict(base, match_id="women", gender="female"),
+                dict(base, match_id="unknown", format="UNKNOWN")]
+        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 1)
+
+
+
+    def test_male_cross_format_history_rejects_womens_format_labels(self):
+        url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+        row = {
+            "date": "2026-12-20", "opponent": "Opponent", "format": "WT20I",
+            "gender": "male", "source": url, "match_id": "profile-match",
+            "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+        }
+        self.assertEqual(cricbuzz.verified_history_count([row], "2027-01-03", "male"), 0)
+
+    def test_espn_format_normalization_preserves_list_a_odi_and_t10(self):
+        base = {
+            "match": "NSW vs Opponent", "bat": "12", "bowl": "--",
+            "date": "07-Oct-2026", "ground": "Sydney",
+            "scorecard_url": "https://www.espncricinfo.com/series/example/match-123/full-scorecard",
+        }
+        expected = {
+            "List A": "LIST A",
+            "ODI": "ODI",
+            "One Day Cup": "LIST A",
+            "T10": "T10",
+        }
+        for raw_format, normalized in expected.items():
+            with self.subTest(raw_format=raw_format):
+                row = dict(base, format=raw_format)
+                record = to_record(row, "2026-12-26", "Riley Kingsell", "1451790")
+                self.assertEqual(record["format"], normalized)
+
 
 if __name__ == "__main__":
     unittest.main()

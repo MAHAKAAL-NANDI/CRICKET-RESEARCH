@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -21,6 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+FIXTURE = ROOT / "data" / "fixture.json"
+try:
+    from scripts.update_player_history_ledger import fixture_key, validate_active_fixture_binding
+except ModuleNotFoundError:
+    from update_player_history_ledger import fixture_key, validate_active_fixture_binding
 ARCHIVES = [
     # Keep the broad archive as a fallback; main() prepends a format-specific archive
     # for the target match so collection does not depend on one archive composition.
@@ -352,6 +358,98 @@ def is_ground_t20_match(info):
     gender = canonical_gender(info.get("gender"))
     match_type = canonical_t20_format(info.get("match_type"))
     return gender == TARGET_GENDER and bool(match_type)
+
+
+def parse_ground_appearance(payload, filename, target_date, target_venue):
+    """Index every men's T20-family appearance, including excluded DLS/no-result games."""
+    info = payload.get("info") or {}
+    dates = info.get("dates") or []
+    date = str(dates[0]) if dates else ""
+    if not date or date >= target_date or not is_ground_t20_match(info):
+        return None
+    venue = str(info.get("venue") or "")
+    target_key, venue_key = ground_norm(target_venue), ground_norm(venue)
+    if not target_key or target_key != venue_key:
+        return None
+    teams = info.get("teams") or []
+    if len(teams) != 2:
+        return None
+    outcome = info.get("outcome") or {}
+    method = str(outcome.get("method") or info.get("method") or "")
+    result = str(outcome.get("result") or "")
+    eligible = is_completed_result(info)
+    if eligible:
+        reason = ""
+    elif re.search(r"\b(d/?l|dls|duckworth(?:-lewis)?(?:-stern)?)\b", method + " " + result, re.I):
+        reason = "DLS"
+    elif re.search(r"no result|abandoned|cancelled|canceled", result, re.I):
+        reason = "no_result_or_abandoned"
+    else:
+        reason = "incomplete_result"
+    return {
+        "match_id": Path(filename).stem, "date": date, "teams": list(teams),
+        "eligible": eligible, "exclusion_reason": reason, "venue": venue,
+    }
+
+
+def parse_statz_ground_team_counts(html, team_names):
+    """Read the T20 side-appearance audit table from Statz.ai ground index HTML."""
+    try:
+        from scripts.fetch_google_discovered_venue import PageParser, norm_header, col
+    except ImportError:
+        from fetch_google_discovered_venue import PageParser, norm_header, col
+    parser = PageParser()
+    parser.feed(str(html or ""))
+    candidates = []
+    for table in parser.tables:
+        if not isinstance(table, list) or len(table) < 2:
+            continue
+        header = [norm_header(cell) for cell in table[0]]
+        if not all(any(term in value for value in header) for term in ("side", "p", "w", "l")):
+            continue
+        try:
+            p_index = col(header, "p")
+        except (StopIteration, ValueError):
+            continue
+        counts = {}
+        for row in table[1:]:
+            if not row or p_index >= len(row):
+                continue
+            first_cell = norm(row[0])
+            for team in team_names:
+                key = norm(team)
+                if key and key in first_cell:
+                    match = re.search(r"\d+", str(row[p_index] or ""))
+                    if match:
+                        counts[str(team)] = int(match.group(0))
+        if len(counts) == len(team_names) and all(n > 0 for n in counts.values()):
+            candidates.append(counts)
+    if not candidates:
+        return {}
+    largest_total = max(sum(candidate.values()) for candidate in candidates)
+    best = [candidate for candidate in candidates if sum(candidate.values()) == largest_total]
+    signatures = {tuple(sorted(candidate.items())) for candidate in best}
+    return best[0] if len(signatures) == 1 else {}
+
+
+def fetch_statz_ground_team_counts(venue, team_names):
+    """Fetch the independent T20 venue index used to audit per-team appearances."""
+    ground = ground_norm(venue)
+    slug = "manuka-oval" if ground == "manuka oval" else re.sub(r"[^a-z0-9]+", "-", ground).strip("-")
+    if not slug:
+        return {}, ""
+    url = f"https://statz.ai/cricket/grounds/{slug}/t20"
+    try:
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "Mozilla/5.0 (compatible; CricketResearch/1.0)",
+                          "Accept": "text/html"},
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            html = response.read().decode("utf-8", errors="replace")
+        return parse_statz_ground_team_counts(html, team_names), url
+    except Exception as exc:
+        print("Statz.ai ground coverage audit unavailable: " + str(exc), file=sys.stderr)
+        return {}, url
 
 
 def parse_ground_match(payload, filename, archive_name, target_date, target_venue):
@@ -749,6 +847,9 @@ def official_xi_players(data, xi_verified, full_published_squads=False):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    fixture_ok, fixture_reason = validate_active_fixture_binding(data, FIXTURE)
+    if not fixture_ok:
+        raise SystemExit("Cricsheet player-history collection blocked before cache checks: " + fixture_reason)
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = normalize_target_format(target.get("format") or "T20")
@@ -805,9 +906,9 @@ def main():
         else:
             print("All published-squad player histories already meet the collector target; shared H2H and venue panels will still refresh.")
 
-    target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
+    target_key=fixture_key(data)
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = (data.get("cricsheet_history_version") == 16 and
+    same_version = (data.get("cricsheet_history_version") == 17 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified and
                     data.get("cricsheet_history_full_squad") is full_published_squads)
@@ -848,6 +949,7 @@ def main():
 
     found = {key: [] for key in wanted}
     ground_found = []
+    ground_appearances = {}
     h2h_found = []
     target_teams=[str((data.get("target_match") or {}).get("team_1") or ""),str((data.get("target_match") or {}).get("team_2") or "")]
     target_venue = str((data.get("target_match") or {}).get("venue") or "").split(",")[0].strip()
@@ -876,6 +978,11 @@ def main():
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
                         for key, record in matches.items():
                             found[key].append(record)
+                        appearance = parse_ground_appearance(
+                            payload, filename, target_date, target_venue
+                        )
+                        if appearance:
+                            ground_appearances[appearance["match_id"]] = appearance
                         ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
                         if ground_record:
                             ground_found.append(ground_record)
@@ -912,6 +1019,83 @@ def main():
     print(f"Target-team Cricsheet H2H matches found: {len(h2h_found)}; unique H2H sample: {len(h2h_ordered)}.")
     log_match_rows("H2H", data["h2h_last_5"], h2h_found)
 
+    # Audit the per-team same-ground sample against an independent venue index.
+    # Statz.ai counts all T20 appearances; Cricsheet supplies the match-level
+    # records and identifies DLS/no-result matches that must be excluded.
+    statz_counts, statz_url = fetch_statz_ground_team_counts(target_venue, target_teams)
+    if statz_counts:
+        def team_counts(rows, teams_key):
+            counts = {team: 0 for team in target_teams}
+            for row in rows:
+                for side in row.get(teams_key) or []:
+                    matched = next((team for team in target_teams
+                                    if team_norm(side) == team_norm(team)), None)
+                    if matched:
+                        counts[matched] += 1
+            return counts
+        archive_counts = team_counts(ground_appearances.values(), "teams")
+        eligible_counts = team_counts(
+            [row for row in ground_appearances.values() if row.get("eligible")],
+            "teams",
+        )
+        valid_scorecard_counts = {team: 0 for team in target_teams}
+        valid_scorecard_ids = set()
+        for row in ground_found:
+            match_id = str(row.get("match_id") or "")
+            if not match_id or match_id in valid_scorecard_ids:
+                continue
+            valid_scorecard_ids.add(match_id)
+            sides = re.split(r"\s+vs\s+", str(row.get("teams") or ""), flags=re.I)
+            for side in sides:
+                matched = next((team for team in target_teams
+                                if team_norm(side) == team_norm(team)), None)
+                if matched:
+                    valid_scorecard_counts[matched] += 1
+        audit_matches = (
+            archive_counts == statz_counts
+            and eligible_counts == valid_scorecard_counts
+            and all(valid_scorecard_counts[team] > 0 for team in target_teams)
+        )
+        if audit_matches:
+            same_ground_state = dict(data.get("same_ground_last_5") or {})
+            excluded = {
+                team: archive_counts[team] - valid_scorecard_counts[team]
+                for team in target_teams
+            }
+            shown_counts = {
+                team: min(valid_scorecard_counts[team], 5)
+                for team in target_teams
+            }
+            same_ground_state.update({
+                "coverage_complete": True,
+                "coverage_source_url": statz_url,
+                "coverage_by_team": shown_counts,
+                "coverage_audit": {
+                    "status": "verified",
+                    "source_url": statz_url,
+                    "source_total_by_team": statz_counts,
+                    "cricsheet_total_by_team": archive_counts,
+                    "eligible_scorecards_by_team": valid_scorecard_counts,
+                    "excluded_by_team": excluded,
+                    "exclusion_rule": "DLS, no-result and abandoned matches are excluded.",
+                },
+                "coverage_index": {
+                    "complete": True,
+                    "source_url": statz_url,
+                    "team_appearances_before_fixture": shown_counts,
+                    "total_appearances_before_fixture": archive_counts,
+                    "excluded_by_team": excluded,
+                },
+                "source": "Cricsheet scorecards cross-checked against the Statz.ai men's T20 venue appearance index.",
+            })
+            data["same_ground_last_5"] = same_ground_state
+            print("Same-ground appearance audit reconciled to Statz.ai: " + json.dumps(valid_scorecard_counts, sort_keys=True))
+        else:
+            print("Statz.ai/Cricsheet same-ground audit did not reconcile; coverage remains unverified. "
+                  + json.dumps({"statz": statz_counts, "archive": archive_counts,
+                                "eligible": eligible_counts, "scorecards": valid_scorecard_counts}, sort_keys=True),
+                  file=sys.stderr)
+
     # Fill the exact-ground last-ten sample from sourced ball-by-ball archives.
     old_venue = data.get("venue_last_10_matches") or []
     venue_map = {(str(x.get("match_id") or ""), str(x.get("date") or ""), str(x.get("teams") or "")): x for x in old_venue}
@@ -941,7 +1125,7 @@ def main():
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
         data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["cricsheet_history_version"] = 16
+        data["cricsheet_history_version"] = 17
         data["cricsheet_history_target_key"] = target_key
     else:
         data.pop("cricsheet_history_checked_at", None)
@@ -950,7 +1134,21 @@ def main():
     data["cricsheet_archives_checked"] = archive_successes
     data["cricsheet_history_xi_verified"] = xi_verified
     data["cricsheet_history_full_squad"] = full_published_squads
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DATA.parent,
+            prefix=f".{DATA.name}.", suffix=".tmp", delete=False
+        ) as temporary:
+            temporary.write(payload)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+            temporary_path = Path(temporary.name)
+        os.replace(temporary_path, DATA)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
 
     incomplete = []
     for player in player_by_key.values():

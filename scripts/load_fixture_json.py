@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Apply data/fixture.json while preserving research for the same active fixture."""
-import json, re
+import json, os, re, tempfile
 from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[1]
+try:
+    from scripts.update_player_history_ledger import fixture_key
+except ModuleNotFoundError:
+    from update_player_history_ledger import fixture_key
 FIXTURE=ROOT/"data"/"fixture.json"
 DATA=ROOT/"data"/"research.json"
 def norm(value): return re.sub(r"[^a-z0-9]+","",str(value or "").casefold())
@@ -64,7 +68,9 @@ def main():
     # Teams and date alone are not a unique fixture identity (double-headers,
     # neutral venues and rescheduled matches can share them). Preserve research
     # only when the venue and, when both are known, provider fixture ID also match.
-    same_fixture=(old_key==key and norm(old_match.get("venue"))==norm(venue))
+    old_identity=fixture_key({"target_match":old_match})
+    new_identity=fixture_key({"target_match":target})
+    same_fixture=(old_identity==new_identity and all(old_identity.split("|")))
     old_match_id=str(old_match.get("cricbuzz_match_id") or "").strip()
     new_match_id=str(target.get("cricbuzz_match_id") or "").strip()
     if old_match_id and new_match_id and old_match_id != new_match_id:
@@ -166,11 +172,24 @@ def main():
             "cricket_australia_venue_records_found","cricket_australia_h2h_records_found","cricket_australia_h2h_candidates","cricket_australia_h2h_scorecards_found",
             "cricket_australia_h2h_failures","fenstats_venue_status","espncricinfo_direct_failures","espncricinfo_direct_success_count","tigzig_odi_records_added",
             "same_ground_last_5_status","same_ground_last_5_source","same_ground_last_5_note","venue_last_10_source","venue_last_10_dedup_note",
+            "player_history_ledger","google_player_history_checked_at","google_player_history_updated_count","google_player_history_failures",
             "ground_data_note","h2h_last_5_source","h2h_source","team_last_5_source","cricket_australia_venue_source","cricket_australia_h2h_source"):
             data.pop(field,None)
         for field in ("image_delivery","image_preview_delivery","prematch_alert","report_delivery"): data.pop(field,None)
         data["selected_fixture"]={"fixture_key":key,"fixture_id":key.replace("|","-"),"source":source,"source_urls":[source],"checked_at":datetime.now(timezone.utc).isoformat()}
-    DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    payload=json.dumps(data,indent=2,ensure_ascii=False)+"\n"
+    temporary_path=None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=DATA.parent,
+                prefix=f".{DATA.name}.",suffix=".tmp",delete=False) as temporary:
+            temporary.write(payload)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+            temporary_path=Path(temporary.name)
+        os.replace(temporary_path,DATA)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
     counts=[len(team["players"]) for team in data.get("teams",[])]
     msg="Verified XI retained and squad extras trimmed." if xi_confirmed else ("Research and XI preserved for unchanged fixture; XI remains subject to verification." if same_fixture else "New fixture initialized; old fixture caches cleared.")
     print(f"Fixture loaded: {names[0]} vs {names[1]} | {venue} | {date} {time}; {counts[0]}/{counts[1]} player rows. "+msg)

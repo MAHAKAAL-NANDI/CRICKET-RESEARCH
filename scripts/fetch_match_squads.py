@@ -667,6 +667,78 @@ def load_verified_fixture_squad_snapshot(fixture, target, expected, live_error):
     }
 
 
+def load_fixture_squad_evidence_snapshot(fixture, target, expected, live_error):
+    """Validate source-attributed per-team squad pools for pre-research staging.
+
+    This path does not claim a live refresh or official-XI verification. It
+    accepts only exact-fixture evidence metadata with supported source types,
+    matching source URLs, counts, and unique roster names.
+    """
+    from urllib.parse import urlparse
+
+    squads = fixture.get("squads") or {}
+    evidence = fixture.get("squad_evidence") or {}
+    sources = fixture.get("squad_sources") or {}
+    date = str(target.get("date") or "").strip()
+    match_id = str(target.get("cricbuzz_match_id") or "").strip()
+    competition = norm(target.get("competition") or "")
+    if not date or not match_id or "bigbash" not in competition:
+        raise SystemExit("Squad refresh: mixed-source evidence is not bound to a supported BBL fixture.") from live_error
+    if set(squads) != set(expected) or set(evidence) != set(expected) or set(sources) != set(expected):
+        raise SystemExit("Squad refresh: mixed-source evidence must cover both exact fixture teams.") from live_error
+
+    normalized = {}
+    for team in expected:
+        names = [re.sub(r"\s+", " ", str(name)).strip() for name in (squads.get(team) or [])]
+        team_evidence = evidence.get(team) or {}
+        source_url = str(sources.get(team) or "").strip()
+        if (not source_url.startswith("https://") or team_evidence.get("source_url") != source_url
+                or int(team_evidence.get("player_count") or 0) != len(names)
+                or len(names) < 11 or len(names) > 30
+                or len({norm(name) for name in names}) != len(names)):
+            raise SystemExit("Squad refresh: mixed-source evidence metadata or roster integrity failed for " + team + ".") from live_error
+        parsed = urlparse(source_url)
+        host = (parsed.hostname or "").casefold()
+        source_type = str(team_evidence.get("source_type") or "")
+        if source_type == "third_party_match_centre_squad_pool":
+            confirmation = str(team_evidence.get("official_club_confirmation") or "")
+            as_of = re.fullmatch(r"not_found_as_of_(\d{4}-\d{2}-\d{2})", confirmation)
+            # A discovery timestamp may precede the fixture date, but must not
+            # be later than it. Do not require the squad research date to equal
+            # the scheduled match date.
+            valid_as_of = bool(as_of and as_of.group(1) <= date)
+            valid_source = (
+                host in {"cricbuzz.com", "www.cricbuzz.com"}
+                and re.search(r"/cricket-match-facts/" + re.escape(match_id) + r"/", parsed.path)
+                and team_evidence.get("source_name") == "Cricbuzz"
+                and valid_as_of
+            )
+        elif source_type == "official_club_match_squad":
+            valid_source = (
+                host == "www.adelaidestrikers.com.au"
+                and re.fullmatch(r"/news/4630198/thornton-returns-to-strikers-squad-ahead-of-bbl16-clash/?", parsed.path)
+                and team_evidence.get("official_club_confirmation") == "published"
+                and team_evidence.get("source_name") == "Adelaide Strikers"
+            )
+        else:
+            valid_source = False
+        if not valid_source:
+            raise SystemExit("Squad refresh: unsupported or mismatched per-team source evidence for " + team + ".") from live_error
+        normalized[team] = names
+
+    return normalized, {
+        "provider": "Fixture source-attributed squad evidence",
+        "source_url": str(fixture.get("squad_source") or ""),
+        "team_sources": dict(sources),
+        "fixture_evidence_attributed": True,
+        "live_refresh_verified": False,
+        "snapshot_verified": False,
+        "live_fetch_error": str(live_error),
+        "team_counts": {team: len(names) for team, names in normalized.items()},
+        "note": "Source attribution and roster integrity validated; live source refresh and official XI are not verified.",
+    }
+
+
 def main(apply_verified_xi=False, preserve_published_squads=False):
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
     target = fixture.get("target_match") or {}
@@ -683,8 +755,6 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
     team_sources = {team: str(squad_sources.get(team) or source).strip() for team in expected}
     if any(not value.startswith("https://") for value in team_sources.values()):
         raise SystemExit("Fixture squad loader: each team squad source must be HTTPS.")
-    if any(value != source for value in team_sources.values()):
-        raise SystemExit("Fixture squad loader: per-team source URLs must agree with the single configured match-squads page.")
     # Never treat fixture.json's cached names as a live squad refresh. Fetch the
     # exact provider page now and use only its parsed roster as the player source.
     target_for_squad = dict(target)
@@ -701,9 +771,25 @@ def main(apply_verified_xi=False, preserve_published_squads=False):
         # cached squad snapshot for a live, exact-fixture refresh.
         if not preserve_published_squads:
             raise
-        live_squads, live_evidence = load_verified_fixture_squad_snapshot(
-            fixture, target, expected, live_error
-        )
+        try:
+            live_squads, live_evidence = load_verified_fixture_squad_snapshot(
+                fixture, target, expected, live_error
+            )
+        except SystemExit as snapshot_error:
+            # Mixed-source fixtures can retain an explicitly attributed
+            # pre-research squad pool. This is not represented as a live
+            # refresh or an integrity-verified official snapshot.
+            try:
+                live_squads, live_evidence = load_fixture_squad_evidence_snapshot(
+                    fixture, target, expected, live_error
+                )
+            except SystemExit as mixed_error:
+                raise SystemExit(
+                    "Squad refresh: no verified official snapshot exists and mixed-source "
+                    "evidence is unavailable; live source failures: " + str(live_error)
+                    + "; snapshot validation: " + str(snapshot_error)
+                    + "; mixed-source validation: " + str(mixed_error)
+                ) from mixed_error
     squads = live_squads
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
