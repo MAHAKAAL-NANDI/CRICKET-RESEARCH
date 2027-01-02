@@ -80,6 +80,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         run: python scripts/fetch_google_player_histories.py
+      - name: Recover player histories from Cricbuzz profile scorecards
+        continue-on-error: true
+        run: python scripts/fetch_cricbuzz_player_histories.py
       - name: Audit independently verified short T20 careers
         continue-on-error: true
         run: python scripts/audit_advancecricket_short_careers.py
