@@ -73,9 +73,6 @@ jobs:
       - name: Recover player histories from Cricsheet match archives
         continue-on-error: true
         run: python scripts/fetch_cricsheet_histories.py
-      - name: Recover player histories from Cricket Australia scorecards
-        continue-on-error: true
-        run: python scripts/fetch_cricket_australia_histories.py
       - name: Run individual Google searches and fetch Cricbuzz and ESPN scorecards
         continue-on-error: true
         timeout-minutes: 35
@@ -86,6 +83,9 @@ jobs:
       - name: Audit independently verified short T20 careers
         continue-on-error: true
         run: python scripts/audit_advancecricket_short_careers.py
+      - name: Recover player histories from Cricket Australia scorecards
+        continue-on-error: true
+        run: python scripts/fetch_cricket_australia_histories.py
       - name: Normalize only evidence-verified T20-family histories
         continue-on-error: true
         run: python scripts/enforce_t20_histories.py --mark --full-published-squads
