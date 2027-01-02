@@ -304,5 +304,36 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(records[0]["gender"], "female")
         self.assertEqual(records[0]["format"], "T20I")
 
+    def test_cross_format_history_merger_counts_latest_ten_actual_matches(self):
+        rows = []
+        for i, fmt in enumerate(["TEST", "ODI", "T20", "T20I", "IT20"] * 2):
+            day = f"2026-12-{20-i:02d}"
+            url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+            rows.append({
+                "date": day, "opponent": f"Opponent {i}", "format": fmt, "gender": "male",
+                "source": url, "source_url": url,
+                "source_name": "Cricbuzz player profile match-history",
+                "match_date": day, "fetched_at": "2027-01-02T10:00:00Z",
+                "match_id": f"profile-match-{i}",
+                "batting": {"runs": i}, "bowling": {"status": "did_not_bowl"},
+            })
+        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 10)
+        merged = cricbuzz.merge_history_records(rows, [], "male", "2027-01-03")
+        self.assertEqual(len(merged), 10)
+        self.assertEqual(merged[0]["format"], "TEST")
+
+    def test_cross_format_history_rejects_future_wrong_gender_and_unknown_format(self):
+        url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+        base = {
+            "date": "2026-12-20", "opponent": "Opponent", "format": "ODI",
+            "gender": "male", "source": url, "match_id": "profile-match",
+            "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+        }
+        rows = [base, dict(base, match_id="future", date="2027-01-03"),
+                dict(base, match_id="women", gender="female"),
+                dict(base, match_id="unknown", format="UNKNOWN")]
+        self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
