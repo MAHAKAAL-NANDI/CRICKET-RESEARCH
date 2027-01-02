@@ -474,7 +474,12 @@ def merge_t20_records(fresh, existing, target_gender=None, before_date=None):
 
 def _verified_history_record(record, target_gender=None, before_date=None):
     """Accept sourced men's Test, List A/ODI and T20-family appearances."""
-    if not isinstance(record, dict) or str(record.get("format") or "").upper() not in HISTORY_FORMATS:
+    if not isinstance(record, dict):
+        return False
+    record_format = str(record.get("format") or "").upper()
+    if record_format not in HISTORY_FORMATS:
+        return False
+    if target_gender == "male" and record_format.startswith(("W", "W-")):
         return False
     date = str(record.get("date") or "")
     if not date or (before_date and date >= before_date):
@@ -643,7 +648,7 @@ def main():
                 "partial_verified_history" if ordered else "no_verified_records_in_checked_sources"
             )
             player["history_required_records"] = 10
-            if len(ordered) < 10:
+            if verified_count < 10:
                 failures += 1
             player["history_coverage_note"] = (
                 f"{verified_count} verified matches across formats found; no records were padded."
