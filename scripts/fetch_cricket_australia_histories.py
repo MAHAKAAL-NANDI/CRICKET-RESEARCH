@@ -207,10 +207,11 @@ def merge(player,incoming):
         fresh_verified = verify_record(fresh, player.get("name"))[0]
         old_verified = verify_record(old, player.get("name"))[0]
         if fresh_verified and not old_verified:
-            # Replace only the canonical source binding with the verified row;
-            # retain all earlier URLs in the sources list for audit.
-            for field in ("source","match_id","player_name","verification"):
-                if fresh.get(field):
+            # The old figures may be hand-entered or profile-derived. Replace
+            # them together with the evidence; never attach a scorecard hash to
+            # statistics parsed from a different source.
+            for field in ("source","match_id","player_name","verification","batting","bowling"):
+                if field in fresh:
                     old[field] = fresh[field]
         for field in ("opponent","competition","venue","format","source","match_id","source_name","verification","player_name"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
