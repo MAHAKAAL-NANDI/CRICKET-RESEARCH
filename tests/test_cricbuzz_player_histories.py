@@ -357,10 +357,12 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertTrue({"FC", "LIST A", "TEST", "ODI", "T10"}.issubset(cricbuzz.HISTORY_FORMATS))
 
     def test_cross_format_history_rejects_future_wrong_gender_and_unknown_format(self):
-        url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+        # This test exercises scorecard-backed rows. Profile-table URLs are
+        # discovery leads and must not be accepted as verified match evidence.
+        url = "https://www.cricbuzz.com/live-cricket-scorecard/12345/example-match"
         base = {
             "date": "2026-12-20", "opponent": "Opponent", "format": "ODI",
-            "gender": "male", "source": url, "match_id": "profile-match",
+            "gender": "male", "source": url, "match_id": "scorecard:12345",
             "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
         }
         rows = [base, dict(base, match_id="future", date="2027-01-03"),
