@@ -148,12 +148,15 @@ class GooglePlayerProfileParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.current = None
         self.profiles = []
+        self.raw_hrefs = []
 
     def handle_starttag(self, tag, attrs):
         if tag != "a":
             return
         attributes = dict(attrs)
         href = attributes.get("href") or attributes.get("data-href") or attributes.get("data-url") or ""
+        if href:
+            self.raw_hrefs.append(href)
         parsed = normalize_google_result_href(href)
         host = (parsed.hostname or "").casefold()
         match = PROFILE_RE.match(parsed.path)
@@ -216,12 +219,15 @@ class GoogleCricbuzzPerformanceParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.matches = []
+        self.raw_hrefs = []
 
     def handle_starttag(self, tag, attrs):
         if tag != "a":
             return
         attributes = dict(attrs)
         href = attributes.get("href") or attributes.get("data-href") or attributes.get("data-url") or ""
+        if href:
+            self.raw_hrefs.append(href)
         parsed = normalize_google_result_href(href)
         host = (parsed.hostname or "").casefold()
         if parsed.scheme != "https" or host not in {
