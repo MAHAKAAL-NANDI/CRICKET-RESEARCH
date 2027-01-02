@@ -156,10 +156,13 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
 
     def test_history_format_normalizer_accepts_test_and_list_a(self):
         from scripts.enforce_t20_histories import canonical_history_format
-        self.assertEqual(canonical_history_format("First Class"), "TEST")
-        self.assertEqual(canonical_history_format("Sheffield Shield"), "TEST")
-        self.assertEqual(canonical_history_format("List A"), "ODI")
-        self.assertEqual(canonical_history_format("One Day"), "ODI")
+        self.assertEqual(canonical_history_format("First Class"), "FC")
+        self.assertEqual(canonical_history_format("Sheffield Shield"), "FC")
+        self.assertEqual(canonical_history_format("List A"), "LIST A")
+        self.assertEqual(canonical_history_format("One-Day Cup"), "LIST A")
+        self.assertEqual(canonical_history_format("One Day"), "")
+        self.assertEqual(canonical_history_format("ODI"), "ODI")
+        self.assertEqual(canonical_history_format("Test"), "TEST")
         self.assertEqual(canonical_history_format("T20I"), "T20I")
 
     def test_t20_fixture_keeps_verified_multi_format_history_rows(self):

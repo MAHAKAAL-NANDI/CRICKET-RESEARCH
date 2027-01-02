@@ -80,9 +80,13 @@ def canonical_history_format(value):
         return "IT20"
     if compact.startswith("T20"):
         return "T20"
-    if compact.startswith(("TEST", "FIRSTCLASS", "SHEFFIELDSHIELD", "YTEST")):
+    if compact.startswith(("FIRSTCLASS", "SHEFFIELDSHIELD", "FC")):
+        return "FC"
+    if compact.startswith(("LISTA", "ONEDAYCUP")):
+        return "LIST A"
+    if compact.startswith(("TEST", "YTEST")):
         return "TEST"
-    if compact.startswith(("ODI", "LISTA", "ONEDAY", "YODI")):
+    if compact.startswith(("ODI", "YODI")):
         return "ODI"
     return ""
 
