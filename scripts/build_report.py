@@ -16,6 +16,10 @@ try:
 except ModuleNotFoundError:
     from scripts.venue_names import canonical_ground
 from validate_research_ready import derive_ground_stats
+try:
+    from report_player_selection import select_report_players
+except ModuleNotFoundError:
+    from scripts.report_player_selection import select_report_players
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "research.json"
@@ -28,7 +32,7 @@ def clean(x):
     return "" if x is None else x
 
 
-def role_group(role, verified=True):
+def role_group(role, verified=False):
     if verified is False:
         return "Unverified"
     r = " ".join(re.sub(r"[^a-z]+", " ", str(role or "").casefold()).split())
@@ -47,6 +51,15 @@ def normalize_player_name(name):
 def is_dismissed(player, dismissed_names):
     player_name = normalize_player_name(player.get("name"))
     return bool(player_name) and player_name in dismissed_names
+
+
+def players_for_report(team_players, xi_is_verified, dismissed_names=None):
+    """Keep squad/history rows intact; dismissals are only live-strip state."""
+    return select_report_players(
+        team_players,
+        partial_squad_report=not bool(xi_is_verified),
+        live_dismissed_players=dismissed_names or set(),
+    )
 
 
 def verified_xi_names(xi, team_name, match_key):
@@ -282,11 +295,17 @@ def main():
 
         grouped = []
         for team in teams:
+            # Dismissals belong to the live-match strip, never to the player
+            # history list. Keep every published-squad member until both exact-
+            # fixture XIs are verified; after that, the XI filter above leaves
+            # the eleven official players for this section.
+            report_players = players_for_report(
+                team.get("players", []), xi_is_verified, dismissed_names
+            )
             players = [
-                p for p in team.get("players", [])
+                p for p in report_players
                 if p.get("name")
-                and role_group(p.get("role"), p.get("role_verified", True)) == group
-                and not is_dismissed(p, dismissed_names)
+                and role_group(p.get("role"), p.get("role_verified", False)) == group
             ]
             grouped.append(players)
 
@@ -517,11 +536,13 @@ def main():
 
     # Live dismissal filtering affects the active ranked list only; source/history data is preserved.
     ws.merge_cells("A3:X3")
-    if dismissed_names:
-        removed = ", ".join(sorted(dismissed_names))
-        status = f"LIVE ACTIVE LIST — dismissed players removed: {removed}. Remaining players retain their supplied best-to-next-best order."
+    if apply_dismissals and dismissed_names:
+        listed = ", ".join(sorted(dismissed_names))
+        status = f"LIVE DISMISSAL STATUS — {listed}. Dismissed players remain in the player-history list; historical rows are retained."
+    elif apply_dismissals:
+        status = "LIVE DISMISSAL STATUS — no dismissals in the fresh exact-fixture snapshot. Player-history rows are retained."
     else:
-        status = "LIVE ACTIVE LIST — no dismissed players recorded. Confirmed dismissal names in live_state.dismissed_players are removed from this list; historical records remain preserved."
+        status = "LIVE DISMISSAL STATUS — fresh exact-fixture dismissal data unavailable or stale; no dismissal state applied. Player-history rows are retained."
     ws["A3"] = status
     ws["A3"].font = Font(name="Arial", size=8, bold=True, color="9C0006" if dismissed_names else GREY)
     ws["A3"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)

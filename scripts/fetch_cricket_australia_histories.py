@@ -273,14 +273,19 @@ def main():
     data=json.loads(DATA.read_text(encoding="utf-8"))
     # Official Cricket Australia scorecards can enrich the full published squad pre-toss.
     target=data.get("target_match") or {}; target_date=str(target.get("date") or "")
-    if str(target.get("format") or "").upper() in {"ODI","WODI"} and "women" in str(target.get("team_1") or "").casefold():
+    target_gender=str(target.get("gender") or "").casefold()
+    target_labels=" ".join(str(target.get(k) or "") for k in ("team_1","team_2","competition")).casefold()
+    is_womens_fixture=target_gender in {"female","women","woman"} or any(
+        token in target_labels for token in ("women","woman","female")
+    )
+    if is_womens_fixture:
         checked=datetime.now(timezone.utc).isoformat()
         data["cricket_australia_player_history_checked_at"]=checked
         data["cricket_australia_player_history_version"]=3
         data["cricket_australia_player_history_target_key"]="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
-        data["cricket_australia_player_history_status"]="skipped_unsupported_format"
+        data["cricket_australia_player_history_status"]="skipped_gender_unsupported"
         DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-        print("Cricket Australia adapter supports men's Big Bash/T20 Max T20; skipped for Women's ODI without reducing history targets.")
+        print("Cricket Australia adapter is men-only; skipped this women's fixture cleanly without changing player-history coverage or marking it complete.")
         return 0
     if not target_date: raise SystemExit("Target fixture date missing.")
     target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])

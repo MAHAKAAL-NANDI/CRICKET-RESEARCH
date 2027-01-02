@@ -1,5 +1,6 @@
 import unittest
 import json
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.fetch_google_player_histories import (
@@ -8,10 +9,56 @@ from scripts.fetch_google_player_histories import (
     cricbuzz_scorecard_record, google_cricbuzz_match_candidates,
     collect_google_cricbuzz_scorecards, verified_t20_history_count,
     merge_known_scorecard_candidates, collection_failure_reason,
+    google_search_fetch,
 )
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
+    def test_google_429_uses_bounded_retry_after_then_recovers(self):
+        calls = []
+        waits = []
+
+        class RateLimited(Exception):
+            code = 429
+            headers = {"Retry-After": "3"}
+
+        def fetcher(_url):
+            calls.append(_url)
+            if len(calls) == 1:
+                raise RateLimited("rate limited")
+            return "<html>recovered</html>"
+
+        result = google_search_fetch(
+            "https://www.google.com/search?q=player",
+            fetcher=fetcher,
+            sleep=waits.append,
+            max_attempts=3,
+        )
+        self.assertEqual(result, "<html>recovered</html>")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(waits, [3])
+
+    def test_google_429_stops_after_bounded_attempts(self):
+        calls = []
+        waits = []
+
+        class RateLimited(Exception):
+            code = 429
+
+        def fetcher(_url):
+            calls.append(_url)
+            raise RateLimited("rate limited")
+
+        with self.assertRaises(RateLimited):
+            google_search_fetch(
+                "https://www.google.com/search?q=player",
+                fetcher=fetcher,
+                sleep=waits.append,
+                max_attempts=3,
+            )
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(waits, [2, 4])
+
     def test_source_failure_does_not_block_when_verified_history_is_complete(self):
         reason = collection_failure_reason(10, ["ESPNcricinfo: HTTP 403"], "complete_last_10")
         self.assertIsNone(reason)
@@ -23,6 +70,18 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
     def test_low_record_count_without_source_error_remains_a_readiness_failure(self):
         reason = collection_failure_reason(8, [], "partial_verified_history")
         self.assertEqual(reason, "Only 8/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+
+
+    def test_short_career_is_ready_only_with_explicit_complete_audit(self):
+        self.assertIsNone(collection_failure_reason(6, [], "complete_career_under_10", True))
+
+    def test_short_career_status_without_complete_audit_remains_blocked(self):
+        reason = collection_failure_reason(6, [], "complete_career_under_10", False)
+        self.assertEqual(reason, "Only 6/10 verified T20-family records after Cricbuzz and ESPN Google searches.")
+
+    def test_short_career_with_source_error_and_invalid_audit_remains_blocked(self):
+        reason = collection_failure_reason(6, ["ESPNcricinfo: HTTP 403"], "complete_career_under_10", False)
+        self.assertEqual(reason, "ESPNcricinfo: HTTP 403")
 
     def test_direct_script_bootstraps_repository_root_before_package_import(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" /
@@ -257,6 +316,36 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2027-01-10")
         self.assertEqual(candidates, [])
 
+    def test_womens_google_search_uses_fixture_competition_and_both_teams(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        queries = []
+        html = (
+            '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">'
+            'Player scorecard</a>'
+        )
+
+        def searcher(url):
+            queries.append(parse_qs(urlsplit(url).query)["q"][0])
+            return html
+
+        found = google_cricbuzz_match_candidates(
+            "Sample Women Player",
+            "2027-01-02",
+            searcher=searcher,
+            target_gender="female",
+            target_match={
+                "competition": "Women's Super Smash 2026-27",
+                "team_1": "Wellington Blaze Women",
+                "team_2": "Otago Sparks Women",
+            },
+        )
+        self.assertTrue(found)
+        self.assertTrue(any("Women's Super Smash 2026-27" in query for query in queries))
+        self.assertTrue(any("Wellington Blaze Women" in query for query in queries))
+        self.assertTrue(any("Otago Sparks Women" in query for query in queries))
+        self.assertFalse(any("T20 Blast" in query or "T20 Max" in query for query in queries))
+
     def test_google_search_returns_deduplicated_match_candidates(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'
         found = google_cricbuzz_match_candidates(
@@ -340,6 +429,42 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
              "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"}},
         ]
         self.assertEqual(verified_t20_history_count(rows, "2026-12-30", "male"), 1)
+
+    def test_google_candidates_that_fail_scorecard_verification_are_reported(self):
+        player = {"name": "Unregistered Test Player", "recent_matches": []}
+        with (
+            patch(
+                "scripts.fetch_google_player_histories.google_cricbuzz_match_candidates",
+                return_value=[{"match_id": "12345"}],
+            ),
+            patch(
+                "scripts.fetch_google_player_histories.fetch_cricbuzz_scorecard_json",
+                return_value=("{}", {}),
+            ),
+            patch(
+                "scripts.fetch_google_player_histories.cricbuzz_scorecard_record",
+                return_value=None,
+            ),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "none passed exact player-identity"):
+                collect_google_cricbuzz_scorecards(
+                    player, "2026-12-30", target_gender="female",
+                    target_match={"competition": "Women's Super Smash"},
+                )
+
+    def test_google_discovery_failure_is_raised_when_no_verified_fallback_history_exists(self):
+        def blocked_search(_url):
+            raise RuntimeError("Google search blocked by test fixture")
+
+        player = {"name": "Unregistered Test Player", "recent_matches": []}
+        with self.assertRaisesRegex(RuntimeError, "Google discovery"):
+            collect_google_cricbuzz_scorecards(
+                player,
+                "2026-12-30",
+                target_gender="female",
+                searcher=blocked_search,
+                fetcher=lambda _url: "",
+            )
 
     def test_google_cricbuzz_collector_persists_hashed_real_scorecard_id(self):
         html = '<a href="https://www.cricbuzz.com/player-match-performance/match/159243/player/18415/batting">Calvin</a>'

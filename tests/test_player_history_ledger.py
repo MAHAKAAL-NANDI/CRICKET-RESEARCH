@@ -4,7 +4,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.update_player_history_ledger import refresh_player_history_ledger, validate_player_history_ledger
+from scripts.update_player_history_ledger import (
+    _is_identity_discovery_failure,
+    refresh_player_history_ledger,
+    validate_player_history_ledger,
+)
 
 
 def make_records(count):
@@ -97,6 +101,40 @@ class PlayerHistoryLedgerTests(unittest.TestCase):
         self.assertEqual(player["history_recovery"]["status"], "AUDITED_SHORT_CAREER")
         self.assertEqual(player["history_recovery"]["verified_records"], 3)
         self.assertTrue(data["player_history_ledger"]["complete"])
+
+    def test_verified_nzc_identity_clears_stale_profile_discovery_failures_only(self):
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2026-12-30"},
+            "google_player_history_failures": {
+                "Player A": "Google profile link not found; no unique exact-name profile"
+            },
+            "espncricinfo_direct_failures": {
+                "Player A": "ambiguous identity for ESPN profile"
+            },
+            "nzc_archive_player_history_failures": {
+                "Player A": "HTTP 403 while fetching archive scorecard"
+            },
+            "teams": [{"name": "A", "players": [{
+                "name": "Player A", "recent_matches": make_records(4),
+                "history_status": "partial_verified_history",
+                "nzc_archive_profile_verified": True,
+            }]}],
+        }
+        refresh_player_history_ledger(data, "2026-12-29T00:00:00+00:00")
+        recovery = data["teams"][0]["players"][0]["history_recovery"]
+        self.assertNotIn("Google discovery", recovery["provider_failures"])
+        self.assertNotIn("ESPNcricinfo", recovery["provider_failures"])
+        self.assertIn("New Zealand Cricket official archive", recovery["provider_failures"])
+        self.assertEqual(recovery["status"], "RETRY_REQUIRED")
+        self.assertEqual(recovery["verified_records"], 4)
+        self.assertFalse(data["player_history_ledger"]["complete"])
+
+    def test_identity_failure_matching_uses_phrase_boundaries(self):
+        self.assertTrue(_is_identity_discovery_failure("ambiguous identity for ESPN profile"))
+        self.assertTrue(_is_identity_discovery_failure("exact-name profile link not found"))
+        self.assertTrue(_is_identity_discovery_failure("Google did not identify one unambiguous ESPN player profile"))
+        self.assertFalse(_is_identity_discovery_failure("An unambiguous profile was found and verified"))
+        self.assertFalse(_is_identity_discovery_failure("HTTP 403 while fetching scorecard"))
 
     def test_ambiguous_identity_is_not_misclassified_as_a_transient_provider_failure(self):
         data = {

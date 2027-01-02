@@ -11,6 +11,8 @@ on:
       - fix/cricbuzz-scorecard-fallback
       - fix/bosisto-gilkes-cricbuzz-profile-fallback
       - fix/google-player-scorecard-discovery
+      - fix/player-list-retain-dismissed-history
+      - fix/cricket-research-reconcile-jan02
     paths:
       - .github/workflows/research-only.yml
       - .github/workflows/build-report.yml
@@ -46,6 +48,8 @@ on:
       - scripts/fetch_espncricinfo_statsguru_direct.py
       - tests/test_espncricinfo_statsguru_direct.py
       - scripts/fetch_google_player_histories.py
+      - scripts/fetch_nzc_archive_player_histories.py
+      - tests/test_nzc_archive_player_histories.py
       - scripts/fetch_northern_territory_top_end_histories.py
       - scripts/audit_advancecricket_short_careers.py
       - scripts/fetch_espn_player_histories.py
