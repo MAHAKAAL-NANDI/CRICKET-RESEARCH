@@ -1,5 +1,5 @@
 import unittest
-from scripts.history_verification import build_verification
+from scripts.history_verification import build_verification, verify_record
 from unittest.mock import patch
 
 from scripts.audit_advancecricket_short_careers import (
@@ -118,6 +118,10 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             player["recent_matches"][0], "Will Malajczuk", "cricket_australia",
             b"official scorecard bytes for fixture 40731",
         )
+        valid_record, verification_reason = verify_record(
+            player["recent_matches"][0], "Will Malajczuk",
+        )
+        self.assertTrue(valid_record, verification_reason)
         profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
         def fake_fetch(url):
             if url == profile_url:
