@@ -220,8 +220,25 @@ def google_search(query: str, timeout=12):
 
 
 def _matches_domain(url: str, domain: str) -> bool:
-    host = (urllib.parse.urlsplit(url).hostname or "").casefold().rstrip(".")
-    return host == domain or host.endswith("." + domain)
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        host = (parsed.hostname or "").casefold().rstrip(".")
+        return (parsed.scheme.casefold() == "https" and not parsed.username and not parsed.password
+                and parsed.port in (None, 443)
+                and (host == domain or host.endswith("." + domain)))
+    except ValueError:
+        return False
+
+
+class _SameDomainRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, domain):
+        super().__init__()
+        self.domain = domain
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _matches_domain(newurl, self.domain):
+            raise urllib.error.HTTPError(newurl, code, "Redirect outside approved domain blocked", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def fetch_page(url: str, domain: str, timeout=6) -> dict:
@@ -230,7 +247,8 @@ def fetch_page(url: str, domain: str, timeout=6) -> dict:
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; CricketResearch/1.0)",
         "Accept": "text/html,application/xhtml+xml"})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    opener = urllib.request.build_opener(_SameDomainRedirect(domain))
+    with opener.open(request, timeout=timeout) as response:
         final_url = response.geturl()
         if not _matches_domain(final_url, domain):
             raise ValueError("Page redirected outside the current whitelist domain")
