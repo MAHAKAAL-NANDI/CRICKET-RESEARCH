@@ -1,6 +1,7 @@
 import re
 import unittest
 from pathlib import Path
+from scripts.history_verification import build_verification, verify_record
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,34 @@ class CricsheetWorkflowVersionTests(unittest.TestCase):
             self.assertEqual(parsed["ashton turner"]["format"], "T20")
         finally:
             collector.TARGET_FORMAT, collector.TARGET_GENDER = old_format, old_gender
+
+    def test_cricsheet_merge_prioritizes_verified_rows_before_ten_record_limit(self):
+        from scripts.fetch_cricsheet_histories import merge_records
+        existing = []
+        for i in range(10):
+            row = {
+                "date": f"2026-01-{i + 1:02d}", "opponent": f"Verified Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"verified-{i}",
+                "source": "https://cricsheet.org/downloads/all_json.zip",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            }
+            row["verification"] = build_verification(
+                "cricsheet", row["source"], f"verified-{i}".encode(),
+                "2026-12-25T00:00:00+00:00", row, "Example Player",
+            )
+            existing.append(row)
+        newer_unverified = [
+            {
+                "date": f"2026-12-{i + 1:02d}", "opponent": f"Unverified Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"unverified-{i}",
+                "source": "https://cricsheet.org/downloads/all_json.zip",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            }
+            for i in range(10)
+        ]
+        merged = merge_records(newer_unverified, existing)
+        self.assertEqual(len(merged), 10)
+        self.assertTrue(all(verify_record(row, "Example Player")[0] for row in merged))
 
     def test_cricsheet_history_merge_keeps_two_opponents_on_the_same_date(self):
         from scripts.fetch_cricsheet_histories import merge_records
