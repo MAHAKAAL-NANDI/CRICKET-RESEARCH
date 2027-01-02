@@ -1,5 +1,6 @@
 """Shared verification and cross-provider reconciliation for player scorecards."""
 from datetime import datetime, timezone
+import hashlib
 import re
 from urllib.parse import urlsplit
 
@@ -36,6 +37,22 @@ def history_key(record):
         normalize_opponent(record.get("opponent")),
         str(record.get("format") or "").upper().strip(),
     )
+
+def build_verification(provider, source_url, content_bytes, retrieved_at, record, player_name):
+    """Build evidence from the exact response bytes consumed by a scorecard parser."""
+    if not isinstance(content_bytes, (bytes, bytearray)) or not content_bytes:
+        raise ValueError("raw fetched scorecard bytes are required")
+    return {
+        "provider": str(provider or "").casefold(),
+        "source_url": str(source_url or "").strip(),
+        "content_sha256": hashlib.sha256(bytes(content_bytes)).hexdigest(),
+        "retrieved_at": str(retrieved_at or ""),
+        "match_id": str(record.get("match_id") or "").strip(),
+        "player_name": str(player_name or "").strip(),
+        "opponent": str(record.get("opponent") or "").strip(),
+        "date": str(record.get("date") or record.get("match_date") or "")[:10],
+        "format": str(record.get("format") or "").upper().strip(),
+    }
 
 def verify_record(record, player_name=None):
     """Validate a record's retrieval evidence and exact row/evidence bindings."""
