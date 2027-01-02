@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from scripts.history_verification import build_verification
+from scripts.history_verification import build_verification, verify_record
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -25,6 +25,9 @@ def attach_verified_cricbuzz_row(row, player_name, index):
         "cricbuzz", url, f'{{"scorecard":{index}}}'.encode(),
         row["fetched_at"], row, player_name,
     )
+    valid, reason = verify_record(row, player_name)
+    if not valid:
+        raise AssertionError("test evidence fixture invalid: " + reason)
     return row
 
 
