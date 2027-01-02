@@ -115,10 +115,10 @@ def validate_player_history(player, target_date, target_format, target_gender, a
     if target_gender == "male":
         # Histories are the latest ten actual senior matches across formats,
         # not just T20 appearances; every row must still carry explicit male provenance.
-        accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20"}
+        accepted_formats = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20"}
         target_aliases = {"T20", "T20I", "IT20"}
     elif target_gender == "female":
-        accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
+        accepted_formats = {"FC", "LIST A", "TEST", "ODI", "T10", "T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
         # Only women's-prefixed formats carry gender inherently; generic T20I
         # or cross-format Test/ODI history needs an explicit matching tag.
         target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
