@@ -389,31 +389,41 @@ def parse_ground_appearance(payload, filename, target_date, target_venue):
 def parse_statz_ground_team_counts(html, team_names):
     """Read the T20 side-appearance audit table from Statz.ai ground index HTML."""
     try:
-        from scripts.fetch_google_discovered_venue import PageParser, find_table, col
+        from scripts.fetch_google_discovered_venue import PageParser, norm_header, col
     except ImportError:
-        from fetch_google_discovered_venue import PageParser, find_table, col
+        from fetch_google_discovered_venue import PageParser, norm_header, col
     parser = PageParser()
     parser.feed(str(html or ""))
-    header, rows = find_table(parser.tables, ("side", "p", "w", "l"))
-    if header is None:
-        return {}
-    try:
-        p_index = col(header, "p")
-    except (StopIteration, ValueError):
-        return {}
-    counts = {}
-    for row in rows:
-        if p_index >= len(row):
+    candidates = []
+    for table in parser.tables:
+        if not isinstance(table, list) or len(table) < 2:
             continue
-        first_cell = norm(row[0] if row else "")
-        for team in team_names:
-            key = norm(team)
-            if not key or key not in first_cell:
+        header = [norm_header(cell) for cell in table[0]]
+        if not all(any(term in value for value in header) for term in ("side", "p", "w", "l")):
+            continue
+        try:
+            p_index = col(header, "p")
+        except (StopIteration, ValueError):
+            continue
+        counts = {}
+        for row in table[1:]:
+            if not row or p_index >= len(row):
                 continue
-            match = re.search(r"\d+", str(row[p_index] or ""))
-            if match:
-                counts[str(team)] = int(match.group(0))
-    return counts if len(counts) == len(team_names) and all(0 < n <= 5 for n in counts.values()) else {}
+            first_cell = norm(row[0])
+            for team in team_names:
+                key = norm(team)
+                if key and key in first_cell:
+                    match = re.search(r"\d+", str(row[p_index] or ""))
+                    if match:
+                        counts[str(team)] = int(match.group(0))
+        if len(counts) == len(team_names) and all(n > 0 for n in counts.values()):
+            candidates.append(counts)
+    if not candidates:
+        return {}
+    largest_total = max(sum(candidate.values()) for candidate in candidates)
+    best = [candidate for candidate in candidates if sum(candidate.values()) == largest_total]
+    signatures = {tuple(sorted(candidate.items())) for candidate in best}
+    return best[0] if len(signatures) == 1 else {}
 
 
 def fetch_statz_ground_team_counts(venue, team_names):
@@ -1035,7 +1045,7 @@ def main():
         audit_matches = (
             archive_counts == statz_counts
             and eligible_counts == valid_scorecard_counts
-            and all(0 < valid_scorecard_counts[team] <= 5 for team in target_teams)
+            and all(valid_scorecard_counts[team] > 0 for team in target_teams)
         )
         if audit_matches:
             same_ground_state = dict(data.get("same_ground_last_5") or {})
@@ -1043,10 +1053,14 @@ def main():
                 team: archive_counts[team] - valid_scorecard_counts[team]
                 for team in target_teams
             }
+            shown_counts = {
+                team: min(valid_scorecard_counts[team], 5)
+                for team in target_teams
+            }
             same_ground_state.update({
                 "coverage_complete": True,
                 "coverage_source_url": statz_url,
-                "coverage_by_team": valid_scorecard_counts,
+                "coverage_by_team": shown_counts,
                 "coverage_audit": {
                     "status": "verified",
                     "source_url": statz_url,
@@ -1059,7 +1073,7 @@ def main():
                 "coverage_index": {
                     "complete": True,
                     "source_url": statz_url,
-                    "team_appearances_before_fixture": valid_scorecard_counts,
+                    "team_appearances_before_fixture": shown_counts,
                     "total_appearances_before_fixture": archive_counts,
                     "excluded_by_team": excluded,
                 },
