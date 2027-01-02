@@ -104,8 +104,8 @@ def canonical_gender(value):
 
 
 def is_t20_family_format(value):
-    """Recognize explicit T20-family labels and common league-qualified variants."""
-    return bool(canonical_t20_format(value))
+    """Recognize only T20-family labels, not the broader career-history formats."""
+    return canonical_t20_format(value) in {"T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I"}
 
 
 def normalize_histories(data, mark=False, checked=None, full_published_squads=False):
