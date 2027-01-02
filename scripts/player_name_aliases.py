@@ -22,6 +22,7 @@ ALIASES = {
     "oliver patterson": "oliver patterson",
     # Published squad short name; provider profiles use the full first name.
     "mitch perry": "mitchell perry",
+    "matt gilkes": "matthew gilkes",
 }
 
 
