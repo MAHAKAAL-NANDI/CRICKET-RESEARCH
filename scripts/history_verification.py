@@ -15,6 +15,24 @@ PROVIDER_HOSTS = {
     "espncricinfo": {"espncricinfo.com", "www.espncricinfo.com", "cricinfo.com", "www.cricinfo.com"},
 }
 
+PROVIDER_PRIORITY = {
+    "cricsheet": 1,
+    "espncricinfo": 2,
+    "cricbuzz": 2,
+    "cricclubs": 3,
+    "pcb": 3,
+    "cricket_australia": 3,
+}
+
+
+def evidence_provider(record):
+    return str((record.get("verification") or {}).get("provider") or "").strip().casefold()
+
+
+def evidence_priority(record):
+    return PROVIDER_PRIORITY.get(evidence_provider(record), 0)
+
+
 def _host(url):
     try:
         parsed = urlsplit(str(url or ""))
