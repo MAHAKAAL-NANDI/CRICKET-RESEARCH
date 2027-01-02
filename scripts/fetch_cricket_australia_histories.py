@@ -194,7 +194,8 @@ def merge(player,incoming):
         day=str(fresh.get("date") or ""); opp=opponent_key(fresh.get("opponent"))
         old=next((r for r in rows
                   if str(r.get("date") or "")==day
-                  and opponent_key(r.get("opponent"))==opp),None)
+                  and opponent_key(r.get("opponent"))==opp
+                  and str(r.get("format") or "").upper()==str(fresh.get("format") or "").upper()),None)
         # Match identity must include the opponent. Two different fixtures can
         # occur on the same date; merging them by date alone contaminates the
         # player's scorecard and can falsely satisfy the ten-match history gate.
