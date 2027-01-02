@@ -10,8 +10,11 @@ from scripts.validate_research_ready import validate_player_history_coverage
 
 def attach_scorecard_evidence(row, player_name, provider, raw):
     row["source_url"] = row["source"]
-    row["source_name"] = ("Northern Territory Cricket official scorecard"
-                          if provider == "cricclubs" else "Cricket Australia official scorecard")
+    row["source_name"] = (
+        "Northern Territory Cricket official scorecard" if provider == "cricclubs"
+        else "Pakistan Cricket Board official scorecard" if provider == "pcb"
+        else "Cricket Australia official scorecard"
+    )
     row["match_date"] = row["date"]
     row["player_name"] = player_name
     row["fetched_at"] = "2026-12-29T00:00:00+00:00"
@@ -203,6 +206,32 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
             changed, message = audit_player(player, "2026-12-30")
         self.assertTrue(changed, message)
         self.assertEqual(player["history_status"], "complete_career_under_10")
+        self.assertTrue(validate_player_history_coverage(player)[0])
+
+    def test_audit_accepts_pcb_official_scorecards_for_albert_short_career(self):
+        name = "Albert Esterhuysen"
+        player = {"name": name, "recent_matches": []}
+        for i in range(4):
+            match_id = 36193 + i
+            url = f"https://www.pcb.com.pk/match_detail.php?match_id={match_id}"
+            row = {
+                "date": f"2025-08-{15 + i:02d}", "opponent": f"Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"pcb_top_end_{match_id}",
+                "source": url, "sources": [url],
+                "batting": {"status": "did_not_bat"}, "bowling": {"wickets": 1},
+            }
+            player["recent_matches"].append(
+                attach_scorecard_evidence(row, name, "pcb", f"pcb-scorecard-{match_id}".encode())
+            )
+        profile_url = "https://advancecricket.com/player/albert-esterhuysen/64278686"
+        def fake_fetch(url):
+            if url == profile_url:
+                return b"<p>Albert Esterhuysen</p><p>In T20, Albert Esterhuysen has played 4 matches.</p>"
+            return b"<html>Albert Esterhuysen official PCB scorecard</html>"
+        with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=fake_fetch):
+            changed, message = audit_player(player, "2027-01-02")
+        self.assertTrue(changed, message)
+        self.assertEqual(player["history_career_coverage"]["career_t20_appearances"], 4)
         self.assertTrue(validate_player_history_coverage(player)[0])
 
     def test_audit_uses_fixture_snapshot_when_live_profile_and_scorecards_fail(self):
