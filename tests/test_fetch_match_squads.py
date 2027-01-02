@@ -555,7 +555,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         data = self.read_research()
         self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
-        self.assertEqual(data["squad_source"]["provider"], "Official team websites")
+        self.assertEqual(data["squad_source"]["live_evidence"]["provider"], "Official team websites")
 
     def test_active_fixture_has_independent_official_team_sources_and_full_squads(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
