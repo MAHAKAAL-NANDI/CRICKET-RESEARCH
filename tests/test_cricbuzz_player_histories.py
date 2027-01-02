@@ -320,6 +320,38 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         row["date"] = "27-Dec-2026"
         self.assertIsNone(to_record(row, "2026-12-26", "Bryce Jackson", "1337529"))
 
+    def test_cricbuzz_verified_scorecard_replaces_cricsheet_duplicate_bundle(self):
+        fetched_at = "2026-12-29T10:00:00+00:00"
+        cricsheet = {
+            "date": "2026-12-30", "opponent": "Perth Scorchers", "format": "T20",
+            "gender": "male", "venue": "ENGIE Stadium", "match_id": "1545514",
+            "source": "https://cricsheet.org/downloads/all_json.zip",
+            "source_url": "https://cricsheet.org/downloads/all_json.zip",
+            "source_name": "Cricsheet T20 archive", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricsheet["verification"] = build_verification(
+            "cricsheet", cricsheet["source"], b'{"match_id":"1545514"}',
+            fetched_at, cricsheet, "Hugo Burdon",
+        )
+        cricbuzz = {
+            "date": "2026-12-30", "opponent": "Perth Scorchers", "format": "T20",
+            "gender": "male", "venue": "ENGIE Stadium",
+            "match_id": "cricbuzz_scorecard:167550",
+            "source": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_url": "https://www.cricbuzz.com/api/mcenter/scorecard/167550",
+            "source_name": "Cricbuzz scorecard", "fetched_at": fetched_at,
+            "batting": {"runs": 19}, "bowling": {"wickets": 1},
+        }
+        cricbuzz["verification"] = build_verification(
+            "cricbuzz", cricbuzz["source"], b'{"matchId":167550}',
+            fetched_at, cricbuzz, "Hugo Burdon",
+        )
+        merged = cricbuzz_module.merge_t20_records([cricbuzz], [cricsheet], "male", "2027-01-02")
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["match_id"], "cricbuzz_scorecard:167550")
+        self.assertTrue(verify_record(merged[0], "Hugo Burdon")[0])
+
     def test_history_merge_selects_ten_t20_family_rows_before_cross_format_cap(self):
         rows = []
         for i in range(1, 13):
