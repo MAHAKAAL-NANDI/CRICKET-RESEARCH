@@ -1069,7 +1069,16 @@ def main(searcher=None, fetcher=None):
             if (player.get("history_status") == "complete_career_under_10"
                     and short_career_valid is True):
                 continue
-            if verified_t20_history_count(records, target_date, target_gender, name) >= 10:
+            existing_verified_count = verified_t20_history_count(
+                records, target_date, target_gender, name,
+            )
+            if existing_verified_count >= 10:
+                player["history_required_records"] = 10
+                player["history_verified_records"] = existing_verified_count
+                player["history_status"] = "complete_last_10"
+                player["history_coverage_note"] = (
+                    f"{existing_verified_count}/10 independently verified T20-family scorecards."
+                )
                 continue
             source_errors = []
             cricbuzz_count = 0
