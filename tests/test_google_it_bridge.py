@@ -121,6 +121,7 @@ class GoogleITBridgeTests(unittest.TestCase):
             fixture = root / "fixture.json"
             research = root / "research.json"
             target = {k: TARGET[k] for k in ("team_1", "team_2", "date", "venue")}
+            target["venue"] = "Corroboree Group Manuka Oval, Canberra"
             target["format"] = "T20"
             fixture.write_text(json.dumps({"target_match": target}))
             research.write_text(json.dumps({
