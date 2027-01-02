@@ -12,9 +12,9 @@ except ModuleNotFoundError:
     from history_provenance import is_complete_history_provenance
 
 try:
-    from scripts.history_verification import verify_record
+    from scripts.history_verification import verify_record, verified_records
 except ModuleNotFoundError:
-    from history_verification import verify_record
+    from history_verification import verify_record, verified_records
 
 
 def fixture_key(data):
@@ -102,7 +102,7 @@ def refresh_player_history_ledger(data, checked_at=None):
                 continue
             squad_total += 1
             records = player.get("recent_matches") or []
-            verified = [row for row in records if _record_is_verified(row, player.get("name"))]
+            verified = verified_records(records, player.get("name"))
             # A fully reconciled short T20 career can arrive from the independent
             # career-audit collector with a provisional partial status. Let the
             # strict coverage validator decide whether the evidence is sufficient;
@@ -198,7 +198,7 @@ def validate_player_history_ledger(data):
         records = player.get("recent_matches") or []
         if recovery.get("target_match_key") != expected_key:
             return False, str(player["name"]) + " has a missing or stale player-history recovery record."
-        actual_verified = sum(1 for record in records if _record_is_verified(record, player.get("name")) )
+        actual_verified = len(verified_records(records, player.get("name")))
         if recovery.get("required_records") != 10 or recovery.get("verified_records") != len(records) or actual_verified != len(records):
             return False, str(player["name"]) + " recovery counts do not reconcile with fully sourced retained history."
         if state == "COMPLETE":
