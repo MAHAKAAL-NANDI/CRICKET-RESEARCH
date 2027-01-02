@@ -51,10 +51,29 @@ class GoogleDomainResearchTests(unittest.TestCase):
         self.assertTrue(cache["queries"])
         self.assertTrue(cache["pages"])
 
-    def test_rejects_cross_domain_page_urls(self):
-        from scripts.google_domain_research import _matches_domain
+    def test_rejects_cross_domain_urls_credentials_and_nonstandard_ports(self):
+        from scripts.google_domain_research import _matches_domain, _SameDomainRedirect
         self.assertFalse(_matches_domain("https://evil.test/?next=icc-cricket.com", "icc-cricket.com"))
+        self.assertFalse(_matches_domain("https://icc-cricket.com:8443/match/1", "icc-cricket.com"))
+        self.assertFalse(_matches_domain("https://user@icc-cricket.com/match/1", "icc-cricket.com"))
         self.assertTrue(_matches_domain("https://www.icc-cricket.com/match/1", "icc-cricket.com"))
+        with self.assertRaises(Exception):
+            _SameDomainRedirect("icc-cricket.com").redirect_request(
+                None, None, 302, "Found", {}, "https://evil.test/redirect"
+            )
+
+    def test_query_plan_includes_all_published_squad_players(self):
+        from scripts.google_domain_research import build_query_plan
+        data = {
+            "target_match": {"team_1": "A", "team_2": "B", "date": "2027-01-02", "venue": "Ground"},
+            "teams": [{"name": "A", "players": [{"name": f"A{i}"} for i in range(14)]},
+                      {"name": "B", "players": [{"name": f"B{i}"} for i in range(14)]}],
+        }
+        queries = build_query_plan(data)["player_histories"]
+        self.assertEqual(len(queries), 7)
+        for i in range(14):
+            self.assertTrue(any(f'"A{i}" "A"' in query for query in queries))
+            self.assertTrue(any(f'"B{i}" "B"' in query for query in queries))
 
     def test_domain_budget_stops_sequential_loop(self):
         data = {
