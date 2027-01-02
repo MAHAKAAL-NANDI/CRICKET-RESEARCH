@@ -498,7 +498,7 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
             fixture, target, expected, SystemExit("simulated live source unavailability")
         )
         self.assertEqual([len(squads[team]) for team in expected], [18, 14])
-        self.assertTrue(evidence["fixture_evidence_verified"])
+        self.assertTrue(evidence["fixture_evidence_attributed"])
         self.assertFalse(evidence["live_refresh_verified"])
         self.assertFalse(evidence["snapshot_verified"])
         self.assertEqual(evidence["team_sources"], fixture["squad_sources"])
