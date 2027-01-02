@@ -139,8 +139,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "research.json"
+            fixture_path = Path(tmp) / "fixture.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(MODULE, "DATA", path):
+            fixture_path.write_text(json.dumps({"target_match": target}), encoding="utf-8")
+            with patch.object(MODULE, "DATA", path), patch.object(MODULE, "FIXTURE", fixture_path):
                 MODULE.main()
 
     def test_rejects_player_history_missing_row_level_provenance(self):
@@ -158,6 +160,21 @@ class SquadPreviewValidationTests(unittest.TestCase):
                     record.pop(field, None)
                 with self.assertRaises(SystemExit):
                     self.validate(data)
+
+    def test_rejects_player_histories_bound_to_a_different_fixture(self):
+        data = self.sample()
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture_path = Path(tmp) / "fixture.json"
+            fixture_path.write_text(json.dumps({
+                "target_match": {
+                    "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                    "date": "2027-01-02", "time": "05:00 IST",
+                    "venue": "Cello Basin Reserve, Wellington", "format": "T20",
+                }
+            }), encoding="utf-8")
+            valid, reason = MODULE.validate_fixture_match_binding(data, fixture_path)
+        self.assertFalse(valid)
+        self.assertIn("stale or different fixture", reason)
 
     def test_rejects_unsupported_player_history_format(self):
         data = self.sample()
