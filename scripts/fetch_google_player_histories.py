@@ -340,6 +340,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
     search = searcher or google_search_fetch
     unique = {}
     failures = []
+    diagnostic_samples = []
     for query in queries:
         url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30"})
         try:
@@ -353,6 +354,13 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         body = validate_google_search_page(page, "Google Cricbuzz scorecard discovery")
         parser = GoogleCricbuzzPerformanceParser()
         parser.feed(body)
+        if not parser.matches and len(diagnostic_samples) < 2:
+            diagnostic_samples.append({
+                "query": query, "html_chars": len(body),
+                "anchor_count": len(parser.raw_hrefs),
+                "cricbuzz_mentions": body.casefold().count("cricbuzz.com"),
+                "href_samples": parser.raw_hrefs[:4],
+            })
         print(f"Google Cricbuzz search for {name!r}: {len(parser.matches)} performance links from query {query!r}.")
         for item in parser.matches:
             # Performance-page links carry a Cricbuzz player ID and can be
@@ -367,6 +375,8 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
         if len(unique) >= 15:
             break
     if not unique:
+        if diagnostic_samples:
+            print(f"Google Cricbuzz raw-result diagnostics for {name}: {json.dumps(diagnostic_samples, ensure_ascii=False)[:1600]}")
         details = " | ".join(failures) if failures else "Google returned no parseable Cricbuzz performance links across all query variants."
         raise RuntimeError("Google Cricbuzz match-history discovery produced no usable candidates: " + details)
     return list(unique.values())
@@ -769,6 +779,7 @@ def google_profile_candidates(player_name, searcher=None):
         f'"{name}" ESPNcricinfo cricketer profile T20',
     )
     unique, failures = {}, []
+    diagnostic_samples = []
     search = searcher or google_search_fetch
     for query in queries:
         url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
@@ -783,9 +794,18 @@ def google_profile_candidates(player_name, searcher=None):
         body = validate_google_search_page(page, "Google player-profile discovery")
         parser = GooglePlayerProfileParser()
         parser.feed(body)
+        if not parser.profiles and len(diagnostic_samples) < 2:
+            diagnostic_samples.append({
+                "query": query, "html_chars": len(body),
+                "anchor_count": len(parser.raw_hrefs),
+                "espn_mentions": body.casefold().count("espncricinfo.com"),
+                "href_samples": parser.raw_hrefs[:4],
+            })
         for item in parser.profiles:
             unique[item["player_id"]] = item
     if not unique:
+        if diagnostic_samples:
+            print(f"Google ESPN raw-result diagnostics for {name}: {json.dumps(diagnostic_samples, ensure_ascii=False)[:1600]}")
         details = " | ".join(failures) if failures else "Google returned no parseable ESPNcricinfo profile links across all query variants."
         raise RuntimeError("Google player-profile discovery produced no usable candidates: " + details)
     return list(unique.values())
