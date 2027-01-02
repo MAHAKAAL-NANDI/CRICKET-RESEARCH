@@ -205,7 +205,7 @@ def parse_scorecard(html, url, wanted, target_date):
                 batting_stats = dict(innings_row["batting"][key]["stats"])
             if norm(innings_row["team"]) == norm(opponent) and key in innings_row["bowling"]:
                 bowling_stats = dict(innings_row["bowling"][key]["stats"])
-        match = re.search(r"/(?:match/|match_detail\\.php\\?match_id=)(\\d+)", url)
+        match = re.search(r"/(?:match/|match_detail\.php\?match_id=)(\d+)", url)
         if not match:
             continue
         found[key] = {
