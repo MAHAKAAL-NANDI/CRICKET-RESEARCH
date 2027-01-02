@@ -633,20 +633,24 @@ def merge_history_records(existing, incoming, verified_at=None):
         for source in list(row.get("sources") or []) + [row.get("source_url") or row.get("source")]:
             if source and source not in current.setdefault("sources", []):
                 current["sources"].append(source)
-        incoming_id = str(row.get("match_id") or "")
-        current_id = str(current.get("match_id") or "")
-        if incoming_id.startswith(("cricbuzz_scorecard:", "espn_scorecard:", "ca_fixture:", "cricsheet:")) and not current_id.startswith(("cricbuzz_scorecard:", "espn_scorecard:", "ca_fixture:", "cricsheet:")):
-            current["match_id"] = incoming_id
         for field in ("opponent", "competition", "venue", "format", "gender", "source", "source_url", "source_name", "source_match_id", "result", "content_sha256", "fetched_at", "match_date"):
             if not current.get(field) and row.get(field):
                 current[field] = row[field]
-        # A fresh, byte-verified Google scorecard must upgrade a matching
-        # legacy/profile row; otherwise deduplication can silently preserve
-        # the unverified row and discard the newly fetched evidence.
-        if row.get("verification") and not current.get("verification"):
-            current["verification"] = row["verification"]
-            for field in ("source", "source_url", "source_name", "fetched_at", "content_sha256"):
-                if row.get(field):
+        # Keep a scorecard's match ID, source and verification evidence as one
+        # indivisible identity bundle. Different providers can use different
+        # IDs for the same date/opponent/format; replacing only match_id makes
+        # retained bytes appear to verify a different match.
+        current_player = current.get("player_name") or (current.get("verification") or {}).get("player_name")
+        incoming_player = row.get("player_name") or (row.get("verification") or {}).get("player_name")
+        current_valid = bool(current.get("verification")) and verify_record(current, current_player)[0]
+        incoming_valid = bool(row.get("verification")) and verify_record(row, incoming_player)[0]
+        if incoming_valid and not current_valid:
+            for field in (
+                "match_id", "player_name", "source", "source_url", "source_name",
+                "source_match_id", "content_sha256", "fetched_at", "match_date",
+                "verification",
+            ):
+                if row.get(field) not in (None, ""):
                     current[field] = row[field]
         for field in ("batting", "bowling"):
             old_stats = dict(current.get(field) or {})
