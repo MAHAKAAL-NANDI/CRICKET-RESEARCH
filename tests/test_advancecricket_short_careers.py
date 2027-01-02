@@ -58,9 +58,9 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
         """
         player = {"name": name, "recent_matches": []}
         for i in range(7):
-            match_id = f"cricbuzz_scorecard:{90001 + i}"
-            source = f"https://www.cricbuzz.com/api/mcenter/scorecard/{90001 + i}"
-            page = f"https://www.cricbuzz.com/live-cricket-scorecard/{90001 + i}/team-a-v-team-b"
+            match_id = f"ca_fixture_{40740 + i}"
+            source = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={40740 + i}"
+            page = source
             row = {
                 "date": f"2026-12-{20 + i:02d}", "opponent": "Team B",
                 "format": "T20", "gender": "male", "match_id": match_id,
@@ -68,7 +68,7 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 "batting": {"runs": 7}, "bowling": {"status": "did_not_bowl"},
             }
             attach_scorecard_evidence(
-                row, name, "cricbuzz", f"scorecard-{90001 + i}".encode(),
+                row, name, "cricket_australia", f"scorecard-{40740 + i}".encode(),
             )
             player["recent_matches"].append(row)
 
