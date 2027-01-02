@@ -31,7 +31,7 @@ from scripts.fetch_espn_player_histories import (
 from scripts.espncricinfo_scorecard_parser import parse_espncricinfo_scorecard
 
 GOOGLE_LABEL = "Google-discovered Cricbuzz and ESPN player scorecards"
-GOOGLE_URL = "https://www.google.com/search?"
+GOOGLE_URL = "https://www.google.co.in/search?gbv=1&"
 PROFILE_RE = re.compile(r"^/cricketers/([a-z0-9-]+)-(\d+)/?$", re.I)
 
 
