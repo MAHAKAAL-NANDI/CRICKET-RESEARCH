@@ -879,7 +879,10 @@ def espn_scorecard_record(parsed, player_name, target_date, target_gender, sourc
                 batting_rows.append(batter)
         for bowler in inn.get("bowlers") or []:
             if norm(bowler.get("name")) == wanted:
-                player_teams.add(team)
+                bowling_team = next((candidate for candidate in teams if norm(candidate) != norm(team)), "")
+                if not bowling_team:
+                    return None
+                player_teams.add(bowling_team)
                 bowling_rows.append(bowler)
     if len(player_teams) != 1:
         return None
