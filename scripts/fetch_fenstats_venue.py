@@ -20,6 +20,11 @@ VENUE_SLUGS={
     "sharjah cricket association stadium":"sharjah-cricket-association-stadium",
     "dubai international cricket stadium":"dubai-international-cricket-stadium",
     "sydney cricket ground":"sydney-cricket-ground",
+    # Manuka Oval is also branded as Corroboree Group Oval Manuka.
+    "manuka oval":"manuka-oval-canberra",
+    "manuka oval canberra":"manuka-oval-canberra",
+    "corroboree group manuka oval":"manuka-oval-canberra",
+    "corroboree group oval manuka":"manuka-oval-canberra",
     # FenStats indexes the current sponsor name under Bellerive Oval.
     "ninja stadium (bellerive oval)":"bellerive-oval-hobart",
     "ninja stadium":"bellerive-oval-hobart",
