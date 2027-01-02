@@ -1,0 +1,104 @@
+name: Player History Recovery — Published Squad
+
+on:
+  push:
+    branches:
+      - fix/shared-history-evidence-ca-adapter
+    paths:
+      - .github/workflows/player-history-recovery.yml
+      - scripts/fetch_google_player_histories.py
+      - scripts/fetch_cricsheet_histories.py
+      - scripts/fetch_cricket_australia_histories.py
+      - scripts/enforce_t20_histories.py
+      - scripts/update_player_history_ledger.py
+      - scripts/validate_player_history_squad.py
+      - scripts/history_verification.py
+      - scripts/history_provenance.py
+      - scripts/fetch_match_squads.py
+      - scripts/load_fixture_json.py
+      - data/fixture.json
+      - data/match2/fixture.json
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Fixture slot to recover (1 or 2)"
+        required: false
+        type: choice
+        options:
+          - "1"
+          - "2"
+        default: "1"
+      force_refresh:
+        description: "Force fresh source collection"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: player-history-recovery-${{ inputs.slot || '1' }}
+  cancel-in-progress: true
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      MATCH_SLOT: ${{ inputs.slot || '1' }}
+      FORCE_REFRESH: ${{ (github.event_name == 'push' || inputs.force_refresh) && 'true' || '' }}
+      FULL_PUBLISHED_SQUAD_HISTORY: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Stage exact fixture slot
+        run: |
+          python scripts/match_slot.py stage
+          python scripts/load_fixture_json.py
+      - name: Refresh published squads
+        run: python scripts/fetch_match_squads.py --preserve-published-squads
+      - name: Recover player histories from Cricsheet match archives
+        continue-on-error: true
+        run: python scripts/fetch_cricsheet_histories.py
+      - name: Recover player histories from Cricket Australia scorecards
+        continue-on-error: true
+        run: python scripts/fetch_cricket_australia_histories.py
+      - name: Run individual Google searches and fetch Cricbuzz and ESPN scorecards
+        continue-on-error: true
+        timeout-minutes: 35
+        run: python scripts/fetch_google_player_histories.py
+      - name: Normalize only evidence-verified T20-family histories
+        continue-on-error: true
+        run: python scripts/enforce_t20_histories.py --mark --full-published-squads
+      - name: Rebuild published-squad recovery ledger
+        run: python scripts/update_player_history_ledger.py
+      - name: Validate all published-squad player histories
+        id: player_gate
+        run: python scripts/validate_player_history_squad.py
+      - name: Upload player-history recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-history-recovery-slot-${{ env.MATCH_SLOT }}
+          path: |
+            data/research.json
+            data/fixture.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish player-history-only summary
+        if: always()
+        run: |
+          echo "## Published-squad player-history recovery" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Fixture slot: ${{ env.MATCH_SLOT }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Player-history validation: ${{ steps.player_gate.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Telegram delivery: not part of this workflow" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Other report sections: not modified or validated by this workflow" >> "$GITHUB_STEP_SUMMARY"
