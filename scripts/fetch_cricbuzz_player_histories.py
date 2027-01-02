@@ -541,6 +541,33 @@ def collection_player_names(team, xi_verified, xi_teams, full_published_squads=F
     }
 
 
+def fixture_bound_cricbuzz_urls(data, fixture_path=None):
+    """Recover Cricbuzz URLs from data/fixture.json only for the exact active fixture."""
+    path = Path(fixture_path) if fixture_path else ROOT / "data" / "fixture.json"
+    try:
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return "", ""
+    candidate = fixture.get("target_match") or {}
+    active = data.get("target_match") or {}
+    identity_fields = ("team_1", "team_2", "date")
+    if any(
+        str(candidate.get(field) or "").strip().casefold()
+        != str(active.get(field) or "").strip().casefold()
+        for field in identity_fields
+    ):
+        return "", ""
+    # A match ID is an additional guard when both sides provide one.
+    active_id = str(active.get("cricbuzz_match_id") or "").strip()
+    fixture_id = str(candidate.get("cricbuzz_match_id") or "").strip()
+    if active_id and fixture_id and active_id != fixture_id:
+        return "", ""
+    return (
+        str(candidate.get("cricbuzz_squad_url") or "").strip(),
+        str(candidate.get("cricbuzz_match_url") or "").strip(),
+    )
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     try:
@@ -567,6 +594,10 @@ def main():
         return 0
     scorecard_url = str(match.get("cricbuzz_match_url") or "").strip()
     squad_url = str(match.get("cricbuzz_squad_url") or "").strip()
+    if not squad_url or not scorecard_url:
+        fixture_squad_url, fixture_scorecard_url = fixture_bound_cricbuzz_urls(data)
+        squad_url = squad_url or fixture_squad_url
+        scorecard_url = scorecard_url or fixture_scorecard_url
     if not squad_url:
         fixture_sources = match.get("sources") or []
         if isinstance(fixture_sources, str):
