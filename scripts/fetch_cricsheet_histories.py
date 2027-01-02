@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -21,6 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
+FIXTURE = ROOT / "data" / "fixture.json"
+try:
+    from scripts.update_player_history_ledger import fixture_key, validate_active_fixture_binding
+except ModuleNotFoundError:
+    from update_player_history_ledger import fixture_key, validate_active_fixture_binding
 ARCHIVES = [
     # Keep the broad archive as a fallback; main() prepends a format-specific archive
     # for the target match so collection does not depend on one archive composition.
@@ -841,6 +847,9 @@ def official_xi_players(data, xi_verified, full_published_squads=False):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    fixture_ok, fixture_reason = validate_active_fixture_binding(data, FIXTURE)
+    if not fixture_ok:
+        raise SystemExit("Cricsheet player-history collection blocked before cache checks: " + fixture_reason)
     global TARGET_FORMAT, TARGET_GENDER, ARCHIVES
     target = data.get("target_match") or {}
     TARGET_FORMAT = normalize_target_format(target.get("format") or "T20")
@@ -897,9 +906,9 @@ def main():
         else:
             print("All published-squad player histories already meet the collector target; shared H2H and venue panels will still refresh.")
 
-    target_key="|".join([str(target.get("team_1") or ""),str(target.get("team_2") or ""),target_date])
+    target_key=fixture_key(data)
     last_check = data.get("cricsheet_history_checked_at")
-    same_version = (data.get("cricsheet_history_version") == 16 and
+    same_version = (data.get("cricsheet_history_version") == 17 and
                     data.get("cricsheet_history_target_key") == target_key and
                     data.get("cricsheet_history_xi_verified") is xi_verified and
                     data.get("cricsheet_history_full_squad") is full_published_squads)
@@ -1116,7 +1125,7 @@ def main():
     # Only a successful, validated download starts the six-hour cooldown.
     if archive_successes:
         data["cricsheet_history_checked_at"] = datetime.now(timezone.utc).isoformat()
-        data["cricsheet_history_version"] = 16
+        data["cricsheet_history_version"] = 17
         data["cricsheet_history_target_key"] = target_key
     else:
         data.pop("cricsheet_history_checked_at", None)
@@ -1125,7 +1134,21 @@ def main():
     data["cricsheet_archives_checked"] = archive_successes
     data["cricsheet_history_xi_verified"] = xi_verified
     data["cricsheet_history_full_squad"] = full_published_squads
-    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DATA.parent,
+            prefix=f".{DATA.name}.", suffix=".tmp", delete=False
+        ) as temporary:
+            temporary.write(payload)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+            temporary_path = Path(temporary.name)
+        os.replace(temporary_path, DATA)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
 
     incomplete = []
     for player in player_by_key.values():
