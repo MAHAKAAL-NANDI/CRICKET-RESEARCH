@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOTAL_BUDGET_SECONDS = 45 * 60
-GOOGLE_RESERVE_SECONDS = 780  # 420s player gap fill + 180s scorecards + 180s short-career audit
+GOOGLE_DOMAIN_RESEARCH = (("Google sequential 50-domain gap research", "google_domain_research.py", 600),)
+GOOGLE_RESERVE_SECONDS = 1380  # Existing Google collectors + 10-minute sequential domain discovery
 
 # Collect match-level report panels first. Long player-history providers must
 # not delay H2H, team form, venue samples or Google-eligible scorecards.
@@ -150,6 +151,11 @@ def run_collectors():
         )
     if not ready:
         ready = _run_group(
+            GOOGLE_DOMAIN_RESEARCH, deadline=deadline, failures=failures,
+            label_prefix="GOOGLE DOMAIN RESEARCH: ",
+        )
+    if not ready:
+        ready = _run_group(
             SHORT_CAREER_AUDITS, deadline=deadline, failures=failures,
             label_prefix="POST-COLLECTION AUDIT: ",
         )
@@ -161,7 +167,7 @@ def run_collectors():
 
     print()
     print("=== INDEPENDENT SECTION COLLECTOR SUMMARY ===")
-    planned = len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL) + len(OPTIONAL_FALLBACK_COLLECTORS) + len(SHORT_CAREER_AUDITS)
+    planned = len(PRIMARY_COLLECTORS) + len(GOOGLE_GAP_FILL) + len(GOOGLE_DOMAIN_RESEARCH) + len(OPTIONAL_FALLBACK_COLLECTORS) + len(SHORT_CAREER_AUDITS)
     print(f"Collectors planned: {planned}; failures/skips: {len(failures)}")
     for label, script, reason in failures:
         print(f"- {label} ({script}): {reason}")
