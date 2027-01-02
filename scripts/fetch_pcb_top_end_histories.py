@@ -371,8 +371,14 @@ def main():
         merge_player(player, sorted(found[key], key=lambda row: row["date"], reverse=True))
         counts[player["name"]] = sum(
             1 for row in player.get("recent_matches", [])
-            if "pcb.com.pk" in str(row.get("source") or "")
-            or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
+            if verify_record(
+                row,
+                row.get("player_name") or (row.get("verification") or {}).get("player_name") or player["name"],
+            )[0]
+            and (
+                "pcb.com.pk" in str(row.get("source") or "")
+                or any("pcb.com.pk" in str(src) for src in row.get("sources") or [])
+            )
         )
         # A provider is a checked source only when at least one official
         # Top End scorecard was actually retrieved. HTTP 403/404 attempts
