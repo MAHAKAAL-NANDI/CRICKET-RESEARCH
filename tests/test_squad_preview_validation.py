@@ -159,13 +159,21 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.validate(data)
 
-    def test_rejects_non_t20_player_history_for_t20_fixture(self):
+    def test_rejects_unsupported_player_history_format(self):
         data = self.sample()
         record = data["teams"][1]["players"][0]["recent_matches"][0]
         record["format"] = "ODM"
         record["gender"] = "male"
         with self.assertRaises(SystemExit):
             self.validate(data)
+
+    def test_accepts_test_and_one_day_history_for_t20_fixture(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"][0]["format"] = "TEST"
+                player["recent_matches"][1]["format"] = "ODI"
+        self.validate(data)
 
     def test_rejects_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
