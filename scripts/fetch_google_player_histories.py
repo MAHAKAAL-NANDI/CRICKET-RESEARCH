@@ -342,7 +342,7 @@ def google_cricbuzz_match_candidates(player_name, target_date, player_id=None, s
     failures = []
     diagnostic_samples = []
     for query in queries:
-        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30"})
+        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "30", "gbv": "1", "hl": "en"})
         try:
             page = search(url)
         except Exception as exc:
@@ -727,6 +727,7 @@ GOOGLE_CHALLENGE_TERMS = (
     "unusual traffic", "recaptcha", "captcha", "consent.google.com",
     "before you continue to google", "our systems have detected",
     "automated queries", "sorry/index", "enable javascript to continue",
+    "httpservice/retry/enablejs", "enable javascript", "javascript is required",
     "consent required", "traffic from your computer network",
 )
 
@@ -782,7 +783,7 @@ def google_profile_candidates(player_name, searcher=None):
     diagnostic_samples = []
     search = searcher or google_search_fetch
     for query in queries:
-        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20"})
+        url = GOOGLE_URL + urllib.parse.urlencode({"q": query, "num": "20", "gbv": "1", "hl": "en"})
         try:
             page = search(url)
         except Exception as exc:
