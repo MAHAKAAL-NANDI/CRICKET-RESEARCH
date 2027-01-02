@@ -29,9 +29,14 @@ HISTORY_STATUSES = {
 }
 
 
-def validate_fixture_match_binding(data, fixture_path=FIXTURE):
-    """Prevent a stale research/player ledger from being used for another fixture."""
-    fixture_data = json.loads(Path(fixture_path).read_text(encoding="utf-8"))
+def validate_fixture_match_binding(data, fixture_path=None):
+    """Prevent a stale research/player ledger from being used for another fixture.
+
+    Resolve the default path at call time so tests and callers can inject their
+    own fixture without the function retaining the import-time repository path.
+    """
+    fixture_path = Path(fixture_path) if fixture_path is not None else FIXTURE
+    fixture_data = json.loads(fixture_path.read_text(encoding="utf-8"))
     expected = fixture_data.get("target_match") or {}
     actual = data.get("target_match") or {}
     required_fields = ("team_1", "team_2", "date", "time", "venue", "format")
@@ -275,7 +280,7 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    fixture_ok, fixture_reason = validate_fixture_match_binding(data)
+    fixture_ok, fixture_reason = validate_fixture_match_binding(data, FIXTURE)
     if not fixture_ok:
         raise SystemExit("Squad preview blocked: " + fixture_reason)
     try:
