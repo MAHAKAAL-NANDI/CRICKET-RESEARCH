@@ -575,6 +575,14 @@ def merge_history_records(existing, incoming, verified_at=None):
         for field in ("opponent", "competition", "venue", "format", "gender", "source", "source_url", "source_name", "source_match_id", "result", "content_sha256", "fetched_at", "match_date"):
             if not current.get(field) and row.get(field):
                 current[field] = row[field]
+        # A fresh, byte-verified Google scorecard must upgrade a matching
+        # legacy/profile row; otherwise deduplication can silently preserve
+        # the unverified row and discard the newly fetched evidence.
+        if row.get("verification") and not current.get("verification"):
+            current["verification"] = row["verification"]
+            for field in ("source", "source_url", "source_name", "fetched_at", "content_sha256"):
+                if row.get(field):
+                    current[field] = row[field]
         for field in ("batting", "bowling"):
             old_stats = dict(current.get(field) or {})
             new_stats = dict(row.get(field) or {})
