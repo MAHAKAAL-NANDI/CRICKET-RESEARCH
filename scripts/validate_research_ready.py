@@ -231,15 +231,19 @@ def validate_player_history_coverage(player):
             if str(item.get("player_name") or "").strip().casefold()!=name.strip().casefold():
                 return False, f"{name} zero-appearance evidence does not identify the exact player."
             try:
-                source_total=int(item.get("career_t20_appearances"))
+                source_total=int(item.get("career_appearances", item.get("career_t20_appearances")))
             except (TypeError,ValueError):
                 return False, f"{name} zero-appearance evidence has no parsed T20 career total."
             match_ids=item.get("match_ids")
             finding=str(item.get("finding") or "").casefold()
             if source_total!=0 or not isinstance(match_ids,list) or match_ids:
-                return False, f"{name} zero-appearance source must explicitly reconcile to zero T20 scorecards."
-            if not any(term in finding for term in ("no senior t20", "zero senior t20", "no t20 appearances", "no t20 scorecards")):
-                return False, f"{name} zero-appearance evidence lacks an explicit no-T20-appearances finding."
+                return False, f"{name} zero-appearance source must explicitly reconcile to zero career scorecards."
+            if "career_appearances" in item:
+                valid_finding = any(term in finding for term in ("no senior appearances", "zero senior appearances", "no prior appearances", "no career appearances"))
+            else:
+                valid_finding = any(term in finding for term in ("no senior t20", "zero senior t20", "no t20 appearances", "no t20 scorecards"))
+            if not valid_finding:
+                return False, f"{name} zero-appearance evidence lacks an explicit no-career-appearances finding."
             seen_hosts.add(host)
         if len(seen_hosts)!=2 or not any(host in official_hosts for host in seen_hosts) or not any(host in independent_hosts for host in seen_hosts):
             return False, f"{name} zero-appearance status requires distinct official and independent source hosts."
@@ -251,7 +255,7 @@ def validate_player_history_coverage(player):
             return False, f"{name} has only {len(records)}/10 verified history records; partial histories block report readiness."
         coverage=player.get("history_career_coverage") or {}
         try:
-            career_total=int(coverage.get("career_t20_appearances"))
+            career_total=int(coverage.get("career_appearances", coverage.get("career_t20_appearances")))
             record_total=int(coverage.get("verified_match_records"))
         except (TypeError,ValueError):
             return False, f"{name} has no valid short-career appearance count."
@@ -314,7 +318,7 @@ def validate_player_history_coverage(player):
             if str(item.get("player_name") or "").strip().casefold() != name.strip().casefold():
                 return False, f"{name} short-career evidence does not identify the exact player."
             try:
-                source_total=int(item.get("career_t20_appearances"))
+                source_total=int(item.get("career_appearances", item.get("career_t20_appearances")))
             except (TypeError,ValueError):
                 return False, f"{name} short-career evidence has no parsed career appearance total."
             match_ids=item.get("match_ids")
@@ -392,13 +396,12 @@ def main():
         raise SystemExit("Report blocked: target fixture identity/date is incomplete.")
     target_format=normalize_fixture_format(target_match.get("format") or "T20")
     target_gender=fixture_gender(target_match)
-    if target_format in {"T20","T20I","IT20"} and target_gender=="male":
-        accepted_formats={"T20","T20I","IT20"}
-        target_format_aliases={"T20","T20I","IT20"}
+    if target_gender=="male":
+        accepted_formats={"TEST","ODI","T20","T20I","IT20"}
+        target_format_aliases=set(accepted_formats)
     elif target_gender=="female":
-        accepted_formats={"T20","T20I","IT20","WT20","WT20I","W-T20","W-T20I"}
-        # Generic T20/T20I labels require an explicit matching gender tag.
-        target_format_aliases={"WT20","WT20I","W-T20","W-T20I"}
+        accepted_formats={"TEST","ODI","T20","T20I","IT20","WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
+        target_format_aliases=set(accepted_formats)
     else:
         accepted_formats={target_format}
         target_format_aliases={target_format}
