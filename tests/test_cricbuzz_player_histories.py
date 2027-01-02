@@ -89,12 +89,13 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         <tr><td>4(8)</td><td>NZ</td><td>T20I</td><td>Christchurch</td><td>24 Oct 26</td><td>50</td><td>0</td><td>0</td></tr>
         <tr><td>12(18)</td><td>QLD</td><td>First Class</td><td>Sydney</td><td>03 Dec 26</td><td>66.7</td><td>1</td><td>0</td></tr>
         <tr><td>7(9)</td><td>SA</td><td>List A</td><td>Adelaide</td><td>16 Nov 26</td><td>77.8</td><td>1</td><td>0</td></tr>
+        <tr><td>8(10)</td><td>NZ</td><td>One Day</td><td>Hamilton</td><td>15 Nov 26</td><td>80.0</td><td>1</td><td>0</td></tr>
         </tbody></table>
         """
         rows = parse_rows(html, "batting", "2026-12-22")
         self.assertEqual(len(rows), 5)
         self.assertEqual(rows[0]["batting"]["runs"], 45)
-        self.assertEqual({r["format"] for r in rows}, {"T20I", "TEST", "ODI"})
+        self.assertEqual({r["format"] for r in rows}, {"T20I", "FC", "LIST A", "ODI"})
         self.assertEqual(rows[0]["batting"]["balls"], 19)
         self.assertEqual(rows[0]["competition"], "India tour of New Zealand 2026")
 
