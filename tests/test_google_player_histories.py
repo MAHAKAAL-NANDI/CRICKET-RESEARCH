@@ -14,6 +14,33 @@ from scripts.fetch_google_player_histories import (
 from scripts.history_verification import build_verification, verify_record
 
 
+def parsed_espn_scorecard(match_id="98765", gender="male", fmt="T20"):
+    teams = ["Team A", "Team B"]
+    if gender == "female":
+        teams = ["South Africa Women", "India Women"]
+    return {
+        "match_id": match_id, "format": fmt, "gender": gender,
+        "match_date": "2026-12-10", "venue_name": "Ground",
+        "result": teams[0] + " won by 10 runs", "dls_applied": False,
+        "innings": [
+            {
+                "team": teams[0],
+                "batters": [{"name": "Sample Player", "runs": 34, "balls": 20,
+                             "fours": 3, "sixes": 1, "dismissal": "caught"}],
+                "bowlers": [{"name": "Other Bowler", "overs": "4.0",
+                             "runs_conceded": 25, "wickets": 1}],
+            },
+            {
+                "team": teams[1],
+                "batters": [{"name": "Other Batter", "runs": 20, "balls": 15,
+                             "fours": 2, "sixes": 0}],
+                "bowlers": [{"name": "Sample Player", "overs": "4.0",
+                             "runs_conceded": 20, "wickets": 1}],
+            },
+        ],
+    }
+
+
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
     def test_google_429_uses_bounded_retry_after_then_recovers(self):
         calls = []
@@ -200,18 +227,26 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         def fetcher(url):
             if url.endswith("/matches"):
                 return matches_html
+            if "/full-scorecard" in url:
+                return "<html><title>Sample Player scorecard</title>Sample Player</html>"
             return profile_html
         player = {"name": "Sample Player", "recent_matches": []}
-        count = collect_player_history(
-            player, "2026-12-28",
-            searcher=lambda _url: google_html,
-            fetcher=fetcher,
-        )
+        with patch(
+            "scripts.fetch_google_player_histories.parse_espncricinfo_scorecard",
+            return_value=parsed_espn_scorecard(),
+        ):
+            count = collect_player_history(
+                player, "2026-12-28",
+                searcher=lambda _url: google_html,
+                fetcher=fetcher,
+            )
         self.assertEqual(count, 1)
         self.assertEqual(player["recent_matches"][0]["match_id"], "espn_scorecard:98765")
         self.assertTrue(player["recent_matches"][0]["source"].startswith("https://"))
         self.assertEqual(player["history_verified_records"], 1)
         self.assertTrue(verify_record(player["recent_matches"][0], "Sample Player")[0])
+        self.assertEqual(player["recent_matches"][0]["batting"]["runs"], 34)
+        self.assertEqual(player["recent_matches"][0]["bowling"]["wickets"], 1)
 
 
     def test_google_discovered_womens_history_is_tagged_female(self):
@@ -223,10 +258,18 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         <td>34</td><td>1/20</td><td>10-Dec-2026</td><td>Ground</td><td>T20I</td></tr></table>
         """
         def fetcher(url):
-            return matches_html if url.endswith("/matches") else profile_html
+            if url.endswith("/matches"):
+                return matches_html
+            if "/full-scorecard" in url:
+                return "<html><title>Sample Player scorecard</title>Sample Player</html>"
+            return profile_html
         player = {"name": "Sample Player", "recent_matches": []}
-        collect_player_history(player, "2026-12-28", target_gender="female",
-            searcher=lambda _url: google_html, fetcher=fetcher)
+        with patch(
+            "scripts.fetch_google_player_histories.parse_espncricinfo_scorecard",
+            return_value=parsed_espn_scorecard("98766", "female", "T20I"),
+        ):
+            collect_player_history(player, "2026-12-28", target_gender="female",
+                searcher=lambda _url: google_html, fetcher=fetcher)
         self.assertEqual(player["recent_matches"][0]["gender"], "female")
 
 
