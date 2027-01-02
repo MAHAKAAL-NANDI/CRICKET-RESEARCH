@@ -499,7 +499,7 @@ class CricsheetDownloadFailureTests(unittest.TestCase):
             return fetch.called, json.loads(path.read_text(encoding="utf-8"))
 
     def data(self, **extra):
-        return {"target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22"},"teams":[],
+        return {"target_match":{"team_1":"India","team_2":"Sri Lanka","date":"2026-12-22","time":"20:00 IST","venue":"Dubai International Cricket Stadium","format":"T20"},"teams":[],
                 "cricsheet_history_version":15,
                 "cricsheet_history_target_key":"India|Sri Lanka|2026-12-22",**extra}
 
