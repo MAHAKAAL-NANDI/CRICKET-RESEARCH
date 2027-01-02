@@ -124,19 +124,19 @@ def merge_known_scorecard_candidates(player_name, discovered, target_date=None):
 
 
 def normalize_google_result_href(href):
-    """Unwrap Google redirect links and normalize supported targets to HTTPS."""
+    """Unwrap Google redirects; keep direct HTTP targets rejected."""
     raw = str(href or "").replace("&amp;", "&").strip()
     parsed = urllib.parse.urlsplit(raw)
     host = (parsed.hostname or "").casefold()
     google_hosts = {"", "google.com", "www.google.com", "google.co.in", "www.google.co.in"}
-    if parsed.path.rstrip("/") == "/url" and host in google_hosts:
+    redirected = parsed.path.rstrip("/") == "/url" and host in google_hosts
+    if redirected:
         params = urllib.parse.parse_qs(parsed.query)
         raw = (params.get("q") or params.get("url") or [""])[0]
         parsed = urllib.parse.urlsplit(urllib.parse.unquote(raw))
     if not parsed.scheme and parsed.netloc:
         parsed = urllib.parse.urlsplit("https:" + raw)
-    host = (parsed.hostname or "").casefold()
-    if parsed.scheme == "http" and host:
+    if redirected and parsed.scheme == "http" and parsed.hostname:
         parsed = urllib.parse.urlsplit(
             urllib.parse.urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, parsed.fragment))
         )
