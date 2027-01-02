@@ -203,7 +203,15 @@ def merge(player,incoming):
         srcs=old.setdefault("sources",[])
         for src in (old.get("source"),fresh.get("source")):
             if src and src not in srcs: srcs.append(src)
-        for field in ("opponent","competition","venue","format","source","match_id","source_name","verification"):
+        fresh_verified = verify_record(fresh, player.get("name"))[0]
+        old_verified = verify_record(old, player.get("name"))[0]
+        if fresh_verified and not old_verified:
+            # Replace only the canonical source binding with the verified row;
+            # retain all earlier URLs in the sources list for audit.
+            for field in ("source","match_id","player_name","verification"):
+                if fresh.get(field):
+                    old[field] = fresh[field]
+        for field in ("opponent","competition","venue","format","source","match_id","source_name","verification","player_name"):
             if not old.get(field) and fresh.get(field): old[field]=fresh[field]
         for field in ("batting","bowling"):
             current,new=old.get(field) or {},fresh.get(field) or {}
@@ -269,7 +277,8 @@ def history_coverage_satisfied(player):
     """Return true only for ten sourced appearances or an audited short career."""
     if player.get("history_status") == "complete_career_under_10":
         coverage=player.get("history_career_coverage") or {}
-        if coverage.get("coverage_complete") is True:
+        rows=player.get("recent_matches") or []
+        if coverage.get("coverage_complete") is True and len(verified_records(rows,player.get("name"),target_gender="male")) == len(rows):
             return True
     if player.get("history_status") == "no_prior_appearances_confirmed":
         if player.get("history_no_appearances_evidence"):
