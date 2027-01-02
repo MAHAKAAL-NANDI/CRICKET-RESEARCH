@@ -108,6 +108,11 @@ class T20HistoryGenderTests(unittest.TestCase):
         player = self.player("IT20 Player", "male")
         for row in player["recent_matches"]:
             row["format"] = "IT20"
+            row["verification"] = build_verification(
+                "cricsheet", row["source"],
+                json.dumps({"match_id": row["match_id"], "player": "IT20 Player", "format": "IT20"}).encode(),
+                "2026-12-25T00:00:00+00:00", row, "IT20 Player",
+            )
         data = {"target_match": {"team_1": "Sydney Sixers", "team_2": "Brisbane Heat",
                                  "date": "2026-12-26", "format": "T20"},
                 "official_playing_xi": {"status": "pending"},
