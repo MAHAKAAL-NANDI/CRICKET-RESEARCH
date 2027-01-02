@@ -397,10 +397,10 @@ def main():
     target_format=normalize_fixture_format(target_match.get("format") or "T20")
     target_gender=fixture_gender(target_match)
     if target_gender=="male":
-        accepted_formats={"TEST","ODI","T20","T20I","IT20"}
+        accepted_formats={"FC","LIST A","TEST","ODI","T10","T20","T20I","IT20"}
         target_format_aliases={"T20","T20I","IT20"}
     elif target_gender=="female":
-        accepted_formats={"TEST","ODI","T20","T20I","IT20","WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
+        accepted_formats={"FC","LIST A","TEST","ODI","T10","T20","T20I","IT20","WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
         target_format_aliases={"WT20","WT20I","W-T20","W-T20I","WODI","WTEST"}
     else:
         accepted_formats={target_format}
