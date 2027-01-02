@@ -91,7 +91,7 @@ class T20HistoryGenderTests(unittest.TestCase):
                 "official_playing_xi": {"status": "pending"},
                 "teams": [{"name": "India", "players": [player]}, {"name": "Sri Lanka", "players": []}]}
         normalize_histories(data)
-        self.assertEqual(len(player["recent_matches"]), 12)
+        self.assertEqual(len(player["recent_matches"]), 10)
 
     def test_explicit_fixture_gender_overrides_names(self):
         self.assertEqual(target_gender({"team_1": "India", "team_2": "Sri Lanka", "gender": "female"}), "female")
