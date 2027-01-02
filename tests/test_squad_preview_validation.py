@@ -31,9 +31,10 @@ class SquadPreviewValidationTests(unittest.TestCase):
         def player(name, index):
             records = []
             for record_index in range(1, 11):
-                scorecard_url = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={index}-{record_index}"
+                fixture_id = f"{str(index).replace(' ', '_')}-{record_index}"
+                scorecard_url = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={fixture_id}"
                 row = {
-                    "match_id": f"ca_fixture_{index}-{record_index}",
+                    "match_id": f"ca_fixture_{fixture_id}",
                     "date": f"2026-11-{record_index:02d}",
                     "opponent": f"Opponent {record_index}",
                     "format": "T20",
