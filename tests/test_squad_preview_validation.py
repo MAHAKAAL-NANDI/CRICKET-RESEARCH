@@ -17,7 +17,7 @@ SPEC.loader.exec_module(MODULE)
 class SquadPreviewValidationTests(unittest.TestCase):
     def sample(self):
         names = ["Team A", "Team B"]
-        key = "team a|team b|2099-12-20|ground, city|20:00 ist|t20"
+        key = "Team A|Team B|2099-12-20"
         source = "https://scores.example/match"
 
         def form_rows(team, prefix):
