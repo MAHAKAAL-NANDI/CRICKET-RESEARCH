@@ -219,7 +219,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         <table>
           <tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr>
           <tr>
-            <td><a href="https://www.espncricinfo.com/series/example/scorecard/98765/full-scorecard">Team A vs Team B</a></td>
+            <td><a href="https://www.espncricinfo.com/series/example/team-a-vs-team-b-98765/full-scorecard">Team A vs Team B</a></td>
             <td>34</td><td>1/20</td><td>10-Dec-2026</td><td>Ground</td><td>T20</td>
           </tr>
         </table>
@@ -254,7 +254,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         profile_html = '<title>Sample Player Profile - ESPNcricinfo</title>'
         matches_html = """
         <table><tr><th>Match</th><th>Bat</th><th>Bowl</th><th>Date</th><th>Ground</th><th>Format</th></tr>
-        <tr><td><a href="https://www.espncricinfo.com/series/example/scorecard/98766/full-scorecard">SA W vs IND W</a></td>
+        <tr><td><a href="https://www.espncricinfo.com/series/example/south-africa-w-vs-india-w-98766/full-scorecard">SA W vs IND W</a></td>
         <td>34</td><td>1/20</td><td>10-Dec-2026</td><td>Ground</td><td>T20I</td></tr></table>
         """
         def fetcher(url):
