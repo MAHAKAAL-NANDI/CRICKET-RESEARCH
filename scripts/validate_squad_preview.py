@@ -19,12 +19,28 @@ except ModuleNotFoundError:
     from scripts.validate_research_ready import validate_ground_stats, validate_player_history_coverage, validate_player_display_fields, fixture_gender
     from scripts.history_provenance import is_complete_history_provenance
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "research.json"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "research.json"
+FIXTURE = ROOT / "data" / "fixture.json"
 HISTORY_STATUSES = {
     "complete_last_10",
     "complete_career_under_10",
     "no_prior_appearances_confirmed",
 }
+
+
+def validate_fixture_match_binding(data, fixture_path=FIXTURE):
+    """Prevent a stale research/player ledger from being used for another fixture."""
+    fixture_data = json.loads(Path(fixture_path).read_text(encoding="utf-8"))
+    expected = fixture_data.get("target_match") or {}
+    actual = data.get("target_match") or {}
+    required_fields = ("team_1", "team_2", "date", "time", "venue", "format")
+    for field in required_fields:
+        expected_value = " ".join(str(expected.get(field) or "").casefold().split())
+        actual_value = " ".join(str(actual.get(field) or "").casefold().split())
+        if not expected_value or not actual_value or expected_value != actual_value:
+            return False, f"player histories are bound to a stale or different fixture ({field} mismatch)."
+    return True, ""
 
 
 def valid_https(url):
@@ -259,6 +275,9 @@ def validate_sections(data, expected, target_date, target_venue, target_format):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    fixture_ok, fixture_reason = validate_fixture_match_binding(data)
+    if not fixture_ok:
+        raise SystemExit("Squad preview blocked: " + fixture_reason)
     try:
         # Direct workflow invocation: python scripts/validate_squad_preview.py
         from update_player_history_ledger import validate_player_history_ledger
