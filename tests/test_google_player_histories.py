@@ -11,6 +11,7 @@ from scripts.fetch_google_player_histories import (
     merge_known_scorecard_candidates, collection_failure_reason,
     google_search_fetch,
 )
+from scripts.history_verification import verify_record
 
 
 class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
@@ -210,6 +211,7 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
         self.assertEqual(player["recent_matches"][0]["match_id"], "espn_scorecard:98765")
         self.assertTrue(player["recent_matches"][0]["source"].startswith("https://"))
         self.assertEqual(player["history_verified_records"], 1)
+        self.assertTrue(verify_record(player["recent_matches"][0], "Sample Player")[0])
 
 
     def test_google_discovered_womens_history_is_tagged_female(self):
@@ -502,6 +504,7 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         self.assertEqual(player["recent_matches"][0]["match_id"], "cricbuzz_scorecard:159243")
         self.assertEqual(len(player["recent_matches"][0]["content_sha256"]), 64)
         self.assertEqual(player["recent_matches"][0]["source_name"], "Cricbuzz scorecard")
+        self.assertTrue(verify_record(player["recent_matches"][0], "Calvin Harrison")[0])
 
 
 if __name__ == "__main__":
