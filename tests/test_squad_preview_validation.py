@@ -437,6 +437,19 @@ class SquadPreviewValidationTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.validate(data)
 
+    def test_accepts_audited_complete_same_ground_history_with_only_three_eligible_matches(self):
+        data = self.sample()
+        same = data["same_ground_last_5"]
+        same["coverage_complete"] = True
+        same["coverage_source_url"] = "https://statz.ai/cricket/grounds/manuka-oval/t20"
+        same["coverage_by_team"] = {"Team A": 5, "Team B": 3}
+        same["coverage_index"] = {
+            "complete": True,
+            "team_appearances_before_fixture": {"Team A": 5, "Team B": 3},
+        }
+        same["by_team"]["Team B"] = same["by_team"]["Team B"][:3]
+        self.validate(data)
+
     def test_rejects_missing_same_ground_panel_for_either_team(self):
         data = self.sample()
         same = data["same_ground_last_5"]
