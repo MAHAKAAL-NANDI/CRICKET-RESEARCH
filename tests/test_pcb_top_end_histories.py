@@ -70,7 +70,6 @@ class PcbTopEndHistoryTests(unittest.TestCase):
             "source_name": "Pakistan Cricket Board official scorecard",
             "player_name": "Albert Esterhuysen",
             "fetched_at": "2026-12-29T10:00:00+00:00",
-            "content_sha256": "test",
             "batting": {"status": "did_not_bat"},
             "bowling": {"wickets": 1, "runs": 18, "overs": "4.0"},
         }
