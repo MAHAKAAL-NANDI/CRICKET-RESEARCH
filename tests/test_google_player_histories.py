@@ -420,11 +420,12 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
                          {("159243", "18415"), ("159244", "18415"), ("159245", None), ("159246", None)})
 
     def test_verified_calvin_fallback_ids_are_used_when_google_returns_no_candidates(self):
-        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2026-12-30")
-        self.assertEqual(len(candidates), 9)
+        candidates = merge_known_scorecard_candidates("Calvin Harrison", [], "2027-01-02")
+        self.assertEqual(len(candidates), 17)
         self.assertEqual(
             [row["match_id"] for row in candidates],
-            ["176470", "176481", "176485", "159210", "159357", "159038", "159133", "159199", "159243"],
+            ["176470", "176481", "176485", "159210", "159357", "159038", "159133", "159199", "159243",
+             "111009", "111045", "167427", "167471", "167491", "167520", "167530", "167550"],
         )
         self.assertTrue(all(row["player_id"] == "18415" for row in candidates))
 
@@ -437,17 +438,35 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
             "Matthew Gilkes": ("14495", [
                 "123287", "123210", "123144", "123127", "123089",
                 "50524", "50361", "37081", "37007", "36987",
+                "167427", "167471", "167491", "167520", "167530", "167550",
             ]),
             # The actual published squad spells his name "Matt Gilkes".
             "Matt Gilkes": ("14495", [
                 "123287", "123210", "123144", "123127", "123089",
                 "50524", "50361", "37081", "37007", "36987",
+                "167427", "167471", "167491", "167520", "167530", "167550",
             ]),
         }
         for name, (player_id, match_ids) in expected.items():
             with self.subTest(player=name):
-                candidates = merge_known_scorecard_candidates(name, [], "2026-12-30")
+                candidates = merge_known_scorecard_candidates(name, [], "2027-01-02")
                 self.assertEqual([row["match_id"] for row in candidates], match_ids)
+                self.assertTrue(all(row["player_id"] == player_id for row in candidates))
+
+    def test_fixture_candidates_include_all_seven_unresolved_squad_profiles(self):
+        expected = {
+            "Hugo Burdon": "54210",
+            "Aidan O'Connor": "54836",
+            "Joel Curtis": "52502",
+            "Aneurin Donald": "10026",
+            "Albert Esterhuysen": "1462973",
+            "Calvin Harrison": "18415",
+            "Will Malajczuk": "1462907",
+        }
+        for name, player_id in expected.items():
+            with self.subTest(player=name):
+                candidates = merge_known_scorecard_candidates(name, [], "2027-01-02")
+                self.assertTrue(candidates)
                 self.assertTrue(all(row["player_id"] == player_id for row in candidates))
 
     def test_bosisto_and_gilkes_fallback_candidates_are_fixture_scoped(self):
@@ -461,8 +480,8 @@ class GoogleCricbuzzScorecardTests(unittest.TestCase):
         candidates = merge_known_scorecard_candidates("Calvin Harrison", [
             {"match_id": "159243", "player_id": "18415"},
             {"match_id": "159999", "player_id": "18415"},
-        ], "2026-12-30")
-        self.assertEqual(len(candidates), 10)
+        ], "2027-01-02")
+        self.assertEqual(len(candidates), 18)
         self.assertEqual(candidates[-1]["match_id"], "159999")
 
     def test_verified_fallback_ids_are_not_reused_for_a_later_fixture(self):
