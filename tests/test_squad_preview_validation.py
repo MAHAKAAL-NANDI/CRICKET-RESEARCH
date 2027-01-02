@@ -175,6 +175,15 @@ class SquadPreviewValidationTests(unittest.TestCase):
                 player["recent_matches"][1]["format"] = "ODI"
         self.validate(data)
 
+    def test_accepts_first_class_list_a_and_t10_history_for_t20_fixture(self):
+        data = self.sample()
+        for team in data["teams"]:
+            for player in team["players"]:
+                player["recent_matches"][0]["format"] = "FC"
+                player["recent_matches"][1]["format"] = "LIST A"
+                player["recent_matches"][2]["format"] = "T10"
+        self.validate(data)
+
     def test_rejects_roster_preview_when_player_histories_are_deferred(self):
         data = self.sample()
         for team in data["teams"]:
