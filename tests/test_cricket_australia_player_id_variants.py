@@ -60,6 +60,7 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         self.assertEqual(CA.canonical_match_format("One Day"), "ODI")
         self.assertEqual(CA.canonical_match_format("First Class"), "TEST")
         self.assertEqual(CA.canonical_match_format("T20 Domestic"), "T20")
+        self.assertEqual(CA.canonical_match_format("IT20"), "IT20")
 
     def test_unmatched_identifier_is_not_fuzzy_matched(self):
         player, stats = CA.batting({"batsmanId": 999, "runsScored": 20}, {"42": "Riley Kingsell"})
