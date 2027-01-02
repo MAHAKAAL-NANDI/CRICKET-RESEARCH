@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 try:
-    from scripts.history_verification import build_verification, verified_records
+    from scripts.history_verification import build_verification, verified_records, verify_record
 except ModuleNotFoundError:
     from history_verification import build_verification, verified_records
 
@@ -622,11 +622,17 @@ def merge_records(existing, incoming):
             if source and source not in current["sources"]:
                 current["sources"].append(source)
 
-    return sorted(
-        merged.values(),
-        key=lambda item: str(item.get("date") or ""),
-        reverse=True,
-    )[:10]
+    values = list(merged.values())
+    verified = [
+        row for row in values
+        if verify_record(
+            row, row.get("player_name") or (row.get("verification") or {}).get("player_name")
+        )[0]
+    ]
+    unverified = [row for row in values if row not in verified]
+    verified.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+    unverified.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+    return (verified + unverified)[:10]
 
 
 
