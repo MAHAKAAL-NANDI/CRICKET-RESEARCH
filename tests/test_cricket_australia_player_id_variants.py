@@ -62,6 +62,24 @@ class CricketAustraliaPlayerIdTests(unittest.TestCase):
         self.assertEqual(CA.canonical_match_format("T20 Domestic"), "T20")
         self.assertEqual(CA.canonical_match_format("IT20"), "IT20")
 
+    def test_historical_multi_format_competitions_are_included(self):
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["2688"], "Sheffield Shield 2024-25")
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["3196"], "Sheffield Shield 2025-26")
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["2686"], "One-Day Cup 2024-25")
+        self.assertEqual(CA.KNOWN_MENS_MULTI_FORMAT_COMPETITIONS["3194"], "One-Day Cup 2025-26")
+
+    def test_full_and_nickname_variants_resolve_to_published_squad_names(self):
+        from scripts.player_name_aliases import canonical_player_name
+        pairs = [
+            ("Corey James Rocchiccioli", "Corey Rocchiccioli"),
+            ("Bryce Alic Jackson", "Bryce Jackson"),
+            ("Lachie Bangs", "Lachlan Bangs"),
+            ("Mitchell Perry", "Mitch Perry"),
+        ]
+        for provider_name, squad_name in pairs:
+            with self.subTest(provider_name=provider_name):
+                self.assertEqual(canonical_player_name(provider_name), canonical_player_name(squad_name))
+
     def test_unmatched_identifier_is_not_fuzzy_matched(self):
         player, stats = CA.batting({"batsmanId": 999, "runsScored": 20}, {"42": "Riley Kingsell"})
         self.assertIsNone(player)
