@@ -34,6 +34,18 @@ def _aware_timestamp(value):
 def normalize_opponent(value):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).split()).removesuffix(" men").removesuffix(" women").strip()
 
+def normalize_format(value):
+    """Canonicalize explicit T20-family labels for row/evidence comparisons."""
+    raw = re.sub(r"^(?:MEN'?S?|WOMEN'?S?|MALE|FEMALE)\\s+", "", str(value or "").strip().upper())
+    compact = re.sub(r"[^A-Z0-9]", "", raw)
+    if compact.startswith("T20I"):
+        return "T20I"
+    if compact.startswith("IT20"):
+        return "IT20"
+    if compact.startswith("T20"):
+        return "T20"
+    return compact
+
 def history_key(record):
     return (
         str(record.get("date") or record.get("match_date") or "")[:10],
@@ -104,7 +116,12 @@ def verify_record(record, player_name=None):
         "format": str(record.get("format") or "").upper().strip(),
     }
     for field, value in expected.items():
-        if not value or str(evidence.get(field) or "").strip().casefold() != value.casefold():
+        evidence_value = str(evidence.get(field) or "").strip()
+        if field == "format":
+            matches = normalize_format(evidence_value) == normalize_format(value)
+        else:
+            matches = evidence_value.casefold() == value.casefold()
+        if not value or not matches:
             return False, "verification evidence does not match " + field
     if record.get("source") and str(record["source"]).strip() != source_url:
         return False, "record source URL differs from fetched scorecard URL"
