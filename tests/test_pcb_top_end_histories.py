@@ -43,6 +43,16 @@ class PcbTopEndHistoryTests(unittest.TestCase):
         self.assertEqual(rows["albert esterhuysen"]["batting"]["status"], "did_not_bat")
         self.assertEqual(rows["albert esterhuysen"]["bowling"]["wickets"], 1)
 
+    def test_excludes_no_result_abandoned_and_dls_scorecards(self):
+        for marker in ("No Result", "Match Abandoned", "DLS method"):
+            with self.subTest(marker=marker):
+                rows = parse_scorecard(
+                    SCORECARD + f"<p>{marker}</p>",
+                    "https://www.pcb.com.pk/match_detail.php?match_id=35669",
+                    {"bryce jackson"}, "2026-12-26",
+                )
+                self.assertEqual(rows, {})
+
     def test_excludes_future_and_non_two_innings_cards(self):
         rows = parse_scorecard(SCORECARD, "https://www.pcb.com.pk/match/35669.html",
                                {"bryce jackson"}, "2024-08-15")
