@@ -1,4 +1,5 @@
 import unittest
+from scripts.history_verification import build_verification
 from unittest.mock import patch
 
 from scripts.audit_advancecricket_short_careers import (
@@ -6,6 +7,18 @@ from scripts.audit_advancecricket_short_careers import (
     profile_t20_total,
 )
 from scripts.validate_research_ready import validate_player_history_coverage
+
+def attach_scorecard_evidence(row, player_name, provider, raw):
+    row["source_url"] = row["source"]
+    row["source_name"] = ("Northern Territory Cricket official scorecard"
+                          if provider == "cricclubs" else "Cricket Australia official scorecard")
+    row["match_date"] = row["date"]
+    row["player_name"] = player_name
+    row["fetched_at"] = "2026-12-29T00:00:00+00:00"
+    row["verification"] = build_verification(provider, row["source"], raw,
+                                              row["fetched_at"], row, player_name)
+    return row
+
 
 
 class AdvanceCricketShortCareerTests(unittest.TestCase):
@@ -47,6 +60,9 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 ]
             ],
         }
+        for row in player["recent_matches"]:
+            fixture_id = row["match_id"].removeprefix("ca_fixture_")
+            attach_scorecard_evidence(row, player["name"], "cricket_australia", ("scorecard-" + fixture_id).encode())
         profile_url = "https://advancecricket.com/player/will-malajczuk/23592928"
         def fake_fetch(url):
             if url == profile_url:
@@ -82,6 +98,9 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 ]
             ],
         }
+        for row in player["recent_matches"]:
+            fixture_id = row["match_id"].split(":", 1)[1]
+            attach_scorecard_evidence(row, player["name"], "cricclubs", ("ntd-" + fixture_id).encode())
         profile_url = "https://advancecricket.com/player/albert-esterhuysen/64278686"
         def fake_fetch(url):
             if url == profile_url:
@@ -123,11 +142,12 @@ class AdvanceCricketShortCareerTests(unittest.TestCase):
                 "source_url": url,
                 "players_present": [name],
             }
-            records.append({
+            row = {
                 "date": date, "opponent": "Opponent", "format": "T20", "gender": "male",
                 "match_id": f"ca_fixture_{fixture_id}", "source": url, "sources": [url],
                 "batting": {"runs": 10}, "bowling": {"status": "did_not_bowl"},
-            })
+            }
+            records.append(attach_scorecard_evidence(row, name, "cricket_australia", excerpt.encode()))
         player = {"name": name, "recent_matches": records}
         with patch("scripts.audit_advancecricket_short_careers.fetch", side_effect=RuntimeError("offline")):
             changed, message = audit_player(player, "2026-12-30", snapshot=snapshot)
