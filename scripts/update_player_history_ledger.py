@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Persist an auditable recovery state for every published-squad player history."""
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -43,6 +44,7 @@ def _player_failures(data, player):
         ("cricket_australia_player_history_failures", "Cricket Australia"),
         ("northern_territory_cricket_history_failures", "Northern Territory Cricket"),
         ("advancecricket_short_career_failures", "AdvanceCricket career audit"),
+        ("nzc_archive_player_history_failures", "New Zealand Cricket official archive"),
     ):
         value = data.get(field) or {}
         if isinstance(value, dict) and value.get(name):
@@ -50,13 +52,28 @@ def _player_failures(data, player):
     return failures
 
 
+def _is_identity_discovery_failure(message):
+    """Recognize identity-resolution failures without matching substrings such as 'unambiguous'."""
+    normalized = re.sub(r"[^a-z0-9]+", " ", str(message or "").casefold()).strip()
+    patterns = (
+        r"\bidentity\b",
+        r"\bambiguous\b",
+        r"\bexact name\b",
+        r"\bprofile link\b",
+        r"\bno unique\b",
+        r"\bno unambiguous\b",
+        r"\bnot\s+(?:identify|identified|find|found|resolve|resolved)\b.*\bunambiguous\b",
+    )
+    return any(re.search(pattern, normalized) for pattern in patterns)
+
+
 def _classify(status, failures):
     if status == "COMPLETE" or status == "AUDITED_SHORT_CAREER":
         return status
     messages = " ".join(failures.values()).casefold()
-    if any(term in messages for term in ("http 403", "error 403", "http 429", "error 429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit")):
+    if any(term in messages for term in ("http 403", "error 403", "search_blocked_403", "http 429", "error 429", "search_blocked_429", "http 5", "error 5", "timeout", "timed out", "temporarily", "connection", "rate limit", "search_challenge")):
         return "RETRY_REQUIRED"
-    if any(term in messages for term in ("ambiguous", "exact-name", "identity", "profile link not found", "no unique")):
+    if any(_is_identity_discovery_failure(message) for message in failures.values()):
         return "IDENTITY_UNVERIFIED"
     return "INCOMPLETE"
 
@@ -96,6 +113,14 @@ def refresh_player_history_ledger(data, checked_at=None):
             coverage_ok, _ = validate_player_history_coverage(player)
             prior = player.get("history_recovery") or {}
             failures = _player_failures(data, player)
+            # A verified official NZC profile resolves player identity. Ignore
+            # stale Google/ESPN profile-discovery failures, but preserve all
+            # collection/transport failures and keep history coverage strict.
+            if player.get("nzc_archive_profile_verified") is True:
+                for provider in ("Google discovery", "ESPNcricinfo"):
+                    message = failures.get(provider, "").casefold()
+                    if _is_identity_discovery_failure(message):
+                        failures.pop(provider, None)
             if coverage_ok and player.get("history_status") == "complete_last_10" and len(verified) == 10:
                 state = "COMPLETE"
             elif coverage_ok and player.get("history_status") in {"complete_career_under_10", "no_prior_appearances_confirmed"}:
