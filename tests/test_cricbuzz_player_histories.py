@@ -335,5 +335,16 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(cricbuzz.verified_history_count(rows, "2027-01-03", "male"), 1)
 
 
+
+    def test_male_cross_format_history_rejects_womens_format_labels(self):
+        url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
+        row = {
+            "date": "2026-12-20", "opponent": "Opponent", "format": "WT20I",
+            "gender": "male", "source": url, "match_id": "profile-match",
+            "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+        }
+        self.assertEqual(cricbuzz.verified_history_count([row], "2027-01-03", "male"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
