@@ -242,20 +242,24 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertIn("needs.detect-changed-slots.outputs.slot1 == 'true'", workflow)
         self.assertIn("needs.detect-changed-slots.outputs.slot2 == 'true'", workflow)
 
-    def test_profile_history_falls_back_to_www_when_mobile_is_blocked(self):
-        batting = """
+    def test_profile_history_falls_back_to_www_and_fetches_verified_scorecard(self):
+        scorecard_url = "https://www.cricbuzz.com/live-cricket-scorecard/159243/calvin-harrison"
+        batting = f"""
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
-        <tr><td>22(15)</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
+        <tr><td><a href="{scorecard_url}">22(15)</a></td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>146.6</td><td>2</td><td>1</td></tr></table>
         """
-        bowling = """
+        bowling = f"""
         <table><tr><th>Wickets</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>Economy</th><th>Overs</th><th>Maidens</th></tr>
-        <tr><td>1-18</td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>4.5</td><td>4</td><td>0</td></tr></table>
+        <tr><td><a href="{scorecard_url}">1-18</a></td><td>Hampshire</td><td>T20</td><td>County Ground</td><td>12 Jun 26</td><td>4.5</td><td>4</td><td>0</td></tr></table>
         """
+        api_payload = scorecard_payload("Calvin Harrison", 18415)
         calls = []
         def fetcher(url):
             calls.append(url)
             if url.startswith("https://m.cricbuzz.com/"):
                 raise RuntimeError("HTTP 403")
+            if "/api/mcenter/scorecard/159243" in url:
+                return api_payload
             return batting if url.endswith("/batting") else bowling
         records = cricbuzz.make_profile_records(
             "18415", "calvin-harrison", "Calvin Harrison", "2026-12-30", [],
@@ -265,8 +269,9 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(records[0]["format"], "T20")
         self.assertEqual(records[0]["batting"]["runs"], 22)
         self.assertEqual(records[0]["bowling"]["wickets"], 1)
+        self.assertTrue(cricbuzz.verify_record(records[0], "Calvin Harrison")[0])
         self.assertTrue(all(url.startswith("https://www.cricbuzz.com/") for url in records[0]["sources"]))
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 5)
 
     def test_profile_link_parser_removes_role_suffixes(self):
         html = """
@@ -360,20 +365,27 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
             cricbuzz.fetch = original
 
     def test_profile_records_preserve_womens_target_gender(self):
-        html = """
+        scorecard_url = "https://www.cricbuzz.com/live-cricket-scorecard/159243/sample-player"
+        batting = f"""
         <table><tr><th>Score</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>SR</th><th>4s</th><th>6s</th></tr>
-        <tr><td>20(15)</td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
+        <tr><td><a href="{scorecard_url}">20(15)</a></td><td>IND</td><td>T20I</td><td>Potchefstroom</td><td>10 Dec 26</td><td>133.3</td><td>2</td><td>1</td></tr></table>
         """
-        original = cricbuzz.fetch
-        try:
-            cricbuzz.fetch = lambda _url: html
-            records = cricbuzz.make_profile_records("123", "sample-player", "Sample Player",
-                "2026-12-28", [], "female")
-        finally:
-            cricbuzz.fetch = original
+        bowling = """
+        <table><tr><th>Wickets</th><th>OPPN.</th><th>Format</th><th>Venue</th><th>Date</th><th>Economy</th><th>Overs</th><th>Maidens</th></tr></table>
+        """
+        api_payload = scorecard_payload("Sample Player", 123, "Women's T20 Cup", bowls=False)
+        def fetcher(url):
+            if "/api/mcenter/scorecard/159243" in url:
+                return api_payload
+            return batting if url.endswith("/batting") else bowling
+        records = cricbuzz.make_profile_records(
+            "123", "sample-player", "Sample Player", "2026-12-28", [],
+            "female", fetcher=fetcher,
+        )
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["gender"], "female")
-        self.assertEqual(records[0]["format"], "T20I")
+        self.assertEqual(records[0]["format"], "T20")
+        self.assertTrue(cricbuzz.verify_record(records[0], "Sample Player")[0])
 
 if __name__ == "__main__":
     unittest.main()
