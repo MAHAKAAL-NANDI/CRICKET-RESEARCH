@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "research.json"
 
-from scripts.history_verification import build_verification, verify_record
+from scripts.history_verification import build_verification, evidence_priority, verify_record
 BASE = "https://www.pcb.com.pk"
 # PCB tournament archives. The 2024 tour archive contains 30 Top End T20
 # fixtures among a mixed-format tour; the 2025 archive contains seven
@@ -279,7 +279,7 @@ def merge_player(player, incoming):
         fresh_player = fresh.get("player_name") or (fresh.get("verification") or {}).get("player_name") or player_name
         old_valid = bool(old.get("verification")) and verify_record(old, old_player)[0]
         fresh_valid = bool(fresh.get("verification")) and verify_record(fresh, fresh_player)[0]
-        if fresh_valid and not old_valid:
+        if fresh_valid and (not old_valid or evidence_priority(fresh) > evidence_priority(old)):
             for field in (
                 "match_id", "player_name", "source", "source_url", "source_name",
                 "source_match_id", "content_sha256", "fetched_at", "match_date",
