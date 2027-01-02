@@ -56,6 +56,11 @@ class SameGroundCoverageMergeTests(unittest.TestCase):
         html = """
         <table>
           <tr><th>Side</th><th>P</th><th>W</th><th>L</th></tr>
+          <tr><td>Sydney Sixers recent sample</td><td>3</td><td>2</td><td>1</td></tr>
+          <tr><td>Adelaide Strikers recent sample</td><td>3</td><td>1</td><td>2</td></tr>
+        </table>
+        <table>
+          <tr><th>Side</th><th>P</th><th>W</th><th>L</th></tr>
           <tr><td>Sydney Sixers Avg 153, Josh Philippe 193 runs</td><td>4</td><td>3</td><td>1</td></tr>
           <tr><td>Adelaide Strikers Avg 177, Matthew Short 166 runs</td><td>4</td><td>2</td><td>1</td></tr>
         </table>
