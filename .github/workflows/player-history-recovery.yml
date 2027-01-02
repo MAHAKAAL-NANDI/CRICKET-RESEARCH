@@ -8,6 +8,7 @@ on:
     paths:
       - .github/workflows/player-history-recovery.yml
       - scripts/fetch_google_player_histories.py
+      - scripts/fetch_cricbuzz_player_histories.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_cricket_australia_histories.py
       - scripts/enforce_t20_histories.py
