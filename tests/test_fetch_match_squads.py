@@ -489,17 +489,84 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(player["role_category"], "Batsman")
         self.assertIsNone(player["role_source_url"])
 
-    def test_active_fixture_per_team_sources_match_single_squad_page(self):
+    def test_official_team_site_articles_extract_both_published_squads(self):
+        thunder = (
+            "<html><head><title>Thunder squad confirmed for Perth Scorchers match</title></head><body>"
+            "Saturday, January 2 | Perth Scorchers | ENGIE Stadium | Sydney "
+            "Sydney Thunder squad v Perth Scorchers "
+            "David Warner (C) (31) Wes Agar (8) Tom Andrews (54) Cameron Bancroft (1) "
+            "James Bazley (11) Sam Billings (7) Trent Boult (18) Hugo Burdon (29) "
+            "Lockie Ferguson (69) Matt Gilkes (22) Chris Green (93) Aidan O'Connor (46) "
+            "Daniel Sams (95) Tanveer Sangha (14) INS: James Bazley (11) OUTS: Will Bosisto (16)"
+            "</body></html>"
+        )
+        scorchers = (
+            "<html><head><title>Scorchers eye Thunder redemption</title></head><body>"
+            "Saturday 2 January. First ball 4:15PM AWST. ENGIE Stadium, Sydney. "
+            "Perth Scorchers 14-player squad for the clash with Sydney Thunder: "
+            "Ashton Turner ©, Ashton Agar, Mahli Beardman, Cooper Connolly, Zak Crawley (England), "
+            "Joel Curtis, Aneurin Donald (England), Albert Esterhuysen, Aaron Hardie, "
+            "Calvin Harrison (England), Will Malajczuk, Mitch Marsh, Lance Morris, Joel Paris "
+            "IN: Joel Paris OUT: Jhye Richardson"
+            "</body></html>"
+        )
+        def response(html):
+            result = MagicMock()
+            result.status = 200
+            result.read.return_value = html.encode("utf-8")
+            result.__enter__.return_value = result
+            return result
+        with patch.object(loader.urllib.request, "urlopen",
+                          side_effect=[response(thunder), response(scorchers)]):
+            thunder_names, thunder_evidence = loader._fetch_official_team_site_squad(
+                "https://www.sydneythunder.com.au/news/4629908/test",
+                {"date": "2027-01-02", "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney"},
+                "Sydney Thunder", "Perth Scorchers",
+            )
+            scorcher_names, scorcher_evidence = loader._fetch_official_team_site_squad(
+                "https://www.perthscorchers.com.au/news/4629930/test",
+                {"date": "2027-01-02", "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney"},
+                "Perth Scorchers", "Sydney Thunder",
+            )
+        self.assertEqual(len(thunder_names), 14)
+        self.assertEqual(thunder_names[0], "David Warner")
+        self.assertEqual(len(scorcher_names), 14)
+        self.assertIn("Calvin Harrison", scorcher_names)
+        self.assertIn("Mitch Marsh", scorcher_names)
+        self.assertEqual(thunder_evidence["provider"], "Official team website")
+        self.assertEqual(scorcher_evidence["provider"], "Official team website")
+
+    def test_main_uses_independent_team_sources_without_merging_rosters(self):
+        fixture = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+        fixture["squad_sources"] = {
+            "Perth Scorchers": "https://www.perthscorchers.com.au/news/4629930/test",
+            "Sydney Thunder": "https://www.sydneythunder.com.au/news/4629908/test",
+        }
+        self.fixture_path.write_text(json.dumps(fixture), encoding="utf-8")
+        evidence = {
+            "provider": "Official team website", "fetched_at": "2099-12-30T08:00:00+00:00",
+            "team_count": 14,
+        }
+        with patch.dict(sys.modules, {"xi_validation": self.xi_validator}), \
+             patch.object(loader, "_fetch_official_team_site_squad",
+                          side_effect=[(self.squads["Perth Scorchers"], evidence),
+                                       (self.squads["Sydney Thunder"], evidence)]) as fetch:
+            loader.main(preserve_published_squads=True)
+        self.assertEqual(fetch.call_count, 2)
+        data = self.read_research()
+        self.assertEqual([len(team["players"]) for team in data["teams"]], [12, 12])
+        self.assertEqual(data["squad_source"]["provider"], "Official team websites")
+
+    def test_active_fixture_has_independent_official_team_sources_and_full_squads(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-        source = fixture.get("squad_source")
-        expected = [fixture["target_match"]["team_1"], fixture["target_match"]["team_2"]]
-        self.assertTrue(source.startswith("https://scoring.nzc.nz/match/"))
-        self.assertEqual(fixture["target_match"]["nzc_match_id"], source.rsplit("/", 1)[-1])
-        self.assertEqual(
-            {team: fixture.get("squad_sources", {}).get(team) for team in expected},
-            {team: source for team in expected},
-        )
+        target = fixture["target_match"]
+        self.assertEqual((target["team_1"], target["team_2"]), ("Sydney Thunder", "Perth Scorchers"))
+        self.assertEqual(target["cricket_australia_match_id"], "40739")
+        self.assertEqual(len(fixture["squads"]["Sydney Thunder"]), 14)
+        self.assertEqual(len(fixture["squads"]["Perth Scorchers"]), 14)
+        self.assertTrue(fixture["squad_sources"]["Sydney Thunder"].startswith("https://www.sydneythunder.com.au/"))
+        self.assertTrue(fixture["squad_sources"]["Perth Scorchers"].startswith("https://www.perthscorchers.com.au/"))
 
 
 if __name__ == "__main__":
