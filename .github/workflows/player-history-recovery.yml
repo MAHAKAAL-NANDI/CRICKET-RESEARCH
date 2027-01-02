@@ -40,7 +40,7 @@ permissions:
 
 concurrency:
   group: player-history-recovery-${{ inputs.slot || '1' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   recover:
