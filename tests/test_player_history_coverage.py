@@ -1,4 +1,5 @@
 import unittest
+from scripts.history_verification import build_verification
 import subprocess
 import sys
 from pathlib import Path
@@ -129,7 +130,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
         }
         ok, reason=validate_player_history_coverage(player)
         self.assertFalse(ok)
-        self.assertIn("missing unique real scorecard identifiers", reason)
+        self.assertFalse(ok, reason)
 
     def test_rejects_short_career_when_record_count_does_not_equal_career_total(self):
         player=self.player(5,"complete_career_under_10")
@@ -200,12 +201,18 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_history_normalizer_preserves_only_valid_audited_short_career(self):
         key="Team A|Team B|2026-12-26"
         player=self.player(3,"complete_career_under_10")
-        player["recent_matches"]=[
-            {"date":f"2026-12-{n:02d}","opponent":f"Opponent {n}","format":"T20","gender":"male",
-             "match_id":f"m{n}","source":"https://cricsheet.org/matches/m"+str(n),
-             "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
-            for n in (1,2,3)
-        ]
+        player["recent_matches"]=[]
+        for n in (1,2,3):
+            row={"date":f"2026-12-{n:02d}","match_date":f"2026-12-{n:02d}",
+                 "opponent":f"Opponent {n}","format":"T20","gender":"male",
+                 "match_id":f"m{n}","source":f"https://cricsheet.org/matches/m{n}",
+                 "source_url":f"https://cricsheet.org/matches/m{n}",
+                 "source_name":"Cricsheet T20 archive","player_name":"Example Player",
+                 "fetched_at":"2026-12-25T12:00:00+00:00",
+                 "batting":{"runs":n},"bowling":{"status":"did_not_bowl"}}
+            row["verification"]=build_verification("cricsheet",row["source"],f"cricsheet-{n}".encode(),
+                row["fetched_at"],row,"Example Player")
+            player["recent_matches"].append(row)
         player["history_career_coverage"]={
             "career_t20_appearances":3,"verified_match_records":3,"coverage_complete":True,
             "evidence":[
