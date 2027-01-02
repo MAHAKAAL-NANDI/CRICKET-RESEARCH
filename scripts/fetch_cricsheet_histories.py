@@ -19,6 +19,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from scripts.history_verification import build_verification, verified_records
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "research.json"
 ARCHIVES = [
@@ -695,26 +697,13 @@ def merge_same_ground_coverage(existing, discovered_rows, team_names):
 
 
 def verified_t20_appearances(player, target_date):
-    """Count only unique, sourced, pre-fixture T20-family records of the target gender."""
-    verified = {}
-    for row in player.get("recent_matches") or []:
-        day = str(row.get("date") or "").strip()
-        opponent = norm(row.get("opponent"))
-        fmt = canonical_t20_format(row.get("format"))
-        gender = canonical_gender(row.get("gender"))
-        sources = list(row.get("sources") or []) + [row.get("source")]
-        sourced = bool(row.get("match_id")) and any(
-            isinstance(source, str) and source.startswith("https://") for source in sources
-        )
-        batting = row.get("batting")
-        bowling = row.get("bowling")
-        if (not day or day >= str(target_date or "") or not opponent or not fmt
-                or gender != TARGET_GENDER or not sourced
-                or not isinstance(batting, dict) or not batting
-                or not isinstance(bowling, dict) or not bowling):
-            continue
-        verified[(day, opponent, fmt)] = row
-    return len(verified)
+    """Count only rows passing the shared retained-byte scorecard verifier."""
+    return len(verified_records(
+        player.get("recent_matches") or [],
+        player.get("name"),
+        before_date=target_date,
+        target_gender=TARGET_GENDER,
+    ))
 
 
 def official_xi_players(data, xi_verified, full_published_squads=False):
@@ -866,7 +855,8 @@ def main():
                         if not filename.lower().endswith(".json"):
                             continue
                         try:
-                            payload = json.loads(archive.read(filename).decode("utf-8"))
+                            match_bytes = archive.read(filename)
+                            payload = json.loads(match_bytes.decode("utf-8"))
                         except (UnicodeDecodeError, json.JSONDecodeError):
                             continue
                         if not (isinstance(payload, dict) and isinstance(payload.get("info"), dict)
@@ -874,7 +864,16 @@ def main():
                             continue
                         matches_read += 1
                         matches = parse_cricsheet_match(payload, filename, archive_name, target_date, wanted)
+                        archive_url = BASE_URL + slug
+                        retrieved_at = datetime.now(timezone.utc).isoformat()
                         for key, record in matches.items():
+                            player = player_by_key.get(key) or {}
+                            record["verification"] = build_verification(
+                                "cricsheet", archive_url, match_bytes, retrieved_at,
+                                record, player.get("name") or wanted.get(key) or key,
+                            )
+                            record["fetched_at"] = retrieved_at
+                            record["source_name"] = "Cricsheet T20 archive"
                             found[key].append(record)
                         ground_record = parse_ground_match(payload, filename, archive_name, target_date, target_venue)
                         if ground_record:
