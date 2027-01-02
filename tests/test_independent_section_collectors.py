@@ -101,7 +101,8 @@ class IndependentSectionCollectorTests(unittest.TestCase):
     @patch("scripts.run_section_collectors.subprocess.run")
     def test_failure_of_one_collector_does_not_stop_later_collectors(self, run, _clock, _readiness):
         total = (len(runner.PRIMARY_COLLECTORS) + len(runner.GOOGLE_GAP_FILL)
-                 + len(runner.SHORT_CAREER_AUDITS) + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
+                 + len(runner.GOOGLE_DOMAIN_RESEARCH) + len(runner.SHORT_CAREER_AUDITS)
+                 + len(runner.OPTIONAL_FALLBACK_COLLECTORS))
         run.side_effect = [type("Result", (), {"returncode": 1})()] + [
             type("Result", (), {"returncode": 0})() for _ in range(total - 1)
         ]
