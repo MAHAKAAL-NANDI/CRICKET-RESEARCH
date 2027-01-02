@@ -1063,7 +1063,6 @@ def main():
                     "total_appearances_before_fixture": archive_counts,
                     "excluded_by_team": excluded,
                 },
-                },
                 "source": "Cricsheet scorecards cross-checked against the Statz.ai men's T20 venue appearance index.",
             })
             data["same_ground_last_5"] = same_ground_state
