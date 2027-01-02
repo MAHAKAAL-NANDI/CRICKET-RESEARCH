@@ -489,6 +489,20 @@ class FetchMatchSquadsOrderingTests(unittest.TestCase):
         self.assertEqual(player["role_category"], "Batsman")
         self.assertIsNone(player["role_source_url"])
 
+    def test_active_fixture_mixed_sources_are_attributed_without_claiming_live_verification(self):
+        fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        target = fixture["target_match"]
+        expected = [target["team_1"], target["team_2"]]
+        squads, evidence = loader.load_fixture_squad_evidence_snapshot(
+            fixture, target, expected, SystemExit("simulated live source unavailability")
+        )
+        self.assertEqual([len(squads[team]) for team in expected], [18, 14])
+        self.assertTrue(evidence["fixture_evidence_verified"])
+        self.assertFalse(evidence["live_refresh_verified"])
+        self.assertFalse(evidence["snapshot_verified"])
+        self.assertEqual(evidence["team_sources"], fixture["squad_sources"])
+
     def test_active_fixture_has_valid_per_team_squad_sources_and_evidence(self):
         fixture_path = Path(__file__).resolve().parents[1] / "data" / "fixture.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
