@@ -397,6 +397,39 @@ class CricsheetRefreshRunTests(unittest.TestCase):
                 collector.main()
             return fetch.called, json.loads(path.read_text(encoding="utf-8"))
 
+    def test_stale_fixture_is_rejected_before_player_history_cache_or_archive_access(self):
+        import fetch_cricsheet_histories as collector
+        stale = {
+            "target_match": {
+                "team_1": "Wellington Blaze", "team_2": "Otago Sparks",
+                "date": "2027-01-02", "venue": "Cello Basin Reserve, Wellington",
+                "time": "05:00 IST", "format": "T20",
+            },
+            "teams": [{"name": "Wellington Blaze", "players": [{
+                "name": "Old Player", "recent_matches": [{"match_id": "old-match"}],
+            }]}],
+            "player_history_ledger": {"complete": True, "published_squad_player_count": 1},
+        }
+        active = {
+            "target_match": {
+                "team_1": "Sydney Sixers", "team_2": "Adelaide Strikers",
+                "date": "2027-01-03", "venue": "Corroboree Group Manuka Oval, Canberra",
+                "time": "13:45 IST", "format": "T20",
+            }
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            data_path = Path(folder) / "research.json"
+            fixture_path = Path(folder) / "fixture.json"
+            original = json.dumps(stale, indent=2).encode("utf-8")
+            data_path.write_bytes(original)
+            fixture_path.write_text(json.dumps(active), encoding="utf-8")
+            with patch.object(collector, "DATA", data_path), patch.object(collector, "FIXTURE", fixture_path), \
+                 patch.object(collector, "fetch_archive") as fetch:
+                with self.assertRaisesRegex(SystemExit, "team_1 mismatch"):
+                    collector.main()
+            self.assertFalse(fetch.called)
+            self.assertEqual(data_path.read_bytes(), original)
+
     def test_incomplete_shared_panels_bypass_player_history_cooldown(self):
         fetched,_=self.run_collector("")
         self.assertTrue(fetched)
