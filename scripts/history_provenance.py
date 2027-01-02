@@ -11,6 +11,7 @@ SOURCE_NAMES_BY_HOST = {
     "cricketarchive.com": "CricketArchive scorecard",
     "bigballsdata.com": "BigBallsData scorecard",
     "opencricket.org": "OpenCricket scorecard",
+    "cricketworld.com": "CricketWorld scorecard",
 }
 
 
