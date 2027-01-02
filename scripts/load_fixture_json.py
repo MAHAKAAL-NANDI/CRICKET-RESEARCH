@@ -88,7 +88,8 @@ def main():
     )
     if fixture_identity_matches:
         data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
-            "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
+            "format":str(target.get("format") or "T20"),"gender":str(target.get("gender") or ""),"competition":str(target.get("competition") or ""),
+            "match_number":str(target.get("match_number") or ""),"cricket_australia_match_id":str(target.get("cricket_australia_match_id") or ""),
             "cricbuzz_match_id":new_match_id,"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
             "bcci_match_id":str(target.get("bcci_match_id") or ""), "bcci_match_url":str(target.get("bcci_match_url") or ""),
             "icc_match_url":str(target.get("icc_match_url") or ""), "nzc_match_id":nzc_match_id, "nzc_match_url":source if nzc_live_source else "",
@@ -110,7 +111,8 @@ def main():
     # A stored "confirmed" label is not proof: source, timestamp, fixture key
     # and both exact 11-player lists must still validate for this fixture.
     data["target_match"]={"team_1":names[0],"team_2":names[1],"date":date,"time":time,"venue":venue,
-        "format":str(target.get("format") or "T20"),"competition":str(target.get("competition") or ""),
+        "format":str(target.get("format") or "T20"),"gender":str(target.get("gender") or ""),"competition":str(target.get("competition") or ""),
+        "match_number":str(target.get("match_number") or ""),"cricket_australia_match_id":str(target.get("cricket_australia_match_id") or ""),
         "cricbuzz_match_id":str(target.get("cricbuzz_match_id") or ""),"cricbuzz_match_url":str(target.get("cricbuzz_match_url") or ""),
         "bcci_match_id":str(target.get("bcci_match_id") or ""),"bcci_match_url":str(target.get("bcci_match_url") or ""),
         "icc_match_url":str(target.get("icc_match_url") or ""),
