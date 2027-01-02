@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from openpyxl import load_workbook
 import build_report
 from report_player_selection import select_report_players
-from build_report import players_for_report
+from build_report import players_for_report, role_group
 
 
 class ReportPlayerSelectionTests(unittest.TestCase):
@@ -32,6 +32,11 @@ class ReportPlayerSelectionTests(unittest.TestCase):
 
     def test_empty_or_missing_squad_is_safe(self):
         self.assertEqual(select_report_players(None, True), [])
+
+    def test_role_without_explicit_verification_is_unverified(self):
+        self.assertEqual(role_group("Bowler"), "Unverified")
+        self.assertEqual(role_group("Bowler", False), "Unverified")
+        self.assertEqual(role_group("Bowler", True), "Bowler")
 
     def test_report_builder_keeps_dismissed_players_in_full_squad_history(self):
         squad = [{"name": f"Player {i}"} for i in range(15)]
