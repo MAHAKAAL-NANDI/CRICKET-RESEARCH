@@ -142,6 +142,21 @@ class AnnotateCoverageTests(unittest.TestCase):
             {"T20", "T20I"},
         )
 
+    def test_ca_merge_prioritizes_verified_rows_before_ten_record_limit(self):
+        player = {"name": "Example Player", "recent_matches": [record(i) for i in range(10)]}
+        newer_unverified = [
+            {
+                "date": f"2026-12-{i + 1:02d}", "opponent": f"Unverified Opponent {i}",
+                "format": "T20", "gender": "male", "match_id": f"unverified-{i}",
+                "source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=90000",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            }
+            for i in range(10)
+        ]
+        merge(player, newer_unverified)
+        self.assertEqual(len(player["recent_matches"]), 10)
+        self.assertTrue(all(verify_record(row, "Example Player")[0] for row in player["recent_matches"]))
+
     def test_history_coverage_requires_ten_sourced_records(self):
         self.assertFalse(history_coverage_satisfied({"recent_matches": [record(i) for i in range(9)]}))
         self.assertTrue(history_coverage_satisfied({"recent_matches": [record(i) for i in range(10)]}))
