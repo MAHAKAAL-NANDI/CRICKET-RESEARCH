@@ -591,6 +591,11 @@ def merge_records(existing, incoming):
             for field in ("date", "opponent", "competition", "venue", "format", "gender", "source", "match_id"):
                 if not current.get(field) and row.get(field):
                     current[field] = row[field]
+            if row.get("verification") and not current.get("verification"):
+                current["verification"] = row["verification"]
+                for field in ("source", "source_url", "source_name", "fetched_at"):
+                    if row.get(field):
+                        current[field] = row[field]
             for field in ("batting", "bowling"):
                 old_stats = dict(current.get(field) or {})
                 new_stats = dict(row.get(field) or {})
