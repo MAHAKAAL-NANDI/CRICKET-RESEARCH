@@ -67,8 +67,8 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
     """Return a validation error for a history format/gender mismatch, or None."""
     if record_format not in accepted_formats:
         return "unsupported format"
-    if record_gender != target_gender:
-        return "missing or wrong gender"
+    if record_gender and record_gender != target_gender:
+        return "wrong gender"
     if record_format not in target_format_aliases and record_gender != target_gender:
         return f"missing verified {target_gender} gender tag for cross-format history"
     return None
@@ -116,10 +116,12 @@ def validate_player_history(player, target_date, target_format, target_gender, a
         # Histories are the latest ten actual senior matches across formats,
         # not just T20 appearances; every row must still carry explicit male provenance.
         accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20"}
-        target_aliases = set(accepted_formats)
+        target_aliases = {"T20", "T20I", "IT20"}
     elif target_gender == "female":
         accepted_formats = {"TEST", "ODI", "T20", "T20I", "IT20", "WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
-        target_aliases = set(accepted_formats)
+        # Only women's-prefixed formats carry gender inherently; generic T20I
+        # or cross-format Test/ODI history needs an explicit matching tag.
+        target_aliases = {"WT20", "WT20I", "W-T20", "W-T20I", "WODI", "WTEST"}
     else:
         accepted_formats = {target_format}
         target_aliases = {target_format}
