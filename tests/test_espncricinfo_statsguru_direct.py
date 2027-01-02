@@ -71,7 +71,7 @@ class ESPNStatsguruHistoryNormalizationTests(unittest.TestCase):
             "teams": [{"name": "India", "players": [player]}],
         }
         normalize_histories(data, mark=True, checked="2026-12-27T12:00:00+00:00")
-        self.assertEqual(player["history_status"], "no_verified_records_in_checked_sources")
+        self.assertEqual(player["history_status"], "partial_verified_history")
         self.assertEqual(player["history_verified_records"], 6)
         valid, reason = validate_player_history_coverage(player)
         self.assertFalse(valid)
