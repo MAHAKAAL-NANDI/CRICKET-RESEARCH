@@ -125,11 +125,6 @@ def official_source_url(record):
             parsed.path.startswith("/match_detail.php") or parsed.path.startswith("/match/")
         ):
             return url
-        if host in {"cricbuzz.com", "www.cricbuzz.com"} and (
-            parsed.path.startswith("/api/mcenter/scorecard/")
-            or parsed.path.startswith("/live-cricket-scorecard/")
-        ):
-            return url
     return None
 
 
