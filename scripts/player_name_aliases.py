@@ -22,6 +22,7 @@ ALIASES = {
     "oliver patterson": "oliver patterson",
     # Published squad short name; provider profiles use the full first name.
     "mitch perry": "mitchell perry",
+    # The Thunder squad article uses "Matt"; CA/Cricbuzz player records use "Matthew".
     "matt gilkes": "matthew gilkes",
 }
 
