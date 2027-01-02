@@ -131,6 +131,28 @@ class GooglePlayerHistoryDiscoveryTests(unittest.TestCase):
             self.assertEqual(profile["player_id"], profile_slug.rsplit("-", 1)[-1])
             self.assertTrue(profile.get("registry_fallback"))
 
+    def test_unrelated_google_profile_results_trigger_verified_registry_fallback(self):
+        name = "Albert Esterhuysen"
+        slug = "albert-esterhuysen-1499151"
+        fetched = []
+
+        def fetcher(url):
+            fetched.append(url)
+            if slug in url:
+                return f'<title>{name} Profile - ESPNcricinfo</title>'
+            return '<title>Another Player Profile - ESPNcricinfo</title>'
+
+        unrelated_google = (
+            '<a href="https://www.espncricinfo.com/cricketers/another-player-12345">'
+            'Another Player profile</a>'
+        )
+        profile = resolve_google_profile(
+            name, searcher=lambda _url: unrelated_google, fetcher=fetcher,
+        )
+        self.assertTrue(profile.get("registry_fallback"))
+        self.assertEqual(profile["player_id"], slug.rsplit("-", 1)[-1])
+        self.assertTrue(any(slug in url for url in fetched))
+
     def test_google_profile_discovery_repeats_distinct_queries_and_deduplicates(self):
         calls = []
         google_html = (
