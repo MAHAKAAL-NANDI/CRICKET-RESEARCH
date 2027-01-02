@@ -1,33 +1,33 @@
 {
   "target_match": {
-    "team_1": "Sydney Thunder",
-    "team_2": "Perth Scorchers",
-    "date": "2027-01-02",
+    "team_1": "Sydney Sixers",
+    "team_2": "Adelaide Strikers",
+    "date": "2027-01-03",
     "time": "13:45 IST",
     "local_time": "19:15 AEDT",
     "timezone": "Asia/Kolkata",
-    "venue": "ENGIE Stadium (Sydney Showground Stadium), Sydney",
+    "venue": "Corroboree Group Manuka Oval, Canberra",
     "format": "T20",
     "gender": "men",
     "competition": "KFC Big Bash League 2026-27 (BBL|16)",
-    "match_number": "21st Match",
+    "match_number": "22nd Match",
     "sources": [
-      "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-      "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-      "https://www.cricket.com.au/matches/series/CA%3A4691"
+      "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
+      "https://www.adelaidestrikers.com.au/matches",
+      "https://www.cricbuzz.com/cricket-schedule/upcoming-series/league"
     ],
     "local_timezone": "Australia/Sydney",
-    "squad_source_url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner"
+    "squad_source_url": "https://www.cricket.com.au/matches?isCompleted=0&year=2027"
   },
   "sources": [
-    "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption",
-    "https://www.cricket.com.au/matches/series/CA%3A4691"
+    "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
+    "https://www.adelaidestrikers.com.au/matches",
+    "https://www.cricbuzz.com/cricket-schedule/upcoming-series/league"
   ],
   "squad_source_status": "published_squads_available",
-  "squad_source": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+  "squad_source": "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
   "squad_sources": {
-    "Sydney Thunder": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
-    "Perth Scorchers": "https://www.perthscorchers.com.au/news/4629930/scorchers-eye-thunder-redemption"
+    "Sydney Sixers": "https://www.cricket.com.au/matches?isCompleted=0&year=2027",
+    "Adelaide Strikers": "https://www.adelaidestrikers.com.au/matches"
   }
 }
