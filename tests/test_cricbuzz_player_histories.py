@@ -351,6 +351,44 @@ class CricbuzzPlayerHistoryTests(unittest.TestCase):
         self.assertEqual(len(merged), 10)
         self.assertEqual(merged[0]["format"], "TEST")
 
+    def test_riley_kingsell_verified_u19_scorecards_complete_latest_ten_history(self):
+        youth = cricbuzz.KNOWN_VERIFIED_CAREER_SCORECARD_RECORDS["rileykingsell"]
+        self.assertEqual(
+            [(row["date"], row["format"], row["age_group"]) for row in youth],
+            [
+                ("2024-10-07", "TEST", "U19"),
+                ("2024-09-30", "TEST", "U19"),
+                ("2024-09-23", "ODI", "U19"),
+            ],
+        )
+        self.assertEqual(cricbuzz.KNOWN_PROFILE_LINKS["rileykingsell"], ("1431003", "riley-kingsell"))
+        self.assertTrue(all(cricbuzz._verified_history_record(row, "male", "2027-01-03") for row in youth))
+        existing = []
+        for index, day in enumerate([
+            "2026-12-02", "2026-11-15", "2026-10-24", "2026-10-12",
+            "2026-10-07", "2026-09-25", "2026-09-22",
+        ]):
+            url = f"https://apiv2.cricket.com.au/web/views/scorecard?fixtureId={9000 + index}"
+            existing.append({
+                "date": day, "opponent": f"Opponent {index}", "format": "FC" if index in {0, 4} else "LIST A",
+                "gender": "male", "source": url, "source_url": url,
+                "source_name": "Cricket Australia official scorecard",
+                "match_date": day, "fetched_at": "2027-01-02T17:05:00+05:30",
+                "match_id": f"ca_fixture_{9000 + index}",
+                "batting": {"runs": 1}, "bowling": {"status": "did_not_bowl"},
+            })
+        merged = cricbuzz.merge_history_records(youth, existing, "male", "2027-01-03")
+        self.assertEqual(len(merged), 10)
+        self.assertEqual(
+            [(row["date"], row["format"], row.get("age_group", "")) for row in merged[-3:]],
+            [
+                ("2024-10-07", "TEST", "U19"),
+                ("2024-09-30", "TEST", "U19"),
+                ("2024-09-23", "ODI", "U19"),
+            ],
+        )
+        self.assertEqual(cricbuzz.verified_history_count(merged, "2027-01-03", "male"), 10)
+
     def test_cross_format_history_rejects_future_wrong_gender_and_unknown_format(self):
         url = "https://www.cricbuzz.com/profiles/1431003/riley-kingsell/all-matches/batting"
         base = {
