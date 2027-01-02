@@ -67,8 +67,8 @@ def player_history_format_error(record_format, record_gender, target_gender, acc
     """Return a validation error for a history format/gender mismatch, or None."""
     if record_format not in accepted_formats:
         return "unsupported format"
-    if record_gender and record_gender != target_gender:
-        return "wrong gender"
+    if record_gender != target_gender:
+        return "missing or wrong gender"
     if record_format not in target_format_aliases and record_gender != target_gender:
         return f"missing verified {target_gender} gender tag for cross-format history"
     return None
