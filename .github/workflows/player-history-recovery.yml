@@ -9,6 +9,7 @@ on:
       - .github/workflows/player-history-recovery.yml
       - scripts/fetch_google_player_histories.py
       - scripts/fetch_cricbuzz_player_histories.py
+      - scripts/fetch_pcb_top_end_histories.py
       - scripts/fetch_cricsheet_histories.py
       - scripts/fetch_cricket_australia_histories.py
       - scripts/audit_advancecricket_short_careers.py
@@ -80,6 +81,9 @@ jobs:
       - name: Recover player histories from Cricbuzz profile scorecards
         continue-on-error: true
         run: python scripts/fetch_cricbuzz_player_histories.py
+      - name: Recover player histories from official PCB Top End T20 scorecards
+        continue-on-error: true
+        run: python scripts/fetch_pcb_top_end_histories.py
       - name: Audit independently verified short T20 careers
         continue-on-error: true
         run: python scripts/audit_advancecricket_short_careers.py
