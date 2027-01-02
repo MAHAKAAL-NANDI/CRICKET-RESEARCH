@@ -557,19 +557,25 @@ def _merge_google_same_ground(research: dict, venue_records, target: dict,
     the independent ground-index audit and marks the panel verified only when
     its per-team audited counts exactly reconcile with retained scorecards.
     """
-    from scripts.venue_names import target_match_gender
+    from scripts.venue_names import canonical_ground, target_match_gender
     gender = target_match_gender(target)
     same = dict(research.get("same_ground_last_5") or {})
     existing = same.get("by_team") or {}
     coverage = same.get("coverage_by_team") or {}
     coverage_url = str(same.get("coverage_source_url") or "")
+    coverage_path = urlsplit(coverage_url).path.casefold()
+    identity_slug = str(venue_identity.get("venue_slug") or "").casefold()
+    target_slug = re.sub(r"[^a-z0-9]+", "-", canonical_ground(target.get("venue") or "")).strip("-")
+    coverage_ground_matches = bool(
+        (identity_slug and identity_slug in coverage_path)
+        or (target_slug and target_slug in coverage_path)
+    )
     target_teams = [str(target.get("team_1") or "").strip(),
                     str(target.get("team_2") or "").strip()]
     audit_ok = (
         same.get("coverage_complete") is True
         and coverage_url.startswith("https://")
-        and str(venue_identity.get("venue_slug") or "").casefold()
-            in urlsplit(coverage_url).path.casefold()
+        and coverage_ground_matches
         and len(target_teams) == 2 and all(target_teams)
     )
     additions = {team: [] for team in target_teams}
