@@ -119,8 +119,6 @@ def official_source_url(record):
             return url
         if host == "cricclubs.com" and parsed.path.startswith("/NTD/"):
             return url
-        if host in {"cricbuzz.com", "www.cricbuzz.com", "espncricinfo.com", "www.espncricinfo.com"}:
-            return url
     return None
 
 
