@@ -41,7 +41,7 @@ class PlayerHistoryCoverageTests(unittest.TestCase):
     def test_rejects_partial_history_even_when_sources_were_checked(self):
         ok, reason=validate_player_history_coverage(self.player(5))
         self.assertFalse(ok)
-        self.assertIn("partial histories block report readiness", reason)
+        self.assertIn("without valid fetched-scorecard verification evidence", reason)
 
     def test_rejects_zero_records_even_after_sources_were_checked(self):
         ok, reason=validate_player_history_coverage(self.player(0,"no_verified_records_in_checked_sources"))
